@@ -27,6 +27,14 @@ const config: NextConfig = {
   },
   async headers() {
     return [
+      ...[
+        "/whitepaper/2026-10-20",
+        "/documents/rldcoin-whitepaper(.*)",
+        "/diagrams/(.*)",
+      ].map((source) => ({
+        source,
+        headers: [{ key: "X-Robots-Tag", value: "noindex" }],
+      })),
       {
         source: "/(.*)",
         headers: [

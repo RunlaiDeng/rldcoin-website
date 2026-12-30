@@ -1,139 +1,85 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { TechnicalFigure } from "@/components/technical-figure";
-import { Download } from "lucide-react";
-import { pageMetadata } from "@/lib/site";
+import { Button, Note, PageHero } from "@/components/ui";
+import { OVERVIEW_PDF, pageMetadata } from "@/lib/site";
 
 export const metadata = pageMetadata(
-  "Interstellar peer-to-peer payments white paper",
-  "runlai (RLD), capped at 21 million: recursive execution receipts, advance receiving capacity, one-time import and conserved public-work issuance.",
+  "V5 technical overview",
+  "Read the V5 research overview or download the one-page PDF. See how Rldcoin verifies local payments and where two-domain experiments remain separate.",
   "/whitepaper",
 );
 
-const source = readFileSync(
-  join(process.cwd(), "public/documents/rldcoin-whitepaper.md"),
+// The PDF builder and reader share this limited Markdown format.
+const [heading, edition, lead, ...body] = readFileSync(
+  join(process.cwd(), "public/documents/rldcoin-overview.md"),
   "utf8",
-);
-const publicationDate = source.split("\n")[5].trim().toUpperCase();
-const blocks = source.trim().split(/\n\s*\n/);
-const sections = blocks
-  .filter((block) => block.startsWith("## "))
-  .map((block) => block.slice(3).trim());
-const figureHeights: Record<string, number> = {
-  "authority-transfer": 404,
-  "issuance-strands": 294,
-};
+)
+  .trim()
+  .split(/\n\s*\n/);
 
-function idFor(title: string) {
-  return title
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
+function linkedText(value: string) {
+  return value.split(/(\[[^\]]+\]\(https:\/\/[^)]+\))/g).map((part, index) => {
+    const link = part.match(/^\[([^\]]+)\]\((https:\/\/[^)]+)\)$/);
+    return link ? (
+      <a key={index} href={link[2]}>
+        {link[1]}
+      </a>
+    ) : (
+      part
+    );
+  });
 }
 
-function inline(text: string) {
-  return text
-    .split(/(\*\*[^*]+\*\*|\*[^*]+\*|https:\/\/\S+)/g)
-    .filter(Boolean)
-    .map((part, index) => {
-      if (part.startsWith("**"))
-        return <strong key={index}>{part.slice(2, -2)}</strong>;
-      if (part.startsWith("*")) return <em key={index}>{part.slice(1, -1)}</em>;
-      if (part.startsWith("https://"))
-        return (
-          <a href={part} key={index}>
-            {part}
-          </a>
-        );
-      return part;
-    });
-}
-
-export default function Whitepaper() {
+export default function TechnicalOverview() {
   return (
-    <div className="whitepaper-document">
-      <section className="whitepaper-hero">
-        <div className="container narrow">
-          <p className="eyebrow plain">TECHNICAL PAPER · {publicationDate}</p>
-          <h1>{source.split("\n")[0].replace(/^# /, "")}</h1>
-          <p className="whitepaper-byline">
-            Runlai Deng ·{" "}
-            <a href="mailto:dengrunlai@gmail.com">dengrunlai@gmail.com</a> ·
-            www.rldcoin.com
-          </p>
-          <div className="whitepaper-actions">
-            <a className="button" href="/documents/rldcoin-whitepaper.pdf">
-              <Download size={17} aria-hidden="true" /> Download PDF
-            </a>
-            <a href="/documents/rldcoin-whitepaper.md">Read source Markdown</a>
-          </div>
-          <p className="whitepaper-context">
-            A payment system for separated worlds: one RLD currency, local
-            settlement and prepared transfers between authoritative homes. The
-            paper develops its 21 million cap, public issuance work, independent
-            cancel-or-release controllers, execution proofs and explicit
-            acceptance policies, together with their assumptions and limits.
-          </p>
+    <>
+      <PageHero
+        eyebrow="Technical overview"
+        title={heading.slice(2)}
+        description={lead}
+      >
+        <div className="hero-actions">
+          <Button href={OVERVIEW_PDF}>Download V5 PDF</Button>
+          <Button href="/documents/rldcoin-overview.md" secondary>
+            Read Markdown
+          </Button>
         </div>
-      </section>
-      <div className="container whitepaper-layout">
-        <nav className="whitepaper-contents" aria-label="Paper contents">
-          <span>CONTENTS</span>
-          {sections.map((title) => (
-            <a href={`#${idFor(title)}`} key={title}>
-              {title}
-            </a>
-          ))}
-        </nav>
-        <details className="whitepaper-mobile-contents">
-          <summary>Contents · {sections.length} entries</summary>
-          <nav aria-label="Paper contents on mobile">
-            {sections.map((title) => (
-              <a href={`#${idFor(title)}`} key={title}>
-                {title}
-              </a>
-            ))}
-          </nav>
-        </details>
-        <article className="whitepaper-paper">
-          {blocks.slice(3).map((block, index) => {
-            if (block.startsWith("## ")) {
-              const title = block.slice(3).trim();
-              return (
-                <h2 id={idFor(title)} key={index}>
-                  {title}
-                </h2>
-              );
-            }
-            if (block.startsWith("![")) {
-              const match = block.match(
-                /^!\[(.*?)\]\(\/diagrams\/([a-z-]+)\.svg\)$/,
-              );
-              if (!match)
-                throw new Error(`Unsupported white paper figure: ${block}`);
-              const name = match[2];
-              if (!figureHeights[name])
-                throw new Error(`Unknown white paper figure: ${name}`);
-              return (
-                <TechnicalFigure
-                  key={index}
-                  name={name}
-                  height={figureHeights[name]}
-                  caption={match[1]}
-                />
-              );
-            }
-            if (block.startsWith("```text\n") && block.endsWith("\n```")) {
-              return (
-                <pre key={index} className="whitepaper-code">
-                  <code>{block.slice(8, -4).trim()}</code>
-                </pre>
-              );
-            }
-            return <p key={index}>{inline(block.replace(/\n/g, " "))}</p>;
-          })}
+      </PageHero>
+      <section className="section guide-section">
+        <article className="container narrow prose">
+          <p className="updated-label">{linkedText(edition)}</p>
+          {body.map((block, index) =>
+            block.startsWith("## ") ? (
+              <h2
+                key={index}
+                id={block
+                  .slice(3)
+                  .toLowerCase()
+                  .replace(/[^a-z0-9]+/g, "-")}
+              >
+                {block.slice(3)}
+              </h2>
+            ) : (
+              <p key={index}>{linkedText(block)}</p>
+            ),
+          )}
+          <div className="guide-next-links">
+            <Button href="/network">See V5 status</Button>
+            <Button href="/developers" secondary>
+              Developer guide
+            </Button>
+          </div>
+          <Note title="Publication archive">
+            The{" "}
+            <a href="/whitepaper/2026-10-20">
+              original white paper of 20 October 2026
+            </a>{" "}
+            describes an earlier issuance schedule and proof design. This
+            overview documents the V5 research code and leaves that publication
+            unchanged.
+          </Note>
         </article>
-      </div>
-    </div>
+      </section>
+    </>
   );
 }

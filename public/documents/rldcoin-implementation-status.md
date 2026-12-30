@@ -1,30 +1,29 @@
-# Rldcoin — Publication and implementation scope
+# Rldcoin V5 implementation status
 
-Reviewed 20 October 2026. The current [white paper](https://rldcoin.com/whitepaper), dated 20 October 2026, is bound by the [prefix-root amendment publication record](https://rldcoin.com/documents/rldcoin-whitepaper-release-2026-10-20-prefix.json).
+Reviewed 30 December 2026 against [protocol revision a792cbf](https://github.com/RunlaiDeng/rldcoin/tree/a792cbf6094b4c629df56ed8e09244d0ec43688a). No mainnet has launched. Research balances have no monetary value.
 
-## What is specified
+## Native ledger
 
-The paper defines one RLD monetary identity, a 21 million lifetime issuance cap and zero initial allocation. It composes local PBFT settlement, stable-grant public-work issuance, funded source-bound receiving capabilities, independent cancel-or-release controllers, one-time destination import or rejection, rejection-only recovery after release, recursive execution relations and explicit acceptance covers. Canonical objects, finite resource limits and conditional safety/progress arguments appear in the paper.
+The Rust workspace builds the protocol, node and command-line tools. The [executable profile](https://github.com/RunlaiDeng/rldcoin/blob/a792cbf6094b4c629df56ed8e09244d0ec43688a/spec/EXECUTABLE_PROFILE.json) binds the source and locked dependencies to segmented full replay. The default distribution no longer uses RISC Zero. Verification requires all preceding segments and each committee’s public inventory. A segment holds up to 16 steps.
 
-## What publication does not establish
+Each committee of one or four validators has 65,536 signing positions. The final position is reserved for a [signed handoff](https://github.com/RunlaiDeng/rldcoin/blob/a792cbf6094b4c629df56ed8e09244d0ec43688a/docs/operations/EPOCHS.zh-CN.md). Both committees must approve the change. Once the outgoing committee records it, the next height uses the new committee’s keys. Ledger height continues across these changes. Without a timely handoff, ordinary work pauses.
 
-Publication does not provide a completed monetary implementation, authenticated executable RLD guest images, independent security qualification, measured proving costs, achieved payment latency or sustained payment capacity. Cryptographic backend soundness, program correctness, durable custody, anti-rollback protection, available current data, funded archives and succession require their own evidence.
+The ledger admits certified Mint operations, local payments and selected services. Its research budget starts with zero allocation and allows up to 4,096,000,000 RLD. One slot opens each second across the network until all slots are open. Each certified Mint consumes one eligible slot and issues 1 RLD.
 
-No active mainnet or operational interstellar payment route is established. An actual monetary launch needs a separately authenticated zero-initial-issuance, zero-allocation genesis, fresh monetary keys and explicit adoption of the completed executable construction. This website implements no wallet connection, token sale or transactions.
+## Identity and migration
 
-## Existing code and historical observations
+V5 uses ML-DSA-65 signatures for wallet authorization, admission, consensus and node messages. Peers require TLS 1.3, X25519MLKEM768 hybrid key exchange and pinned ML-DSA-65 certificates. Use fresh keys and a separate directory for a new research domain. The desktop preview defaults to offline mode. V4 wallets, signed operations, balances and checkpoints cannot migrate.
 
-The [protocol repository](https://github.com/RunlaiDeng/rldcoin) maintains source-specific implementation requirements, results and limits. Existing testnets and ground candidates retain their separate protocol identities and no-value scope. Their observations do not automatically implement or qualify this construction. Test balances and keys never migrate into monetary assets or authority.
+## How to interpret a run
 
-Earlier successes and failures remain historical under their exact sources and assumptions. The website's [network page](https://rldcoin.com/network) separates its current publication scope from a clearly labeled historical ground-evidence section. That section neither retroactively passes failed scopes nor supplies evidence for the new construction. External operator telemetry may be stale or unavailable and is not independent verification.
+Loopback connection tests stop at height zero. Separate payment and restart tests use synthetic balances. The [settlement exercise](https://github.com/RunlaiDeng/rldcoin/blob/a792cbf6094b4c629df56ed8e09244d0ec43688a/tools/settlement/README.zh-CN.md) describes the evidence needed to verify a certified Mint and two linked payments from a validator and observer. Agreement between two endpoints alone cannot establish that independent operators run them.
 
-The old overview, editorial-separation record, superseded publication receipts, prior paper and obsolete figures are retained byte-for-byte in the website repository's non-served historical archive and Git history. They are not current operating instructions. The current [mechanism overview](https://rldcoin.com/documents/rldcoin-overview.md) summarizes the paper without inheriting the old supply, confirmation, maturity, channel or global-work selection rules.
+The [recovery trial](https://github.com/RunlaiDeng/rldcoin/blob/a792cbf6094b4c629df56ed8e09244d0ec43688a/tools/soak/RECOVERY.zh-CN.md) followed two early handoffs. Four validators and an observer shared one machine. Of 9,000 status requests, 8,925 returned verifiable results and 75 received HTTP 503. After all processes restarted, the five nodes resynchronized in 4.898 seconds. The ledger was idle at height 2, with zero issuance. This trial measured reads and process recovery only.
 
-## Inspect the current sources
+[Two-domain experiments](https://github.com/RunlaiDeng/rldcoin/blob/a792cbf6094b4c629df56ed8e09244d0ec43688a/tools/v5/V5-ROOTS.zh-CN.md) use fixed examples and separate verification rules. Their proofs cannot authorize a cross-domain transfer on the native ledger.
 
-- [Canonical Markdown](https://rldcoin.com/documents/rldcoin-whitepaper.md)
-- [Canonical PDF](https://rldcoin.com/documents/rldcoin-whitepaper.pdf)
-- [Publication record](https://rldcoin.com/documents/rldcoin-whitepaper-release-2026-10-20-prefix.json)
-- [Developer resources](https://rldcoin.com/developers)
-- [Protocol repository](https://github.com/RunlaiDeng/rldcoin)
-- [Website repository](https://github.com/RunlaiDeng/rldcoin-website)
+## Open work
+
+Long-running handoffs across independent operators, compact proofs for arbitrary histories, operational cross-domain settlement, independent load and recovery tests, and a full [independent security assessment](https://github.com/RunlaiDeng/rldcoin/blob/a792cbf6094b4c629df56ed8e09244d0ec43688a/docs/operations/V5_AUDIT_SCOPE.zh-CN.md) remain open. A monetary launch would require a separate signed genesis with zero initial issuance.
+
+[Read the V5 overview](https://rldcoin.com/whitepaper) · [Developer guide](https://rldcoin.com/developers) · [Network status](https://rldcoin.com/network)

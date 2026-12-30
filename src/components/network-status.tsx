@@ -1,59 +1,51 @@
 import { ArrowUpRight } from "lucide-react";
-import { TESTNET, CONTENT_REVIEW_DATE } from "@/lib/site";
+import { CONTENT_REVIEW_DATE, PROTOCOL_REVISION, sources } from "@/lib/site";
 
 export function NetworkStatusPanel() {
   return (
     <section
       className="live-panel"
-      aria-label="Publication and development summary"
+      aria-label="Native V5 research configuration"
     >
       <div className="live-panel-top">
         <div>
           <span className="eyebrow plain">
-            RESEARCH / NO MONETARY DEPLOYMENT
+            Native V5 / Ledger configuration
           </span>
-          <h2>No mainnet has launched.</h2>
+          <h2>One local ledger, replayed in full</h2>
         </div>
-        <div className="live-badge is-pending">Research design</div>
+        <div className="live-badge is-pending">Research only</div>
       </div>
       <div className="live-metrics">
         <div>
-          <span>Test assets</span>
-          <strong>No value</strong>
-          <small>Never become mainnet balances or authority</small>
+          <span>Validators per committee</span>
+          <strong>1 or 4</strong>
+          <small>One or three votes required</small>
         </div>
         <div>
-          <span>Protocol acceptance</span>
-          <strong>Incomplete</strong>
-          <small>Independent qualification remains required</small>
+          <span>Steps per segment</span>
+          <strong>16</strong>
+          <small>Maximum segment size</small>
         </div>
         <div>
-          <span>Ground candidates</span>
-          <strong>Separate scopes</strong>
-          <small>Exact source and fault assumptions matter</small>
+          <span>Signing positions</span>
+          <strong>65,536</strong>
+          <small>Per committee, including handoff</small>
         </div>
         <div>
-          <span>Physical routes</span>
-          <strong>Unqualified</strong>
-          <small>Illustrations do not establish operating links</small>
+          <span>Initial allocation</span>
+          <strong>0 RLD</strong>
+          <small>Fresh research keys required</small>
         </div>
       </div>
-      <p className="status-scope">
-        The current paper specifies a research construction. Existing testnets
-        and ground candidates retain separate identities and evidence scopes.
-        Their observations do not establish an implementation of this design.
-      </p>
       <div className="live-panel-bottom">
         <p>
-          Content reviewed {CONTENT_REVIEW_DATE}. Live telemetry is not fetched
-          here; this summary cannot establish current availability. External
-          status may be stale or unavailable and is an operator observation.
+          Configuration reviewed {CONTENT_REVIEW_DATE}. This page does not poll
+          live nodes.
         </p>
-        <a href={TESTNET}>
-          Testnet guide <ArrowUpRight size={14} aria-hidden="true" />
-        </a>
-        <a href="https://api.rldcoin.com/v1/testnet/earth/status">
-          Operator telemetry <ArrowUpRight size={14} aria-hidden="true" />
+        <a href={sources.native}>
+          Revision {PROTOCOL_REVISION.slice(0, 7)}{" "}
+          <ArrowUpRight size={14} aria-hidden="true" />
         </a>
       </div>
     </section>

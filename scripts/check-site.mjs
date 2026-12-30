@@ -1,6 +1,8 @@
 // Audit rendered pages, canonical metadata and all local navigation targets.
 // Usage: node scripts/check-site.mjs http://127.0.0.1:3100
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 
 const base = new URL(process.argv[2] || "http://127.0.0.1:3100");
 const canonicalOrigin = "https://rldcoin.com";
@@ -14,10 +16,13 @@ async function read(path) {
         const response = await fetch(new URL(path, base), {
           signal: AbortSignal.timeout(20000),
         });
+        const bytes = Buffer.from(await response.arrayBuffer());
         return {
+          digest: createHash("sha256").update(bytes).digest("hex"),
+          indexing: response.headers.get("x-robots-tag"),
           status: response.status,
           type: response.headers.get("content-type") || "",
-          text: await response.text(),
+          text: bytes.toString("utf8"),
         };
       })(),
     );
@@ -31,8 +36,47 @@ const urls = [...sitemap.text.matchAll(/<loc>([^<]+)<\/loc>/g)].map(
 );
 const links = new Set();
 const titles = new Set();
-for (const url of urls) {
+const archive = "/whitepaper/2026-10-20";
+const retired =
+  /21,000,000 RLD|21 million RLD|0\.005126953125|EARTH_FRESH_TESTNET|api\.rldcoin\.com|forum\.rldcoin\.com|v54 · ORDINARY CYCLE/i;
+assert(
+  !urls.some((url) => url.pathname === archive),
+  "archive in main sitemap",
+);
+for (const expected of ["/", "/rld", "/whitepaper", "/network", "/faq"]) {
+  assert(
+    urls.some((url) => url.pathname === expected),
+    `missing from sitemap: ${expected}`,
+  );
+}
+for (const url of [...urls, new URL(archive, canonicalOrigin)]) {
   const page = await read(url.pathname);
+  if (url.pathname === archive) {
+    if (
+      page.indexing !== "noindex" ||
+      !page.text.includes("Historical publication")
+    )
+      failures.push("Archive labeling or search exclusion missing");
+  } else {
+    if (retired.test(page.text))
+      failures.push(`${url.pathname}: retired content`);
+    if (
+      ["/", "/rld", "/whitepaper", "/faq"].includes(url.pathname) &&
+      !page.text.includes("4,096,000,000 RLD")
+    )
+      failures.push(`${url.pathname}: missing V5 budget`);
+    if (
+      url.pathname === "/network" &&
+      (!page.text.includes("8,925") ||
+        !page.text.includes("65,537") ||
+        page.text.includes("Ledger step limit"))
+    )
+      failures.push(
+        "Network: expected the reviewed handoff and recovery results",
+      );
+    if (!page.text.includes("No mainnet"))
+      failures.push(`${url.pathname}: missing research status`);
+  }
   if (page.status !== 200)
     failures.push(`${url.pathname}: HTTP ${page.status}`);
   if ([...page.text.matchAll(/<h1(?:\s|>)/g)].length !== 1)
@@ -69,6 +113,29 @@ for (const link of links) {
     if (!page.text.includes(`id="${id}"`))
       failures.push(`${link}: missing anchor`);
   }
+}
+// Compare the served bytes with the reviewed checkout, including the original paper.
+const publicPaths = [
+  "documents/rldcoin-overview.md",
+  "documents/rldcoin-implementation-status.md",
+  "documents/rldcoin-v5-overview.pdf",
+  "documents/rldcoin-whitepaper.md",
+  "documents/rldcoin-whitepaper.pdf",
+  "documents/rldcoin-whitepaper-release-2026-10-20-prefix.json",
+  "diagrams/authority-transfer.svg",
+  "diagrams/issuance-strands.svg",
+];
+for (const path of publicPaths) {
+  const file = await read("/" + path);
+  const expected = createHash("sha256")
+    .update(readFileSync(new URL("../public/" + path, import.meta.url)))
+    .digest("hex");
+  if (file.status !== 200 || file.digest !== expected)
+    failures.push(`${path}: unexpected file`);
+  const historical =
+    path.includes("whitepaper") || path.startsWith("diagrams/");
+  if (historical !== !!file.indexing?.includes("noindex"))
+    failures.push(`${path}: wrong indexing`);
 }
 const missing = await read("/__missing_review_page__");
 if (missing.status !== 404)

@@ -1,0 +1,133 @@
+.panel {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(32px, 7vw, 100px);
+  padding: clamp(24px, 5vw, 64px);
+  border-radius: 14px;
+  background: var(--ink);
+  color: #fff;
+}
+
+.kicker {
+  color: var(--accent-light);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+
+.panel h2 {
+  margin: 12px 0 16px;
+  font-size: clamp(28px, 3vw, 39px);
+  letter-spacing: -0.04em;
+}
+
+.panel p {
+  color: #c4d5dd;
+  font-size: 15px;
+}
+
+.years {
+  border: none;
+  padding: 0;
+  margin: 26px 0 0;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  min-width: 0;
+  max-width: 360px;
+}
+
+.years legend {
+  padding: 0 0 10px;
+  color: #c4d5dd;
+  font-size: 13px;
+}
+
+.years label {
+  position: relative;
+}
+
+.years input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.years span {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  border: 1px solid #66808d;
+  border-radius: 5px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.years input:hover + span {
+  border-color: var(--accent-light);
+}
+
+.years input:checked + span {
+  background: var(--accent-light);
+  color: var(--ink);
+  border-color: var(--accent-light);
+}
+
+.years input:focus-visible + span {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.result {
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+.result strong {
+  display: block;
+  color: var(--accent-light);
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(30px, 4.2vw, 60px);
+  font-weight: 550;
+  line-height: 1.2;
+  letter-spacing: -0.045em;
+  margin: 8px 0;
+}
+
+.track {
+  margin: 20px 0;
+  background: #43616f;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.track > div {
+  height: 10px;
+  background: var(--accent-light);
+}
+
+.result p {
+  font-size: 14px;
+}
+
+@media (max-width: 800px) {
+  .panel {
+    grid-template-columns: 1fr;
+  }
+  .result strong {
+    font-size: clamp(27px, 9vw, 48px);
+  }
+}
+
+@media (forced-colors: active) {
+  .years input:checked + span {
+    outline: 3px solid Highlight;
+    outline-offset: -4px;
+  }
+}

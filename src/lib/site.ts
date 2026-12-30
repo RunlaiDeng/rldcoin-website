@@ -1,23 +1,50 @@
 import type { Metadata } from "next";
+import { SUPPLY_CAP } from "./issuance";
 
 export const SITE = "https://rldcoin.com";
 export const REPOSITORY = "https://github.com/RunlaiDeng/rldcoin";
 export const WEBSITE_REPOSITORY =
   "https://github.com/RunlaiDeng/rldcoin-website";
-export const TESTNET = `${REPOSITORY}/blob/main/docs/operations/EARTH_FRESH_TESTNET.md`;
-export const DEVELOPER_FORUM =
-  "https://forum.rldcoin.com/category/4/nodes-development";
+export const PROTOCOL_REVISION = "a792cbf6094b4c629df56ed8e09244d0ec43688a";
+const source = `${REPOSITORY}/blob/${PROTOCOL_REVISION}`;
+export const sources = {
+  build: `${source}/README.md`,
+  profile: `${source}/spec/EXECUTABLE_PROFILE.json`,
+  native: `${source}/docs/operations/NATIVE_V5.zh-CN.md`,
+  desktop: `${source}/desktop/README.md`,
+  lab: `${source}/tools/research-vm/README.zh-CN.md`,
+  settlement: `${source}/tools/settlement/README.zh-CN.md`,
+  trials: `${source}/tools/v5/V5-ROOTS.zh-CN.md`,
+  issuance: `${source}/tools/economics/ISSUANCE.zh-CN.md`,
+  replay: `${source}/crates/protocol/src/replay.rs`,
+  epochs: `${source}/docs/operations/EPOCHS.zh-CN.md`,
+  recovery: `${source}/tools/soak/RECOVERY.zh-CN.md`,
+  audit: `${source}/docs/operations/V5_AUDIT_SCOPE.zh-CN.md`,
+  cold: `${source}/docs/roadmap/evidence/v5-epochs/four-cold.json`,
+} as const;
+export const OVERVIEW_PDF = "/documents/rldcoin-v5-overview.pdf";
 export const WHITEPAPER_RELEASE =
   "/documents/rldcoin-whitepaper-release-2026-10-20-prefix.json";
-export const CONTENT_REVIEW_DATE = "20 October 2026";
-export const EVIDENCE_REVIEW_DATE = "4 October 2026";
+export const REVIEWED = "2026-12-30";
+export const CONTENT_REVIEW_DATE = new Date(REVIEWED).toLocaleDateString(
+  "en-GB",
+  {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  },
+);
+export const BUDGET = `${SUPPLY_CAP.toLocaleString("en-US")} RLD`;
+export const INTRO =
+  "Rldcoin explores interstellar peer-to-peer payments. Follow a local transfer, explore RLD issuance and see what the V5 research build can verify.";
 
 export const navigation = [
   {
     name: "Learn",
     links: [
       ["About Rldcoin", "/about"],
-      ["How it works", "/how-it-works"],
+      ["How payments work", "/how-it-works"],
       ["RLD & issuance", "/rld"],
       ["Nodes & relays", "/node-network"],
       ["Safety & limits", "/you-need-to-know"],
@@ -26,7 +53,7 @@ export const navigation = [
   {
     name: "Resources",
     links: [
-      ["White paper", "/whitepaper"],
+      ["V5 technical overview", "/whitepaper"],
       ["Documents & source", "/resources"],
       ["FAQ", "/faq"],
     ],
@@ -66,35 +93,35 @@ export function pageMetadata(
 export const pages = {
   about: [
     "About Rldcoin",
-    "Why separated communities need local settlement and prepared payments in one native currency, runlai (RLD).",
+    "How communities could use one currency when they cannot stay in contact, and what Rldcoin V5 can test today.",
   ],
   rld: [
     "RLD & issuance",
-    "The 21 million RLD lifetime cap, zero initial allocation, public-work issuance and owner-funded payment fees explained.",
+    `Explore the V5 research budget of ${BUDGET}, zero initial allocation and the difference between open slots and certified Mint rewards.`,
   ],
   "how-it-works": [
-    "How Rldcoin works",
-    "Follow a local payment and a cross-domain transfer through receiving capacity, preparation, cancellation, release and import or rejection.",
+    "How payments work",
+    "Trace a 1 RLD research reward through two local payments. Explore how a proposed transfer between distant communities would differ.",
   ],
   "you-need-to-know": [
     "Safety & limits",
-    "Understand the separate assumptions behind ownership, valid execution, local consensus, available data, delivery and recovery.",
+    "Understand what V5 verifies, what to keep when testing a wallet, and why missing history leaves a balance unconfirmed.",
   ],
   developers: [
     "Develop Rldcoin",
-    "Protocol source, testnet guidance, review and contribution. Development uses no-value fixtures.",
+    "Build native V5, set up an isolated research domain and verify local payments against recorded checkpoints.",
   ],
   network: [
-    "Network & development",
-    "Current testnet scope, the distinction between design and qualification, and conditions for a future release.",
+    "V5 network status",
+    "Explore the native V5 research build, validator handoffs, the single-host recovery trial and remaining work before mainnet.",
   ],
   resources: [
     "Documents & source",
-    "Read the research revision, download its PDF and inspect its publication record and development source.",
+    "Read the V5 technical overview and find the source code, research client, lab instructions and settlement checks.",
   ],
   faq: [
     "Frequently asked questions",
-    "Answers about Rldcoin’s design, development, payments, node relay and long-term limits.",
+    "Answers about the V5 research build, RLD issuance, wallets, payments and communication delays.",
   ],
   privacy: [
     "Privacy",
@@ -109,78 +136,54 @@ export const pages = {
 export const faqs = [
   [
     "What is Rldcoin?",
-    "A research construction for interstellar peer-to-peer payments in runlai (RLD). Each balance has one authoritative home. Communities settle locally and move exact payments between homes through prepared, verified transfers.",
+    "Rldcoin is an open-source project exploring payments between communities separated by long communication delays. Each balance belongs to one local ledger. Local validators can confirm payments there while a distant link is down.",
   ],
   [
-    "Can I buy or use RLD today?",
-    "This publication establishes no active mainnet or consumer payment service. The website offers no token sale, exchange or wallet connection. Existing test assets have no monetary value and never migrate into a monetary genesis.",
+    "Is there a mainnet or token sale?",
+    "No. V5 runs in isolated research domains. Test balances have no monetary value and will never convert into mainnet funds. This site offers no sale, exchange or wallet connection.",
   ],
   [
-    "What is the supply and initial allocation?",
-    "The proposed lifetime cap is 21,000,000 RLD, with 10^24 atomic units per RLD. Spendable genesis and founder, investor, treasury and validator allocations are zero. No halving, tail emission or lost-money reissue is specified.",
+    "What is the V5 issuance budget?",
+    `The lifetime budget is ${BUDGET}. Each RLD contains 10²⁴ atomic units. The ledger starts at zero, with no founder, investor, treasury or validator allocation.`,
   ],
   [
-    "How is new RLD issued?",
-    "There are 4,096 roots of 1,000,000 unique slots. Successful Mint work consumes one eligible slot and pays 0.005126953125 RLD to its work author. All slots together sum to the cap. Claiming or relocating a range creates no RLD and does not replace Mint work.",
+    "Does one new RLD appear every second?",
+    "One slot opens each second across the whole schedule. Each certified Mint consumes one eligible slot and issues 1 RLD. Slots can sit unused, so actual issuance may lag behind the schedule. A later batch can use several previously opened slots.",
   ],
   [
-    "Can ordinary users mine?",
-    "The construction admits public Mint work under installed grants without prior RLD, stake or a compulsory pool. It proposes Argon2id with 64 MiB, three passes and one lane. A responsive accepted local quorum is still required. CPU admission does not establish profit, equal hardware opportunity or ASIC resistance; no production benchmark is claimed.",
+    "Can I mine with the desktop client?",
+    "The default preview stays offline with mining disabled. A configured research client can submit CPU work to its isolated domain. A queue receipt only acknowledges submission. The client must verify the output before it can show a confirmed reward.",
   ],
   [
-    "Does mining decide payment consensus?",
-    "No. Public work distributes a conserved issuance budget. Local PBFT uses admitted validators and a stated fault bound to order payments. A work solution neither grants a vote nor selects a global payment history.",
+    "Why can a balance be unconfirmed?",
+    "V5 needs the public key inventory for each committee and all earlier ledger segments to verify a balance. If those records are missing, the balance is unknown. Keep the data and restore the matching history before checking again.",
   ],
   [
-    "When will all RLD be mined?",
-    "No calendar date is promised. The work profile has no automatic retarget. Hardware progress may accelerate issuance, while lost grants or unavailable authority can leave actual issuance below the cap.",
+    "Can I import an earlier wallet?",
+    "V5 needs a fresh research domain and new keys. It cannot import V4 wallets, balances, signed transactions or checkpoints. Keep older files in a separate directory.",
   ],
   [
-    "Can a community pay while Earth is offline?",
-    "It can circulate distinct RLD already homed locally while its accepted local quorum and resources remain responsive. An issuance grant is not needed to pay existing balances. A minority partition cannot finalize. Ships should prepare local funds, custody and receiving arrangements before departure.",
+    "Does the ledger stop at 65,536 steps?",
+    "A committee has 65,536 signing positions. The final position is reserved for a handoff, which can happen earlier. Once the outgoing and incoming committees approve the change and the old committee records it, the ledger continues at the next height. A missing handoff pauses progress.",
   ],
   [
-    "Does each interstellar payment need a permission round trip?",
-    "Not after compatible receiving capacity is available. A destination preissues a funded coupon for one source, leaving future inputs unspecified. The payer selects inputs locally and can send a released package forward. New sources, unknown destinations or exhausted capacity still need setup.",
+    "Can V5 verify the ledger from a single short proof?",
+    "No. A verifier replays the history in segments of up to 16 steps. Compact proofs for selected two-domain examples remain a separate experiment.",
   ],
   [
-    "What happens when I prepare a payment?",
-    "The native ledger locks the exact escrow and delegates it to an independent one-decision controller. Historical proving can continue while other payments advance. The controller releases only when the required proof and material are ready, or certifies cancellation before release.",
+    "Where does V5 use post-quantum signatures?",
+    "Wallets, admission records, consensus votes and node messages use ML-DSA-65. Connections combine TLS 1.3, hybrid key exchange and a pinned certificate. The complete system still needs independent review.",
   ],
   [
-    "Can I cancel or get a refund?",
-    "Before release, an authorized controller cancellation permits one local return; performed preparation service stays paid. After release, only certified permanent destination rejection permits recovery. Silence, transport expiry, a missing receipt or a deadline cannot refund the released amount. Failed authority can strand funds.",
+    "Could a ship keep trading if it loses contact with Earth?",
+    "In the design, a ship can use funds already assigned to its own ledger while enough local validators and data remain available. A new instruction from Earth must wait for a physical communication path.",
   ],
   [
-    "When can the recipient pay someone else?",
-    "After the destination verifies the complete released package, durably installs current material and finalizes one-time import. The recipient can then pay locally without waiting for a message to return to the source. Transport custody alone grants no balance.",
+    "Can a payment cross between domains today?",
+    "The project has tested fixed examples separately. The native V5 ledger handles local payments only. No operational interstellar route exists.",
   ],
   [
-    "Are payments instant across stars?",
-    "No. A cross-domain payment follows actual communication or carriage opportunities. Local settlement does not wait for a distant vote, but its real latency and proof cost still require measurement. The current construction has no claimed achieved latency or daily volume.",
-  ],
-  [
-    "Who receives the fees?",
-    "Every owner-initiated local or cross-domain payment includes a positive RLD service fee and a positive share for a verifiable prior Mint work author. Exact authorized existing balances fund them, including any sponsor contribution. Service terms cover consensus, verification and archival reserves; relays and renewal have separately funded contracts.",
-  ],
-  [
-    "Will every community accept the same RLD?",
-    "Not automatically. Acceptance covers define finite authority families and security rules a recipient accepts. Two balances can share the RLD denomination but differ in exposure and acceptance. Signed broadening requires verified inclusion; narrowing needs additional ancestry evidence. An incident can quarantine the entire covered portion.",
-  ],
-  [
-    "How does the state commitment grow?",
-    "Counted binary prefix trees commit exact keys and values, branch positions and child counts. Updates share unchanged branches; the root depends on the records, not their insertion order. Membership and adjacent-neighbor absence proofs retain a 64-branch limit. Complete current data, permanent decisions and funded history custody remain necessary; a smaller proof does not supply missing data or establish throughput.",
-  ],
-  [
-    "What do recursive execution receipts prove?",
-    "Under a correct authenticated RLD program and a sound proof backend, they establish monetary execution without carrying every historical event. They do not reveal unseen valid quorum forks or supply missing current data. The paper’s reference adapter is not an implemented or independently qualified RLD guest.",
-  ],
-  [
-    "What keeps long journeys and old records working?",
-    "Finite signing schedules, retained controller authority, complete current data, permanent decisions, funded archives and authenticated succession all matter. Renewals need resources. No finite reserve funds infinite service, and key or authority loss can halt progress.",
-  ],
-  [
-    "How do I take part?",
-    "Read the paper, inspect the exact implementation and follow its repository instructions. Mechanism review, code and documentation all help. Current experiments remain no-value; a published paper or successful build does not establish monetary adoption, independent security or a physical stellar route.",
+    "Where can I check a result?",
+    "The network page links to the reviewed protocol revision. The developer guide distinguishes connection checks, synthetic payment tests and the evidence required to verify a mined reward and two payments.",
   ],
 ] as const;

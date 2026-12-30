@@ -107,8 +107,8 @@ export function NodeMeshExplorer() {
               : layer === "networks"
                 ? "Each domain settles distinct locally homed funds under its accepted quorum."
                 : layer === "journey"
-                  ? "A released payment package follows contacts; only verified import grants destination use."
-                  : "Route hints suggest contacts; authenticated neighbors do not grant monetary authority."}
+                  ? "The destination must verify and accept the payment before the recipient can spend it."
+                  : "Route hints help find the next contact. Forwarding a package gives the relay no spending rights."}
           </p>
           <button
             type="button"

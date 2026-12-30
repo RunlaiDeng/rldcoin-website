@@ -8,25 +8,25 @@ const steps = [
   {
     title: "Prepare locally",
     label: "SOURCE / CANCELABLE ESCROW",
-    text: "With compatible receiving capacity already available, the owner selects exact inputs and fees. The source locks escrow in an independent controller. Historical proving proceeds while other local payments continue. Before release, certified controller cancellation permits one local return; performed preparation service remains paid.",
+    text: "The sender selects the funds and fees. The local ledger locks the amount under a separate controller. Until release, that controller can certify a cancellation and return the funds once. Preparation fees still apply.",
     icon: LockKeyhole,
   },
   {
     title: "Release and carry",
     label: "CONTROLLER / ONE TERMINAL DECISION",
-    text: "The controller certifies Exported only when its execution receipt and complete required material are ready. This excludes cancellation. Carriers move the exact package through actual contacts. A custody acknowledgment records retained bytes; it grants no destination balance.",
+    text: "Once the package is complete, the controller certifies release and rules out cancellation. A relay may store it until the next contact. Its acknowledgment only confirms that it has the data.",
     icon: Radio,
   },
   {
     title: "Import and spend",
     label: "DESTINATION / ACCEPTANCE OUTCOME",
-    text: "The destination checks the proof, matching certificate, original coupon, accepted authority cover and complete current data. It durably installs that material and imports once. The recipient can then pay locally without a source reply. The same object cannot also be rejected or refunded.",
+    text: "The destination checks the sender’s authority, the original reservation and the full payment record. If it accepts, it credits the recipient once. The recipient can spend locally without waiting for a return message.",
     icon: Fingerprint,
   },
   {
     title: "Reject and recover",
     label: "DESTINATION / ALTERNATIVE OUTCOME",
-    text: "Permanent certified rejection excludes import. Only that rejection, carried back to the source, permits one post-release recovery under the original fee terms. A timeout or missing acknowledgment never refunds. If the necessary authority or return path is unavailable, the amount can remain stranded.",
+    text: "The destination can permanently reject the payment instead of accepting it. Only that signed decision, delivered back to the source, permits recovery after release. A missing reply can leave the funds pending indefinitely.",
     icon: Check,
   },
 ];
@@ -151,7 +151,7 @@ function TransferMap({
                   : selected >= 2
                     ? selected === 3
                       ? "Certified rejection"
-                      : "Import; then local use"
+                      : "Imported for local use"
                     : "Await verified evidence"}
             </text>
             <text
@@ -223,8 +223,8 @@ export function TransferExplorer() {
     <div className={styles.transfer}>
       <div className={styles.transferFigure}>
         <div className={styles.transferFigureTop}>
-          <span className={styles.overline}>EVIDENCE JOURNEY / 02</span>
-          <span>Paper mechanism · alternative outcomes</span>
+          <span className={styles.overline}>CROSS-DOMAIN DESIGN</span>
+          <span>Proposed transfer · two possible outcomes</span>
         </div>
         <TransferMap selected={selected} mobile={false} />
         <TransferMap selected={selected} mobile />
@@ -281,12 +281,8 @@ export function TransferExplorer() {
         </div>
       </div>
       <p className={styles.transferCaption}>
-        Receiving capacity is arranged before this journey. Preparation can
-        cancel locally before release. After release, choose either destination
-        outcome above: import or permanent rejection. Rejection follows an
-        alternative branch; it cannot refund an imported payment. Actual
-        progress depends on accepted quorums, available data and physical
-        contacts.
+        Steps 1 and 2 prepare and release the payment. Choose 3 or 4 to explore
+        the two possible outcomes. A payment can finish only once.
       </p>
     </div>
   );

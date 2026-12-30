@@ -3,6 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import { Logo } from "./ui";
 import {
   REPOSITORY,
+  OVERVIEW_PDF,
   WEBSITE_REPOSITORY,
   CONTENT_REVIEW_DATE,
 } from "@/lib/site";
@@ -22,10 +23,10 @@ const columns = [
   [
     "Read",
     [
-      ["White paper", "/whitepaper"],
-      ["Download PDF", "/documents/rldcoin-whitepaper.pdf"],
+      ["V5 technical overview", "/whitepaper"],
+      ["Download V5 PDF", OVERVIEW_PDF],
       ["Documents & source", "/resources"],
-      ["Network & development", "/network"],
+      ["V5 status", "/network"],
     ],
   ],
   [
@@ -34,7 +35,7 @@ const columns = [
       ["Develop Rldcoin", "/developers"],
       ["Protocol source", REPOSITORY],
       ["Website source", WEBSITE_REPOSITORY],
-      ["Community forum", "https://forum.rldcoin.com/"],
+      ["Report an issue", `${WEBSITE_REPOSITORY}/issues`],
     ],
   ],
 ] as const;
@@ -71,12 +72,9 @@ export function Footer() {
           </div>
         </div>
         <div className="footer-stage">
-          <p>
-            No-value testnets · No mainnet · Content reviewed{" "}
-            {CONTENT_REVIEW_DATE}.
-          </p>
+          <p>V5 research only · No mainnet · Reviewed {CONTENT_REVIEW_DATE}.</p>
           <Link href="/network">
-            Development scope <span aria-hidden="true">↗</span>
+            Research limits <ArrowUpRight size={14} aria-hidden="true" />
           </Link>
         </div>
         <div className="footer-bottom">

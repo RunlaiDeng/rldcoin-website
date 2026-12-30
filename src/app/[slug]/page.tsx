@@ -2,17 +2,17 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Button, Eyebrow, Note, PageHero, TextLink } from "@/components/ui";
 import { TransferExplorer } from "@/components/transfer-explorer";
-import { PublicEvidence } from "@/components/public-evidence";
+import { IssuanceTimeline } from "@/components/issuance-timeline";
 import { NetworkStatusPanel } from "@/components/network-status";
 import {
   CONTENT_REVIEW_DATE,
-  DEVELOPER_FORUM,
+  BUDGET,
+  OVERVIEW_PDF,
+  sources,
   pages,
   pageMetadata,
   REPOSITORY,
-  TESTNET,
   WEBSITE_REPOSITORY,
-  WHITEPAPER_RELEASE,
   faqs,
 } from "@/lib/site";
 
@@ -66,77 +66,42 @@ function About() {
     <>
       <PageHero
         eyebrow="About Rldcoin"
-        title="A local economy should not wait for another star."
-        description="Rldcoin explores how one currency can move between communities that cannot stay in continuous contact."
+        title="What happens to money when contact breaks?"
+        description="Rldcoin is an open-source project exploring peer-to-peer payments across long distances. It starts with a problem that can be tested on Earth."
       />
       <section className="section">
         <div className="container narrow prose">
-          <h2>Start with the distance</h2>
+          <h2>Buying supplies in isolation</h2>
           <p>
-            A community on a ship or another world needs to trade while Earth is
-            unreachable. Waiting for a distant vote on every purchase would make
-            ordinary commerce depend on the journey time of a message. Rldcoin’s
-            paper starts with a different arrangement: give each balance one
-            authoritative home and settle its payments there.
+            Imagine a ship that can only exchange messages with Earth during
+            occasional contact windows. The crew still needs to buy meals and
+            pay for repairs between those windows. Asking Earth to confirm each
+            purchase would leave everyone waiting.
           </p>
-          <h2>One currency, many local homes</h2>
+          <h2>One home for each balance</h2>
           <p>
-            runlai (RLD) is the sole native currency. A home, called a domain,
-            maintains its accepted local validators and available balances.
-            Owners authorize payments; local consensus orders them. Separate
-            communities can circulate distinct funds during disconnection as
-            long as their own quorums and resources remain available.
+            In the Rldcoin design, a community maintains its own ledger, called
+            a domain. A ship could take funds assigned to its domain before
+            departure. As long as enough local validators can communicate and
+            verify the records, those funds can change hands aboard the ship.
           </p>
           <p>
-            Moving between homes requires surrendering the old spending right
-            before a new one is installed. Copying a ledger, carrying a private
-            key or relaying a message cannot create a second balance. Import
-            relocates the same RLD under one common monetary identity.
+            Each unit of RLD can be spent in only one domain at a time. A copy
+            of an Earth wallet cannot give the crew a second place to spend the
+            same balance. Moving funds between domains requires a verified
+            transfer of that right.
           </p>
-          <h2>Prepare before the long journey</h2>
+          <h2>What the research build covers</h2>
           <p>
-            A destination first supplies funded receiving capacity for one
-            source and agreed acceptance terms. The payer can choose actual
-            inputs later. Local preparation locks the exact amount in a separate
-            controller, which makes one decision: cancel or release. Other local
-            payments can continue while its historical execution proof is built.
+            Native V5 runs on a local research ledger. It lets developers study
+            issuance, signed payments and the history a second node needs to
+            verify them. Separate experiments test transfers between two
+            domains. There is no operational interstellar payment route.
           </p>
-          <p>
-            After release, a complete payment package travels through real
-            contacts. The destination verifies it and imports or permanently
-            rejects once. A recipient can spend imported RLD locally without
-            sending a receipt back to the source. Unknown destinations and
-            depleted receiving capacity still need setup.
-          </p>
-          <h2>A finite supply and explicit operating costs</h2>
-          <p>
-            The proposed lifetime cap is 21 million RLD, with zero spendable
-            genesis and no founder, investor, treasury or validator allocation.
-            Public work issues the fixed budget. Existing RLD pays payment,
-            work-author, relay and archival services. Continued operation needs
-            funded capacity and renewal; no finite reserve promises eternal
-            service.
-          </p>
-          <TextLink href="/rld">Understand RLD and its issuance</TextLink>
-          <h2>A construction with stated assumptions</h2>
-          <p>
-            Local validators, execution proofs, signing custody and available
-            data each have a separate role. The paper makes those dependencies
-            explicit. A shared currency does not mean every community accepts
-            every other authority, and a valid proof cannot expose an unseen
-            conflicting quorum certificate.
-          </p>
-          <Note title="Current stage">
-            The current paper describes a research construction. Existing
-            implementations and no-value testnets have their own scope. Monetary
-            implementation, measured performance and independent security still
-            need evidence. No mainnet or operational interstellar payment route
-            is established by this publication.
-          </Note>
           <div className="guide-next-links">
             <Button href="/how-it-works">Follow a payment</Button>
-            <Button href="/whitepaper" secondary>
-              Read the white paper
+            <Button href="/network" secondary>
+              See V5 status
             </Button>
           </div>
         </div>
@@ -150,117 +115,50 @@ function Money() {
     <>
       <PageHero
         eyebrow="RLD & issuance"
-        title="One currency. A finite issuance budget."
-        description="runlai (RLD) pays principal and native protocol fees. The paper fixes a 21 million lifetime cap and zero initial allocation."
+        title={`A lifetime budget of ${BUDGET}`}
+        description="V5 starts with zero allocation. RLD is the only unit for payments and fees in the research ledger. Each RLD divides into 10²⁴ atomic units."
       />
-      <section className="section">
-        <div className="container">
-          <div className="progress-grid">
-            <article>
-              <h2>21,000,000 RLD</h2>
-              <p>
-                Lifetime issuance cap under the construction’s execution,
-                ordering and custody assumptions.
-              </p>
-            </article>
-            <article>
-              <h2>Zero allocation</h2>
-              <p>
-                No spendable genesis, founder reserve, investor, treasury or
-                validator allocation.
-              </p>
-            </article>
-            <article>
-              <h2>10²⁴ atomic units</h2>
-              <p>
-                Per RLD. Moving to another domain creates neither a wrapped
-                token nor new supply.
-              </p>
-            </article>
-          </div>
+      <section className="section guide-section">
+        <div className="container" id="issuance">
+          <IssuanceTimeline />
         </div>
       </section>
       <section className="section soft-section">
         <div className="container narrow prose">
-          <h2 id="issuance">How the budget becomes RLD</h2>
+          <h2>Where the limit comes from</h2>
           <p>
-            The budget consists of 4,096 roots, each containing 1,000,000 unique
-            issuance slots. Successful Mint work consumes one eligible slot and
-            pays its work author 0.005126953125 RLD. All 4,096,000,000 slots
-            together sum to the cap. A slot can be exercised only once.
+            V5 divides the budget into 4,096 groups called roots. Each root
+            contains one million unique slots. All roots share a single clock
+            and each slot can be used only once. The design sets aside no RLD
+            for founders, investors, validators or a treasury.
           </p>
-          <h2>Claiming a range is different from mining it</h2>
+          <h2 id="mining">How work becomes a reward</h2>
           <p>
-            Public proportional-work claims can select up to 256 unconsumed
-            slots for relocation under funded receiving terms. Claiming pays no
-            RLD and replaces no later Mint work. It moves only those exact
-            entitlements through the same prepare, release and install-or-reject
-            mechanism used for typed transfers.
-          </p>
-          <p>
-            A stable placement grant identifies the selected range. Splitting an
-            unrelated range does not invalidate that claim’s work. Moving,
-            consuming or delegating a selected slot can. Every installation or
-            return preserves its unique slot identity and receives a new grant;
-            it never copies the budget.
-          </p>
-          <h2 id="mining">Public work during isolation</h2>
-          <p>
-            A community with an installed grant and a responsive accepted local
-            quorum can admit Mint work without an existing RLD balance, stake or
-            compulsory pool. The proposed profile is Argon2id with 64 MiB
-            memory, three passes and one lane. Work distributes issuance; it
-            does not choose a global payment history or grant validator votes.
+            A miner submits Argon2id work for an eligible slot. Validators check
+            the work and the slot against the ledger. When they certify a Mint,
+            the ledger consumes the slot and credits the worker with 1 RLD. A
+            solution waiting in a queue earns nothing on its own.
           </p>
           <p>
-            CPU participation does not establish profitability, equal access or
-            ASIC resistance. Hardware advantage, bootstrap authority, bounded
-            sponsored admission and censorship remain real considerations. The
-            profile and its proving costs have no claimed production benchmark.
+            If no miners claim today’s slots, they can remain open for later.
+            Several earlier slots may be used in one second. The schedule
+            therefore sets a cumulative limit, while the timing of actual
+            rewards depends on valid work and confirmation.
           </p>
-          <h2>No promised exhaustion date</h2>
+          <h2 id="fees">Where payment fees go</h2>
           <p>
-            There is no halving, automatic difficulty retarget, tail emission or
-            reissue of lost or retired RLD. Hardware progress may accelerate
-            issuance. Lost grants, unavailable controllers or unreachable
-            authorities can leave actual issuance below the cap. Creating a new
-            domain cannot replenish it.
+            The local payment exercise tracks a service fee, a share for an
+            earlier work author and a reserve for archiving. The sender funds
+            them from existing RLD. Paying fees does not open another slot.
           </p>
-          <h2 id="fees">Who pays for a payment?</h2>
-          <p>
-            Every owner-initiated local or cross-domain payment includes a
-            positive RLD service fee and a positive share for a verifiable prior
-            Mint work author, funded from exact authorized existing balances.
-            The work-author share is at least one atomic unit. A funded sponsor
-            may pay on an owner’s behalf. Mint itself requires no RLD admission
-            fee, so first issuance has no prior-balance prerequisite.
-          </p>
-          <p>
-            Service terms cover consensus, verification and an archival-reserve
-            contribution. Cross-domain terms also bind destination and recovery
-            charges before preparation. Performed preparation service remains
-            paid after cancellation. Relay contracts and renewal have their own
-            funded terms; receipts cannot create a subsidy.
-          </p>
-          <h2>Same denomination, explicit acceptance</h2>
-          <p>
-            Communities choose which authority families and security rules they
-            accept. The paper calls these finite policies acceptance covers. Two
-            balances can both be RLD while carrying different accepted exposure.
-            Common denomination alone guarantees neither universal acceptance
-            nor equal market value.
-          </p>
-          <Note title="No sale or monetary launch">
-            These are the current paper’s monetary rules. This website offers no
-            RLD sale, exchange, mining download or wallet connection. Existing
-            test assets have no monetary value and never become mainnet assets.
+          <Note title="Research units only">
+            No mainnet has launched. The timeline models the issuance rules. It
+            does not measure circulating balances or predict mining income.
           </Note>
           <div className="guide-next-links">
-            <Button href="/whitepaper#3-money-with-one-authoritative-home">
-              Read the monetary mechanism
-            </Button>
-            <Button href="/you-need-to-know" secondary>
-              Acceptance and risk
+            <Button href={sources.issuance}>Check the calculations</Button>
+            <Button href="/how-it-works" secondary>
+              Trace a reward
             </Button>
           </div>
         </div>
@@ -273,106 +171,73 @@ function HowItWorks() {
   return (
     <>
       <PageHero
-        eyebrow="How it works"
-        title="Pay nearby. Prepare to send farther."
-        description="Keep local settlement local. Move an exact payment between homes through preparation, verified release and one destination decision."
+        eyebrow="How payments work"
+        title="Follow 1 RLD through a local ledger"
+        description="The V5 lab uses one Mint and two payments to show what another node must check before it can confirm a balance."
       />
-      <section className="section">
+      <section className="section" id="local-payments">
         <div className="container narrow prose">
-          <h2 id="local-payments">A local payment stays in its home</h2>
+          <h2>Three checkpoints in one domain</h2>
           <p>
-            Alice authorizes exact inputs, Bob’s output, change and fees. The
-            domain’s admitted validators execute the command and use Byzantine
-            consensus (PBFT) to order it. Under that quorum’s stated fault
-            bound, a valid certified output can be spent in the next local
-            command. It waits for neither a distant vote nor mining maturity.
+            Start with an empty research ledger. Alice, Bob and Carol use fresh
+            keys. The amounts below come from the default lab exercise. Fees are
+            charged separately.
           </p>
+          <div className="step-list">
+            {[
+              [
+                "Alice earns 1 RLD",
+                "Alice submits work. The first checkpoint records a certified Mint. The verifier checks that it consumes one eligible slot and credits Alice exactly once.",
+              ],
+              [
+                "Alice pays Bob 0.6 RLD",
+                "Alice signs a payment using the reward. The second checkpoint records Bob’s output, the fees and Alice’s change. Her original reward can no longer be spent.",
+              ],
+              [
+                "Bob pays Carol 0.4 RLD",
+                "Bob uses the exact output from the second checkpoint. The verifier checks Carol’s output, Bob’s change and the fees. It also checks that Bob’s previous output is gone.",
+              ],
+            ].map(([title, text], i) => (
+              <div className="step-item" key={title}>
+                <span className="step-number">0{i + 1}</span>
+                <div>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+          <h2>How another node checks the result</h2>
           <p>
-            The community needs locally homed RLD, a responsive accepted quorum
-            and operating resources. An issuance grant is needed to mint, not to
-            circulate existing money. A minority partition must wait rather than
-            claim competing spending authority.
+            The verifier starts from the signed initial record and public
+            inventory. It replays the history from each endpoint and compares
+            the three checkpoints. Missing records leave the result unconfirmed.
+            This exercise defines what to check in a lab run.
           </p>
-          <h2 id="receiving-capacity">Arrange receiving capacity in advance</h2>
-          <p>
-            Bob’s destination supplies a receiving capability: a finite funded
-            coupon naming one source domain, recipient policy, amount limits,
-            fees, accepted authorities and data/proof bounds. It leaves Alice’s
-            future inputs and future source head unspecified. Each coupon is
-            usable once.
-          </p>
-          <p>
-            Once compatible capacity reaches Alice, she can select funds later
-            and send forward without a payment-specific stellar permission round
-            trip. A new source, unknown destination or depleted coupon inventory
-            still needs setup. Capacity is a retained obligation; local timeouts
-            cannot silently free it.
-          </p>
+          <TextLink href={sources.settlement}>
+            Read the verification procedure
+          </TextLink>
         </div>
       </section>
       <section className="section soft-section" id="payment-states">
         <div className="container">
-          <div className="section-heading">
+          <div className="section-heading" id="receiving-capacity">
             <div>
-              <Eyebrow>BETWEEN DOMAINS</Eyebrow>
-              <h2>Follow the payment. Explore its outcomes.</h2>
+              <Eyebrow>Research proposal</Eyebrow>
+              <h2>What if Carol is on another ledger?</h2>
             </div>
             <p>
-              A conceptual payment under the paper’s assumptions. Import and
-              rejection are alternative destination decisions.
+              The destination would first reserve capacity for a payment.
+              Explore how a sender could give up local spending rights and how
+              the destination could accept or reject the transfer. This path
+              remains outside the native V5 ledger.
             </p>
           </div>
           <TransferExplorer />
-          <div className="prose payment-explanation">
-            <h3>Preparation locks only the selected funds</h3>
-            <p>
-              Alice’s native ledger commits exact escrow and delegates it to an
-              independent controller. Other payments continue. Any prover with
-              retained witnesses can prove that historical creation while the
-              ordinary ledger advances; a later head does not invalidate the
-              fixed preparation.
-            </p>
-            <h3>Cancellation belongs before release</h3>
-            <p>
-              The controller makes one certified terminal decision. Canceled
-              permits one local return and closes the coupon. Exported releases
-              a proof-ready payment package and excludes cancellation. Original
-              preparation charges remain paid. An unavailable controller can
-              strand the escrow; a new native committee cannot seize it.
-            </p>
-            <h3>A complete package supports independent receipt</h3>
-            <p>
-              Bob’s domain checks execution proofs, matching quorum
-              certificates, the original coupon and complete current data. It
-              either imports once or permanently rejects. After import, Bob can
-              spend locally without a source reply. After release, source
-              recovery requires certified rejection. Silence, delay and a lost
-              receipt never refund a released payment.
-            </p>
-            <h3>The recipient chooses acceptable exposure</h3>
-            <p>
-              An acceptance cover lists the authority families and rules Bob
-              accepts. Execution proves the payment’s actual ancestry fits that
-              policy. Amounts with exactly the same cover can coalesce. A wider
-              cover needs explicit owner approval and verified inclusion; a
-              narrower one needs additional ancestry evidence. Incidents can
-              quarantine an entire covered portion.
-            </p>
-            <h3>Proofs and ordering answer different questions</h3>
-            <p>
-              Recursive receipts establish valid monetary execution under an
-              authenticated program. PBFT separately excludes competing uses
-              under its fault assumptions. A valid proof cannot reveal a hidden,
-              separately valid quorum fork. Complete current data is also needed
-              to make the next payment; a root or receipt alone is insufficient.
-            </p>
-          </div>
           <div className="guide-next-links">
-            <Button href="/whitepaper#5-export-surrender-before-sending">
-              Read the exact transition rules
-            </Button>
-            <Button href="/you-need-to-know" secondary>
-              Safety and limits
+            <Button href="/node-network">Explore the relay map</Button>
+            <Button href={sources.trials} secondary>
+              Inspect two-domain experiments
             </Button>
           </div>
         </div>
@@ -382,67 +247,55 @@ function HowItWorks() {
 }
 
 function Safety() {
-  const boundaries = [
-    [
-      "Local finality is conditional",
-      "PBFT uses admitted validators, durable locks and a stated Byzantine fault bound. A disconnected minority cannot finalize. If the accepted quorum is compromised, individually valid conflicting histories can be certified; remote silence cannot expose the hidden branch.",
-    ],
-    [
-      "A proof needs a correct program",
-      "Recursive receipts verify execution only under an authenticated RLD program and a sound proof backend. The paper names a RISC Zero reference profile, but supplies no implemented RLD guest, qualified image identity or measured proving cost. Unsupported, fake or unresolved conditional receipts must refuse.",
-    ],
-    [
-      "Available data remains essential",
-      "Recipients need full current outputs, cover definitions and authenticated access material to execute their next payment. Proof compression does not supply lost bytes. Permanent duplicate-prevention decisions and contracted audit archives retain storage and funding costs.",
-    ],
-    [
-      "Preparation and release have different exits",
-      "Before release, an authorized certified controller cancellation can return escrow once. After release, only permanent destination rejection permits recovery. A timeout, expired transport attempt, missing receipt or failed service cannot restore source spending rights.",
-    ],
-    [
-      "Acceptance carries exposure",
-      "Immutable covers summarize explicitly accepted authority families. Broader covers trade precise attribution for bounded continuation and may quarantine more funds. Broadening needs signed approval; narrowing requires additional ancestry evidence. One RLD denomination does not guarantee uniform acceptance.",
-    ],
-    [
-      "Resources and keys are finite",
-      "Coupons, controllers, signing-key schedules, archives and queues all consume funded capacity. Pending controllers retain their original quorum and keys across native handoff. Exhaustion stops new obligations. Finite reserves cannot fund indefinite storage, and an administrator cannot replace stranded authority.",
-    ],
-    [
-      "Public work has economic limits",
-      "Mining is distinct from payment ordering. CPU admission is not a profitability or ASIC-resistance guarantee. Bootstrap trust, unequal hardware, bounded admission and censorship remain. The cap’s conservation argument depends on valid execution, exclusive histories and custody.",
-    ],
-    [
-      "Distance and permanent loss remain real",
-      "Delivery requires an actual physical forward path. Recovery requires authentic rejection to travel back. Lost authority, unavailable data or a failed long-term service can strand funds. Finite insurance spends existing RLD and cannot mint compensation.",
-    ],
-  ];
   return (
     <>
       <PageHero
         eyebrow="Safety & limits"
-        title="Know what a payment depends on."
-        description="Ownership, execution, ordering, available data and physical delivery each carry separate assumptions."
+        title="What to know before testing V5"
+        description="V5 works with isolated research ledgers. There is no mainnet, token sale or exchange on this site. All test balances have zero monetary value."
       />
       <section className="section">
         <div className="container narrow prose">
-          {boundaries.map(([title, text]) => (
-            <section key={title}>
-              <h2>{title}</h2>
-              <p>{text}</p>
-            </section>
-          ))}
-          <Note title="Read the stage correctly">
-            No mainnet or qualified consumer payment service is established.
-            Existing tests and ground candidates have no monetary value.
-            Published mechanisms and conditional arguments are separate from
-            executable implementation, security review and measured performance.
-          </Note>
+          <h2>Start with fresh keys</h2>
+          <p>
+            Use a separate data directory for each experiment. V5 cannot import
+            V4 wallets, receipts, checkpoints or balances. Keep old files
+            separate. Never share a wallet file, password, private key or backup
+            in a support request.
+          </p>
+          <h2>Know what the wallet has checked</h2>
+          <p>
+            The desktop client opens in offline preview by default. A research
+            configuration needs matching software, signed initial records,
+            public inventory and certificate details. If verification fails,
+            stop and check those records. A submission receipt only means a node
+            received the request.
+          </p>
+          <h2>Keep the full history</h2>
+          <p>
+            V5 needs all earlier ledger segments and the public key inventory
+            for each group of validators. The desktop package does not
+            synchronize these files. If a balance cannot be confirmed, restore
+            the matching records before checking again. The amount remains
+            unknown until verification succeeds.
+          </p>
+          <h2>Understand the limits of signatures</h2>
+          <p>
+            ML-DSA-65 signatures identify the keys that authorized messages.
+            Ledger checks still depend on correct execution, available data and
+            enough responsive validators. Independent review of the complete
+            system remains open.
+          </p>
+          <h2>Allow for communication failures</h2>
+          <p>
+            In the proposed cross-domain design, an interrupted relay can leave
+            a released payment pending. A missing reply cannot safely trigger a
+            refund because the destination may already have accepted the funds.
+          </p>
           <div className="guide-next-links">
-            <Button href="/whitepaper#12-conservation-and-safety-argument">
-              Read the safety argument
-            </Button>
+            <Button href={sources.desktop}>Read the client guide</Button>
             <Button href="/network" secondary>
-              Current development scope
+              Check research limits
             </Button>
           </div>
         </div>
@@ -455,83 +308,78 @@ function Developers() {
   return (
     <>
       <PageHero
-        eyebrow="Development"
-        title="Build the mechanism. Make the evidence inspectable."
-        description="Start with the current paper, then identify the exact implementation and assumptions your work addresses."
-      />
+        eyebrow="Developers"
+        title="Build and verify native V5"
+        description="Run the Rust protocol, node and command-line tools in an isolated domain. Use new keys and a new data directory for every research network."
+      >
+        <div className="hero-actions">
+          <Button href={sources.build}>Build instructions</Button>
+          <Button href={sources.lab} secondary>
+            Linux lab guide
+          </Button>
+        </div>
+      </PageHero>
       <section className="section">
         <div className="container narrow prose">
-          <h2>Read the construction first</h2>
+          <h2>Check the build first</h2>
           <p>
-            The <Link href="/whitepaper">white paper</Link> defines monetary
-            state, native transitions, independent controllers, proofs and
-            failure outcomes. Appendix A describes canonical objects and
-            reference bounds. Its conditional arguments are the starting point
-            for implementation and review, not evidence that older code already
-            realizes the design.
+            Use the toolchain and locked dependencies in the reviewed revision.
+            The <a href={sources.profile}>executable profile</a> binds the
+            source and dependency versions to the verifier. All participants
+            need the same profile. The default workspace and distribution use
+            native replay without an external prover.
           </p>
-          <h2>Work on a named implementation</h2>
-          <p>
-            The <a href={REPOSITORY}>protocol repository</a> maintains node
-            code, requirements and source-specific records. Follow its current
-            local instructions and build guidance. Earlier candidates keep their
-            own protocol identities and no-value evidence; a manuscript revision
-            does not upgrade them. The <a href={TESTNET}>Earth testnet guide</a>
-            concerns that separately scoped testnet.
-          </p>
-          <div className="guide-next-links">
-            <Button href={REPOSITORY}>Protocol source</Button>
-            <Button href={TESTNET} secondary>
-              Testnet guide
-            </Button>
-          </div>
-          <h2>Where implementation and review matter</h2>
+          <h2>Choose the right test</h2>
           <ul>
             <li>
-              Exact monetary execution, unique issuance slots and funded fees.
+              <strong>Connection checks.</strong> Start one or four validators
+              on loopback. Check admissions, signed contacts, certificate pins
+              and TLS negotiation at ledger height zero.
             </li>
             <li>
-              Controller cancellation/release exclusion, durable locks and
-              one-time redemption.
+              <strong>Payment and restart tests.</strong> Use synthetic balances
+              to test the local execution path and reopening the ledger from
+              disk.
             </li>
             <li>
-              Authenticated proof programs, complete current material and
-              practical resource costs.
-            </li>
-            <li>
-              Independent custody, succession, incident handling and archive
-              recovery.
-            </li>
-            <li>
-              Bounded discovery, durable carriage and explicitly scoped physical
-              adapters.
+              <strong>Settlement exercise.</strong> Capture a certified Mint and
+              two linked payments from a validator and an observer. Verify the
+              outputs, fees and checkpoints at both endpoints.
             </li>
           </ul>
+          <TextLink href={sources.settlement}>
+            Check a settlement capture
+          </TextLink>
+          <h2>Verify a change of validators</h2>
           <p>
-            Report the exact source, changed behavior, assumptions and remaining
-            limitations. Preserve failed observations and distinguish
-            compilation from runtime evidence. Keep experiments isolated from
-            valuable assets and real monetary keys.
+            The <a href={sources.epochs}>handoff guide</a> explains how to get
+            both committees’ approvals and prepare the next public inventory.
+            Run <code>verify_ledger</code> in a clean directory with the
+            complete history, committee inventories and independently retained
+            identifiers. Compare the result with the{" "}
+            <a href={sources.cold}>offline replay record</a>.
           </p>
-          <h2 id="participate">Contribute a correction or technical review</h2>
+          <h2>Trying the desktop client</h2>
           <p>
-            Use the protocol repository’s contribution workflow for code and
-            mechanism review. Discuss public questions in the{" "}
-            <a href={DEVELOPER_FORUM}>Nodes &amp; Development forum</a>. Website
-            changes belong in the{" "}
-            <a href={WEBSITE_REPOSITORY}>website repository</a> and its{" "}
-            <a href={`${WEBSITE_REPOSITORY}/issues`}>issue tracker</a>. The
-            author’s published contact is{" "}
-            <a href="mailto:dengrunlai@gmail.com">dengrunlai@gmail.com</a>. Keep
-            signing material, backups and private node state out of public
-            reports.
+            The default <a href={sources.desktop}>desktop preview</a> starts
+            offline with wallet and mining actions disabled. A research package
+            must pass its initial ledger checks. Keep each committee’s public
+            inventory and all preceding segments available for balance
+            verification.
           </p>
-          <Note title="Implementation and qualification remain separate">
-            Monetary adoption needs exact executable identities, independent
-            analysis, durable custody and operational evidence. A successful
-            build, candidate observation or published paper cannot establish all
-            of these conditions.
-          </Note>
+          <h2 id="participate">Share a reproducible result</h2>
+          <p>
+            Include the commit, toolchain, domain configuration, test inputs,
+            expected outcome and the result you observed. State whether the
+            starting balances were synthetic. Leave private keys, wallet files,
+            credentials and private node data out of reports.
+          </p>
+          <div className="guide-next-links">
+            <Button href={`${REPOSITORY}/issues`}>Protocol issues</Button>
+            <Button href={`${WEBSITE_REPOSITORY}/issues`} secondary>
+              Website issues
+            </Button>
+          </div>
         </div>
       </section>
     </>
@@ -542,73 +390,99 @@ function Network() {
   return (
     <>
       <PageHero
-        eyebrow="Network & development"
-        title="The design is public. Qualification remains open."
-        description="Read the current construction alongside the separately scoped source and no-value network records."
+        eyebrow="V5 status"
+        title="Native V5 runs in research domains"
+        description="No mainnet has launched. The software verifies local payments in isolated domains. Test balances have no monetary value and cannot migrate to a future mainnet."
       />
-      <section className="section">
+      <section className="section guide-section">
         <div className="container">
           <NetworkStatusPanel />
         </div>
       </section>
       <section className="section soft-section">
         <div className="container narrow prose">
-          <h2>What the current paper specifies</h2>
+          <h2>What a node can verify</h2>
           <p>
-            One RLD currency and fixed issuance budget; local PBFT settlement;
-            funded receiving capabilities; independent cancel-or-release
-            controllers; one-time import or rejection; recursive execution
-            relations; explicit acceptance covers; finite key, custody and
-            archival obligations. These mechanisms form a conditional research
-            construction.
+            The <a href={sources.replay}>native verifier</a> checks certified
+            issuance, local payments, committee changes and selected service
+            operations. It replays every segment from the initial state using
+            each committee’s public inventory. The latest segment alone cannot
+            establish a balance. The V5 workspace and distribution no longer
+            depend on RISC Zero.
           </p>
-          <h2>What still needs implementation evidence</h2>
+          <h2 id="handoffs">How the ledger continues after a handoff</h2>
           <p>
-            A complete monetary implementation needs authenticated RLD program
-            and verifier identities, correct executable transitions, durable
-            signing custody and complete current data. Practical proof costs,
-            payment latency, sustained capacity and failure behavior require
-            evidence tied to that implementation. Independent security and
-            physical-route qualification remain separate work.
+            Each committee has 65,536 signing positions. The final one is
+            reserved for a handoff. Operators can arrange the change earlier.
+            Both committees must approve it, and the outgoing validators must
+            record it on the ledger. Without the handoff, the ledger pauses when
+            ordinary positions run out.
           </p>
           <p>
-            The site publishes no measured throughput or settlement-time claim
-            for this architecture. Earlier engineering targets and source-bound
-            results retain their own records; they are not measurements of the
-            current construction.
+            For example, if the first handoff occurs at height 65,536, the next
+            committee begins at 65,537 with fresh keys. Balances and history
+            carry forward. A separate offline verifier can replay the ledger
+            from the start.
           </p>
-          <h2>How to read existing network records</h2>
+          <TextLink href={sources.epochs}>Read the handoff procedure</TextLink>
+          <h2 id="recovery">What the recovery test measured</h2>
           <p>
-            Existing testnets and ground candidates use separate source and
-            protocol identities. Their test assets have no monetary value.
-            Preserve their failures and limits when interpreting a result;
-            neither their balances nor their keys migrate into a monetary
-            genesis. Publishing this website changes no protocol or node
-            service.
+            Four validators and one observer ran on a single Linux host. After
+            two early handoffs, the team made 9,000 status requests. It verified
+            8,925 responses and recorded 75 busy responses (HTTP 503). After all
+            five processes restarted, they agreed on the checkpoint again in
+            4.898 seconds.
           </p>
-          <h2>A future monetary launch needs its own record</h2>
           <p>
-            An actual launch requires a separately authenticated genesis with
-            zero initial issuance and zero allocation, fresh monetary keys and
-            explicit adoption of the completed executable construction. A
-            website update cannot stand in for those steps.
+            The ledger stayed at height 2 throughout the read test. No
+            transactions were submitted. Write capacity and recovery across
+            separate machines remain unmeasured by this trial.
           </p>
+          <TextLink href={sources.recovery}>
+            Inspect the recovery results
+          </TextLink>
+          <h2>Post-quantum signatures and peer connections</h2>
+          <p>
+            Wallet authorizations, admissions, consensus votes and node messages
+            use ML-DSA-65 signatures. Peer connections require TLS 1.3, hybrid
+            X25519MLKEM768 key exchange and a pinned ML-DSA-65 certificate.
+            Independent assessment of the complete system remains open.
+          </p>
+          <h2>What the two-domain trials show</h2>
+          <p>
+            A fixed experiment checks seven ledger states across two domains.
+            The recipient still needs the underlying histories to verify
+            signatures, work and execution. A separate trial with four
+            validators on each side uses full replay. Neither trial enables
+            transfers between native V5 ledgers.
+          </p>
+          <TextLink href={sources.trials}>See the experiment records</TextLink>
+          <h2 id="next-steps">What remains before mainnet</h2>
+          <ul>
+            <li>
+              Test repeated handoffs over long runs with independent operators
+              and realistic network interruptions.
+            </li>
+            <li>
+              Verify arbitrary ledger histories with compact proofs and
+              integrate cross-domain settlement.
+            </li>
+            <li>
+              Demonstrate mining, spending and balance checks under load,
+              including recovery across independent operators.
+            </li>
+            <li>
+              Complete the{" "}
+              <a href={sources.audit}>independent security review</a> and
+              separately authorize a fresh genesis with zero initial issuance.
+            </li>
+          </ul>
           <div className="guide-next-links">
-            <Button href={REPOSITORY}>Inspect protocol source</Button>
-            <Button href={WHITEPAPER_RELEASE} secondary>
-              Paper publication record
+            <Button href="/developers">Explore the lab</Button>
+            <Button href={sources.profile} secondary>
+              Inspect the build profile
             </Button>
           </div>
-        </div>
-      </section>
-      <section className="section">
-        <div className="container">
-          <details className="historical-record">
-            <summary>
-              Earlier published ground observations and their limits
-            </summary>
-            <PublicEvidence />
-          </details>
         </div>
       </section>
     </>
@@ -618,87 +492,97 @@ function Network() {
 function Resources() {
   const groups = [
     {
-      title: "Understand the design",
+      title: "Start here",
       items: [
         [
-          "White paper",
-          "The complete mechanism, assumptions, transition rules and conditional safety argument.",
+          "V5 technical overview",
+          "Read the current research scope and follow links to the reviewed code.",
           "/whitepaper",
         ],
         [
-          "Payment walkthrough",
-          "Local settlement, receiving capacity, cancellation, release and destination outcomes.",
-          "/how-it-works",
+          "Download the V5 PDF",
+          "A one-page introduction to issuance, local payments and verification.",
+          OVERVIEW_PDF,
         ],
         [
+          "V5 overview in Markdown",
+          "The source text for the web and PDF editions.",
+          "/documents/rldcoin-overview.md",
+        ],
+        [
+          "Implementation status",
+          "What the software checks and what remains open before mainnet.",
+          "/documents/rldcoin-implementation-status.md",
+        ],
+      ],
+    },
+    {
+      title: "Explore the protocol",
+      items: [
+        [
           "RLD & issuance",
-          "The cap, zero allocation, public work and owner-funded service fees.",
+          "Explore the slot schedule and see how miners earn a reward.",
           "/rld",
         ],
         [
+          "Local payments",
+          "Trace one certified Mint through two payments on a single ledger.",
+          "/how-it-works",
+        ],
+        [
+          "Nodes & relays",
+          "Explore an illustrated route through intermittent contacts.",
+          "/node-network",
+        ],
+        [
           "Safety & limits",
-          "Accepted authorities, proof correctness, available data and stranded-value conditions.",
+          "Understand what can leave a payment or a balance unconfirmed.",
           "/you-need-to-know",
         ],
       ],
     },
     {
-      title: "Publication files",
+      title: "Reproduce the research",
       items: [
         [
-          "Download PDF",
-          "The current paper in a standalone document.",
-          "/documents/rldcoin-whitepaper.pdf",
+          "Build native V5",
+          "Toolchain, locked dependencies and verification commands.",
+          sources.build,
         ],
         [
-          "Canonical Markdown",
-          "The exact source text used by the online reader.",
-          "/documents/rldcoin-whitepaper.md",
+          "Desktop client",
+          "Offline preview, research profiles and wallet checks. In Chinese.",
+          sources.desktop,
         ],
         [
-          "Publication record",
-          "Document hashes, predecessor bindings and the manuscript’s explicit scope.",
-          WHITEPAPER_RELEASE,
+          "Linux lab",
+          "Create an isolated research domain with fresh keys. In Chinese.",
+          sources.lab,
         ],
         [
-          "Mechanism overview",
-          "A concise current-paper summary, including issuance, controllers, acceptance and service obligations.",
-          "/documents/rldcoin-overview.md",
+          "Settlement exercise",
+          "Inspect local outputs and fees from two endpoints. In Chinese.",
+          sources.settlement,
         ],
         [
-          "Implementation scope",
-          "The current publication’s boundaries and the separate status of existing no-value candidates.",
-          "/documents/rldcoin-implementation-status.md",
+          "Validator handoffs",
+          "Check a change of committee and replay the full ledger offline. In Chinese.",
+          sources.epochs,
         ],
         [
-          "Research references",
-          "Primary references cited by the paper; citations do not qualify the RLD construction.",
-          "/whitepaper#references",
-        ],
-      ],
-    },
-    {
-      title: "Source & participation",
-      items: [
-        [
-          "Protocol source",
-          "Implementation, local instructions and source-specific development records.",
-          REPOSITORY,
+          "Recovery trial",
+          "Read the results of a five-process test on one host, including busy responses. In Chinese.",
+          sources.recovery,
         ],
         [
-          "Earth testnet guide",
-          "Guidance for the separately scoped no-value testnet.",
-          TESTNET,
+          "Two-domain experiments",
+          "Read about the fixed examples and the history required for verification. In Chinese.",
+          sources.trials,
         ],
         [
           "Website source",
-          "Pages, public assets, media notices and website build guidance.",
+          "Browse the website code, media credits and review history.",
           WEBSITE_REPOSITORY,
-        ],
-        [
-          "Community forum",
-          "Public project discussion and technical questions.",
-          "https://forum.rldcoin.com/",
         ],
       ],
     },
@@ -707,15 +591,15 @@ function Resources() {
     <>
       <PageHero
         eyebrow="Resources"
-        title="Read the mechanism. Inspect the source."
-        description="Choose a plain-language guide, the full paper or the separately scoped development records."
+        title="V5 documents and source code"
+        description="Start with the technical overview or go straight to the lab instructions and verification tools."
       />
       <section className="section">
         <div className="container">
           {groups.map((group) => (
             <section className="resource-section" key={group.title}>
               <div>
-                <Eyebrow>EXPLORE RLDCOIN</Eyebrow>
+                <Eyebrow>RLDCOIN / V5</Eyebrow>
                 <h2>{group.title}</h2>
               </div>
               <div className="resource-list">
@@ -732,12 +616,6 @@ function Resources() {
             </section>
           ))}
           <div className="container narrow prose">
-            <p>
-              Published documents retain their own dates and scope. The current
-              manuscript’s publication record binds its exact files. Earlier
-              revisions remain preserved in source history. Implementation
-              results and independent qualification need their own evidence.
-            </p>
             <p>Website content reviewed {CONTENT_REVIEW_DATE}.</p>
           </div>
         </div>
@@ -751,8 +629,8 @@ function FAQ() {
     <>
       <PageHero
         eyebrow="FAQ"
-        title="Questions before the long journey."
-        description="Local payments, RLD issuance, preparation, recovery and the current development stage."
+        title="Frequently asked questions"
+        description="Research access, RLD issuance, wallet verification and the limits of long-distance payments."
       />
       <section className="section">
         <div className="container narrow">
@@ -766,7 +644,7 @@ function FAQ() {
           </div>
           <div className="guide-next-links">
             <Button href="/whitepaper" secondary>
-              Read the specification
+              Read the V5 overview
             </Button>
             <Button href="/you-need-to-know" secondary>
               Safety &amp; limits
@@ -799,16 +677,10 @@ function Privacy() {
           </p>
           <h2>Public ledger privacy is a separate question</h2>
           <p>
-            The current design does not promise anonymous payments. Recipient
-            identities, current monetary data and route or timing observations
-            may reveal participants. Compact execution receipts do not by
-            themselves establish privacy; acceptance covers summarize exposure
-            rather than provide an anonymity guarantee. Encryption cannot erase
-            information already disclosed. Read{" "}
-            <Link href="/whitepaper#14-capacity-archives-and-failure-bounds">
-              the threats and limitations
-            </Link>
-            .
+            V5 test ledgers expose records that can link participants, payments
+            and timing. Use new research identities and avoid putting personal
+            information into test data. Read about{" "}
+            <Link href="/you-need-to-know">wallet and ledger safety</Link>.
           </p>
           <h2>Hosting and network status</h2>
           <p>
@@ -821,17 +693,16 @@ function Privacy() {
             for its practices.
           </p>
           <p>
-            The network page displays the development phase and qualification
-            limits, with links to public testnet telemetry. It does not poll a
-            mainnet or retain cached mainnet status. Testnet telemetry is an
-            operator observation, not independent verification.
+            The network page shows a dated summary of the reviewed software. It
+            does not request a wallet balance, contact a node or poll a live
+            network.
           </p>
           <h2>External services</h2>
           <p>
-            Links to GitHub, the Rldcoin forum, and other external pages leave
-            this website. Those services have their own practices. Fonts are
-            served with the website; your browser does not need to contact a
-            third-party font provider.
+            Links to GitHub and other external pages leave this website. Those
+            services have their own practices. Fonts are served with the
+            website. Your browser does not need to contact a third-party font
+            provider.
           </p>
           <h2>Questions or corrections</h2>
           <p>
@@ -862,8 +733,7 @@ function MediaSources() {
             <a href="https://commons.wikimedia.org/wiki/File:Earth_Views_from_the_International_Space_Station.webm">
               NASA HDEV camera recording
             </a>
-            . The homepage uses two short excerpts, resized and cropped for the
-            layout.
+            . The homepage uses a short excerpt cropped to fit the screen.
           </p>
           <h2>Jupiter</h2>
           <p>
@@ -894,7 +764,7 @@ function MediaSources() {
           </p>
           <h2>Context</h2>
           <p>
-            These records show places and missions in our Solar System; they do
+            These records show places and missions in our Solar System. They do
             not depict an Rldcoin payment. NASA and its mission partners are not
             affiliated with Rldcoin and do not endorse it.
           </p>

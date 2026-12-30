@@ -1,10 +1,10 @@
-import { Button, Note, PageHero, TextLink } from "@/components/ui";
+import { Button, Note, PageHero } from "@/components/ui";
 import { NodeMeshExplorer } from "@/components/node-mesh-explorer";
-import { pageMetadata } from "@/lib/site";
+import { pageMetadata, sources } from "@/lib/site";
 
 export const metadata = pageMetadata(
   "Nodes & relays",
-  "How local domains and store-carry-forward relays connect separated communities through real contacts, with custody distinct from payment receipt.",
+  "Explore a proposed relay route and see how local V5 nodes authenticate peers, verify histories and distinguish delivery from settlement.",
   "/node-network",
 );
 
@@ -13,8 +13,8 @@ export default function NodeNetwork() {
     <>
       <PageHero
         eyebrow="Nodes & relays"
-        title="Local communities. Successive contacts."
-        description="A path can form over time. Nodes retain admitted evidence and pass it onward when the next real contact becomes available."
+        title="When the next link is offline"
+        description="Local nodes verify ledger history. A relay could store a payment record until its next contact. Pause a connection in this map to explore the proposed route."
       />
       <section className="section node-atlas-section">
         <div className="container">
@@ -23,87 +23,37 @@ export default function NodeNetwork() {
       </section>
       <section className="section soft-section">
         <div className="container narrow prose">
-          <h2>A domain settles; a relay carries</h2>
+          <h2>Inside a V5 research domain</h2>
           <p>
-            A monetary domain maintains accepted local ordering authority. A
-            relay moves authenticated evidence. One machine may perform both
-            roles, but discovering a neighbor or acknowledging bytes grants no
-            validator vote, balance or destination acceptance.
+            Each participant starts with the same signed initial record and
+            public inventory. A node authenticates its peer using a pinned
+            certificate, then verifies the full ledger history in segments.
+            Connecting to a neighbor alone gives that neighbor no voting rights.
+          </p>
+          <h2>Beyond the local ledger</h2>
+          <p>
+            In the proposed design, a station can store a complete package and
+            pass it to a ship that arrives later. The ship can carry it until
+            another link becomes available. No single moment requires the entire
+            route to be online.
           </p>
           <p>
-            Separated domains can trade their own locally homed funds while
-            their quorums remain responsive. Forwarding a payment through
-            another community does not require that community to import the RLD
-            or become its monetary authority.
+            A relay can confirm that it has stored a package. Only the
+            destination can decide whether to accept it and make the payment
+            spendable there. A lost connection can delay that decision
+            indefinitely.
           </p>
-          <h2>Discover the next useful contact</h2>
-          <p>
-            The paper places bounded discovery and carriage in normal
-            network-node operation. A configured neighbor, observed contact or
-            authenticated carried introduction provides a starting point. Signed
-            identities and bounded route hints suggest candidate contacts. They
-            do not create a trusted currency root or prove a route is currently
-            reachable.
-          </p>
-          <p>
-            No mandatory Earth directory participates in monetary validation. A
-            stationary habitat or mobile carrier can help connect successive
-            local networks. Physical communication and travel opportunities
-            remain prerequisites.
-          </p>
-          <Note title="Explore a topology, not an operating route">
-            Circles group local networks; they do not show radio ranges or
-            physical overlap. Geometry and animation are not distance or
-            travel-time scales. Earth–Proxima Centauri–Andromeda is
-            illustrative.
+          <Note title="The map illustrates a proposal">
+            No operational route links these communities. The two-domain
+            research trials run separately from the native V5 ledger and use
+            fixed inputs in a controlled environment.
           </Note>
-          <h2>Store, carry and forward</h2>
-          <p>
-            A path need not be continuously online end to end. An admitted
-            custodian retains complete agreed bytes durably before acknowledging
-            custody. Later contacts resume bounded fragments or whole objects.
-            Exact commitments and retained identifiers make retries refer to the
-            same transfer without another monetary debit.
-          </p>
-          <p>
-            Capacity refusal comes before a new custody obligation. Retention,
-            replication, fees and renewal have finite contracts. Queueing
-            includes incident evidence, terminal decisions and missing-data
-            completion; a route hint or expired attempt cannot erase a monetary
-            obligation.
-          </p>
-          <h2>One-way delivery after preparation</h2>
-          <p>
-            A compatible destination capability must already be available at the
-            source. The released capsule then carries owner authorization,
-            coupon binding, controller execution receipt and certificate, plus
-            complete current monetary material. The destination independently
-            verifies and imports or rejects once. Missing material leaves it
-            pending.
-          </p>
-          <p>
-            After import, the recipient can pay locally without a return
-            acknowledgment. After release, recovery requires permanent
-            destination rejection to travel back. Custody, delivery, import and
-            relay compensation remain distinct events.
-          </p>
-          <h2>Long gaps require continued care</h2>
-          <p>
-            Relays respect causal delay. Long journeys also need available data,
-            maintained cryptographic profiles, retained controller keys, funded
-            archives and authenticated succession. Lost authority or failed
-            custody can strand funds. A ground prototype does not qualify a
-            physical link or a centuries-long service.
-          </p>
-          <TextLink href="/whitepaper#10-1-neighbor-discovery-and-carriage-scheduling">
-            Read discovery and carriage scheduling
-          </TextLink>
           <div className="guide-next-links">
-            <Button href="/how-it-works" secondary>
-              Follow a payment
+            <Button href="/how-it-works#payment-states">
+              Explore payment outcomes
             </Button>
-            <Button href="/network" secondary>
-              Development scope
+            <Button href={sources.trials} secondary>
+              Review two-domain trials
             </Button>
           </div>
         </div>

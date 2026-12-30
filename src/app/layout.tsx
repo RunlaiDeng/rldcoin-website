@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
-import { SITE } from "@/lib/site";
+import { INTRO, SITE } from "@/lib/site";
 import "./globals.css";
 
 const manrope = localFont({
@@ -20,12 +20,10 @@ const dmSans = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   title: {
-    default:
-      "Rldcoin — An interstellar peer-to-peer payment system for humanity’s future",
+    default: "Rldcoin — Interstellar peer-to-peer payments",
     template: "%s | Rldcoin",
   },
-  description:
-    "One currency for separated worlds. Discover Rldcoin’s local settlement, prepared interstellar payments and 21 million RLD issuance design. Research construction; no active mainnet.",
+  description: INTRO,
   openGraph: {
     siteName: "Rldcoin",
     type: "website",
@@ -55,17 +53,7 @@ export default function RootLayout({
     >
       <body>
         <Header />
-        <main id="main">
-          <aside
-            className="network-development"
-            aria-label="Network release status"
-          >
-            <strong>Research architecture. No active mainnet.</strong> Existing
-            test currency has no monetary value.{" "}
-            <a href="/network">Development scope</a>
-          </aside>
-          {children}
-        </main>
+        <main id="main">{children}</main>
         <Footer />
       </body>
     </html>

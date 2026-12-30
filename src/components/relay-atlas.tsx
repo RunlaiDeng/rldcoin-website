@@ -7,7 +7,7 @@ export const relayNetworks = [
   {
     name: "Earth",
     kind: "Planetary network",
-    text: "Locally homed RLD circulates under an accepted local quorum. A prepared, released payment can leave through an authenticated contact; its relay carries evidence without copying the balance.",
+    text: "Local validators confirm payments on Earth. A relay can carry evidence of a released transfer without gaining the right to spend it.",
     role: "Local origin",
     icon: "earth",
     x: 170,
@@ -29,7 +29,7 @@ export const relayNetworks = [
   {
     name: "Proxima Centauri",
     kind: "Stellar network",
-    text: "A distant community settles its own locally homed funds. It may relay another domain’s payment without importing that RLD or becoming a signer for Earth.",
+    text: "A distant community can keep paying with local funds. It may relay another domain’s payment without importing that RLD or becoming a signer for Earth.",
     role: "Regional relay",
     icon: "star",
     x: 580,
@@ -51,7 +51,7 @@ export const relayNetworks = [
   {
     name: "Andromeda",
     kind: "Galactic community",
-    text: "The destination verifies the released package, original capability, accepted authorities and complete current data. One certified import permits local use; relay delivery alone does not.",
+    text: "The destination checks the released package against its reservation and rules. The recipient can spend the funds locally once the community certifies the import.",
     role: "Local destination",
     icon: "galaxy",
     x: 990,

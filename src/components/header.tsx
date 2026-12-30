@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
 import { Logo } from "./ui";
-import { navigation } from "@/lib/site";
+import { navigation, REPOSITORY } from "@/lib/site";
 export function Header() {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLElement>(null);
@@ -103,16 +103,16 @@ export function Header() {
               href="/network"
               aria-current={path === "/network" ? "page" : undefined}
             >
-              Network
+              V5 status
             </Link>
             <Link
               href="/developers"
               aria-current={path === "/developers" ? "page" : undefined}
             >
-              Development
+              Developers
             </Link>
-            <a className="nav-cta" href="https://forum.rldcoin.com/">
-              Community Forum
+            <a className="nav-cta" href={REPOSITORY}>
+              GitHub
               <ArrowUpRight size={15} aria-hidden="true" />
             </a>
           </nav>
