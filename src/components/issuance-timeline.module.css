@@ -36,7 +36,7 @@
   grid-template-columns: repeat(5, 1fr);
   gap: 6px;
   min-width: 0;
-  max-width: 360px;
+  max-width: 410px;
 }
 
 .years legend {
@@ -93,7 +93,7 @@
   display: block;
   color: var(--accent-light);
   font-family: var(--font-display), sans-serif;
-  font-size: clamp(30px, 4.2vw, 60px);
+  font-size: clamp(28px, 3.3vw, 48px);
   font-weight: 550;
   line-height: 1.2;
   letter-spacing: -0.045em;
@@ -101,7 +101,7 @@
 }
 
 .track {
-  margin: 20px 0;
+  margin: 10px 0 26px;
   background: #43616f;
   border-radius: 2px;
   overflow: hidden;
@@ -129,5 +129,31 @@
   .years input:checked + span {
     outline: 3px solid Highlight;
     outline-offset: -4px;
+  }
+}
+
+.result > div:first-child strong {
+  color: #fff;
+}
+.result > div:first-child .track > div {
+  background: #b8d7e2;
+}
+.label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.label span {
+  font-size: 14px;
+  color: #c4d5dd;
+}
+@media (max-width: 390px) {
+  .years {
+    gap: 4px;
+  }
+  .years span {
+    font-size: 13px;
   }
 }

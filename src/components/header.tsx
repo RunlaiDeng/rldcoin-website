@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
 import { Logo } from "./ui";
-import { navigation, REPOSITORY } from "@/lib/site";
+import { navigation } from "@/lib/site";
 export function Header() {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLElement>(null);
@@ -117,10 +117,14 @@ export function Header() {
             >
               Developers
             </Link>
-            <a className="nav-cta" href={REPOSITORY}>
-              GitHub
+            <Link
+              className="nav-cta"
+              href="/download"
+              aria-current={path === "/download" ? "page" : undefined}
+            >
+              Download
               <ArrowUpRight size={15} aria-hidden="true" />
-            </a>
+            </Link>
           </nav>
         </div>
       </header>

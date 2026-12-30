@@ -10,8 +10,11 @@ Rldcoin is being developed as a peer-to-peer payment system across delayed
 regions. The [protocol and node code](https://github.com/RunlaiDeng/rldcoin)
 is maintained in a separate repository.
 
-No mainnet has launched. The software runs in isolated research domains. Test balances
-have no monetary value. Two-domain trials run separately from the native ledger. The website implements no wallet connection or transactions.
+Anyone can start the [open research client](https://rldcoin.com/download),
+run a full node and mine to a public address. Each node validates proof of work
+and checks payments locally. Cross-network transfers are outside the protocol.
+No mainnet has launched. Research balances have no monetary value.
+The website does not collect wallet details or process payments.
 
 ## Development
 
@@ -41,7 +44,7 @@ With that production server running, use a second terminal:
 node scripts/check-site.mjs http://127.0.0.1:3100
 ```
 
-The site has thirteen primary content pages, including the RLD & issuance guide.
+The site has fourteen primary content pages, including the research client downloads and the RLD issuance guide.
 Previous audience, research and roadmap URLs redirect to the corresponding
 consolidated pages.
 
@@ -63,7 +66,7 @@ navigation, keyboard operation, reduced motion and browser errors.
 
 ## Content maintenance
 
-The [reviewed source](https://github.com/RunlaiDeng/rldcoin/tree/01d3da4ed868b327ae468978a5e3dbf23baeb3d5)
+The [reviewed source](https://github.com/RunlaiDeng/rldcoin/tree/e9510af1ce155a34cb9f7ba550cf5bd3bd2a76f8)
 is pinned in [site.ts](src/lib/site.ts). The [canonical Markdown](public/documents/rldcoin-whitepaper.md)
 feeds the reader and the [full PDF](public/documents/rldcoin-whitepaper.pdf).
 The [technical overview](public/documents/rldcoin-overview.md) has a separate
@@ -79,12 +82,25 @@ python3 scripts/build-overview.py
 npm test
 ```
 
-The [publication record](public/documents/rldcoin-whitepaper-release-2026-12-30.json)
+The [publication record](public/documents/rldcoin-whitepaper-release-open-pow.json)
 binds the paper, both figures and the accompanying documents to their hashes.
-Keep the paper and receipt byte-identical to their copies in the protocol repository.
+The current paper lives in this repository. Check its claims against
+[the protocol rules](https://github.com/RunlaiDeng/rldcoin/blob/e9510af1ce155a34cb9f7ba550cf5bd3bd2a76f8/spec/OPEN_POW.md)
+and the corresponding client code.
 The [historical reader](https://rldcoin.com/whitepaper/2026-10-20) links to the
 October publication at its original commit. Original bytes are preserved in
 [the archive](archive/whitepaper-history/README.md) and Git.
+
+### Download provenance
+
+The [download page](src/app/download/page.tsx) serves the exact x64 client ZIPs
+from [the main build](https://github.com/RunlaiDeng/rldcoin/actions/runs/52808498258).
+Preserve the ZIP bytes. Check the workflow source revision and artifact digests
+before updating [the download manifest](src/lib/downloads.ts), the files in
+[public/downloads](public/downloads) and the checksums. The tests compare
+the published file lengths and digests with the manifest. The builds are for
+research on Windows, Intel macOS and Linux. Do not describe the client as
+a release for monetary use.
 
 The network page summarizes the reviewed revision and does not poll nodes.
 Keep operational results tied to their exact source and preserve the scope

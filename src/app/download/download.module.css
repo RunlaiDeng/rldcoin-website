@@ -1,0 +1,160 @@
+.banner {
+  color: white;
+  background:
+    linear-gradient(
+      90deg,
+      #071722 5%,
+      rgba(7, 23, 34, 0.91) 39%,
+      rgba(7, 23, 34, 0.22) 100%
+    ),
+    url(/images/earth-iss-aurora.jpg) center 54% / cover no-repeat,
+    var(--ink);
+  padding-block: clamp(48px, 5.5vw, 90px);
+}
+.banner h1 {
+  font-size: clamp(38px, 5.3vw, 72px);
+  letter-spacing: -0.05em;
+  margin: 16px 0;
+}
+.banner p:not(:first-child) {
+  color: #ecf2f5;
+  max-width: 570px;
+  font-size: clamp(16px, 1.4vw, 19px);
+}
+.meta,
+.links,
+.title,
+.get,
+.hash summary {
+  display: flex;
+  align-items: center;
+}
+.meta,
+.links {
+  flex-wrap: wrap;
+  gap: 12px 28px;
+}
+.meta {
+  margin-top: 26px;
+  color: #d1dfe4;
+  font-size: 14px;
+}
+.meta a {
+  color: var(--accent-light);
+}
+.meta a:hover {
+  text-decoration: underline;
+}
+.packages {
+  padding-block: clamp(40px, 4vw, 68px);
+}
+.platforms {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 4vw, 62px);
+}
+.title {
+  gap: 14px;
+}
+.title h2 {
+  font-size: 30px;
+}
+.title svg {
+  color: #a56b31;
+}
+.platforms article > p {
+  font-size: 15px;
+  margin: 8px 0 24px;
+}
+.get {
+  background: var(--ink);
+  border-radius: 4px;
+  color: white;
+  padding: 16px 20px;
+  gap: 10px;
+  justify-content: space-between;
+  font-size: 16px;
+  font-weight: 600;
+  transition: background-color 0.18s ease;
+}
+.get:hover {
+  background: #265462;
+}
+.hash {
+  margin-top: 12px;
+}
+.hash summary {
+  list-style: none;
+  cursor: pointer;
+  font-size: 14px;
+  gap: 8px;
+  min-height: 40px;
+  width: fit-content;
+}
+.hash summary::-webkit-details-marker {
+  display: none;
+}
+.hash[open] summary svg {
+  transform: rotate(180deg);
+}
+.hash p {
+  font-size: 14px;
+}
+.hash > code {
+  display: block;
+  overflow-wrap: anywhere;
+  padding: 12px;
+  font-size: 14px;
+  background: var(--soft);
+}
+.links {
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+.start {
+  padding: clamp(52px, 7vw, 100px) 0;
+}
+.start > div {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(40px, 7vw, 110px);
+}
+.start h2 {
+  margin-top: 14px;
+}
+.start h3 {
+  font-size: 22px;
+}
+.start p:not(:first-child) {
+  margin: 16px 0;
+}
+.start h3:not(:first-child) {
+  margin-top: 40px;
+}
+.start p code {
+  overflow-wrap: anywhere;
+  color: var(--ink);
+}
+@media (max-width: 850px) {
+  .start > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .platforms {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+  }
+  .platforms article + article {
+    border-top: 1px solid var(--line);
+    padding-top: 26px;
+  }
+  .platforms article > p {
+    margin: 6px 0 14px;
+  }
+  .banner {
+    background-position: 60% center;
+  }
+  .links {
+    gap: 16px 28px;
+  }
+}

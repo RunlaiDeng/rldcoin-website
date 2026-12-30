@@ -32,7 +32,8 @@ const columns = [
   [
     "Contribute",
     [
-      ["Develop Rldcoin", "/developers"],
+      ["Download the client", "/download"],
+      ["Run a node", "/developers"],
       ["Protocol source", REPOSITORY],
       ["Website source", WEBSITE_REPOSITORY],
       ["Report an issue", `${WEBSITE_REPOSITORY}/issues`],
@@ -50,9 +51,9 @@ export function Footer() {
               <Logo />
             </Link>
             <p>
-              One currency. Local economies.
+              Open proof of work.
               <br />
-              An interstellar future.
+              Interstellar payment research.
             </p>
           </div>
           <div className="footer-columns">

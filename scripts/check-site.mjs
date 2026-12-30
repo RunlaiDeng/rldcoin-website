@@ -1,7 +1,7 @@
 // Audit rendered pages, canonical metadata and all local navigation targets.
 // Usage: node scripts/check-site.mjs http://127.0.0.1:3100
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { createHash } from "node:crypto";
 
 const base = new URL(process.argv[2] || "http://127.0.0.1:3100");
@@ -22,7 +22,7 @@ async function read(path) {
           indexing: response.headers.get("x-robots-tag"),
           status: response.status,
           type: response.headers.get("content-type") || "",
-          text: bytes.toString("utf8"),
+          text: /\.(pdf|zip)$/.test(path) ? "" : bytes.toString("utf8"),
         };
       })(),
     );
@@ -38,18 +38,33 @@ const links = new Set();
 const titles = new Set();
 const archive = "/whitepaper/2026-10-20";
 const retired =
-  /21,000,000 RLD|21 million RLD|0\.005126953125|EARTH_FRESH_TESTNET|api\.rldcoin\.com|forum\.rldcoin\.com|v54 · ORDINARY CYCLE/i;
+  /21,000,000 RLD|21 million RLD|0\.005126953125|EARTH_FRESH_TESTNET|api\.rldcoin\.com|forum\.rldcoin\.com|v54 · ORDINARY CYCLE|certified Mint|admitted committee|committee handoff|30 payments|01d3da4ed868b327ae468978a5e3dbf23baeb3d5/i;
 assert(
   !urls.some((url) => url.pathname === archive),
   "archive in main sitemap",
 );
-for (const expected of ["/", "/rld", "/whitepaper", "/network", "/faq"]) {
+for (const expected of [
+  "/",
+  "/rld",
+  "/whitepaper",
+  "/network",
+  "/faq",
+  "/developers",
+  "/download",
+]) {
   assert(
     urls.some((url) => url.pathname === expected),
     `missing from sitemap: ${expected}`,
   );
 }
-for (const url of [...urls, new URL(archive, canonicalOrigin)]) {
+// Fetch a small batch at a time, keeping a single response for each path.
+async function preload(paths) {
+  for (let i = 0; i < paths.length; i += 4)
+    await Promise.all(paths.slice(i, i + 4).map(read));
+}
+const pages = [...urls, new URL(archive, canonicalOrigin)];
+await preload(pages.map((url) => url.pathname));
+for (const url of pages) {
   const page = await read(url.pathname);
   const visible = page.text.replace(
     /<(script|svg|style)\b[^>]*>[\s\S]*?<\/\1>/gi,
@@ -60,10 +75,11 @@ for (const url of [...urls, new URL(archive, canonicalOrigin)]) {
   if (
     url.pathname === "/whitepaper" &&
     ((visible.match(/<h2 id="\d+-/g) || []).length !== 12 ||
-      (visible.match(/<table\b/g) || []).length !== 6 ||
-      !visible.includes("385999999999999999999985") ||
+      (visible.match(/<table\b/g) || []).length !== 7 ||
+      !visible.includes("749999999999999999999983") ||
       !visible.includes("10²⁴") ||
-      !visible.includes("21,193") ||
+      !visible.includes("Argon2id") ||
+      !visible.includes("52808498258") ||
       page.indexing?.includes("noindex"))
   )
     failures.push("White paper is incomplete or hidden from search");
@@ -83,13 +99,21 @@ for (const url of [...urls, new URL(archive, canonicalOrigin)]) {
       failures.push(`${url.pathname}: missing issuance budget`);
     if (
       url.pathname === "/network" &&
-      (!page.text.includes("8,925") ||
-        !page.text.includes("65,537") ||
-        page.text.includes("Ledger step limit"))
+      (!page.text.includes("52808498258") ||
+        !page.text.includes("e9510af1") ||
+        !visible.includes("17-atom fee"))
     )
       failures.push(
-        "Network: expected the reviewed handoff and recovery results",
+        "Network: missing the reviewed source, trial amount or run",
       );
+    if (url.pathname === "/download") {
+      for (const name of readdirSync(
+        new URL("../public/downloads/", import.meta.url),
+      )) {
+        if (!visible.includes("/downloads/" + name))
+          failures.push("Download link missing for " + name);
+      }
+    }
     if (!page.text.includes("No mainnet"))
       failures.push(`${url.pathname}: missing research status`);
   }
@@ -119,6 +143,14 @@ for (const url of [...urls, new URL(archive, canonicalOrigin)]) {
   }
 }
 let anchors = 0;
+await preload([
+  ...new Set(
+    [...links].map((link) => {
+      const target = new URL(link, base);
+      return target.pathname + target.search;
+    }),
+  ),
+]);
 for (const link of links) {
   const target = new URL(link, base);
   const page = await read(target.pathname + target.search);
@@ -137,9 +169,12 @@ const publicPaths = [
   "documents/rldcoin-overview.pdf",
   "documents/rldcoin-whitepaper.md",
   "documents/rldcoin-whitepaper.pdf",
-  "documents/rldcoin-whitepaper-release-2026-12-30.json",
-  "diagrams/committee-handoff.svg",
+  "documents/rldcoin-whitepaper-release-open-pow.json",
+  "diagrams/branch-selection.svg",
   "diagrams/slot-schedule.svg",
+  ...readdirSync(new URL("../public/downloads/", import.meta.url)).map(
+    (name) => "downloads/" + name,
+  ),
 ];
 for (const path of publicPaths) {
   const file = await read("/" + path);
@@ -150,6 +185,13 @@ for (const path of publicPaths) {
     failures.push(`${path}: unexpected file`);
   if (file.indexing?.includes("noindex"))
     failures.push(`${path}: wrong indexing`);
+}
+for (const retired of [
+  "/diagrams/committee-handoff.svg",
+  "/documents/rldcoin-whitepaper-release-2026-12-30.json",
+]) {
+  if ((await read(retired)).status !== 404)
+    failures.push(retired + ": retired file is still live");
 }
 const missing = await read("/__missing_review_page__");
 if (missing.status !== 404)

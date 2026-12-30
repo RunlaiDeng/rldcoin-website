@@ -1,54 +1,48 @@
 # Rldcoin implementation status
 
-Reviewed 30 December 2026 against [source 01d3da4](https://github.com/RunlaiDeng/rldcoin/tree/01d3da4ed868b327ae468978a5e3dbf23baeb3d5). No mainnet has launched. Research balances have no monetary value.
+30 December 2026 · Open proof-of-work research network
 
-## What the ledger accepts
+**No mainnet has launched. Research balances have no monetary value.** This report describes [source revision e9510af1](https://github.com/RunlaiDeng/rldcoin/tree/e9510af1ce155a34cb9f7ba550cf5bd3bd2a76f8) and the [protocol specification](https://github.com/RunlaiDeng/rldcoin/blob/e9510af1ce155a34cb9f7ba550cf5bd3bd2a76f8/spec/OPEN_POW.md). Earlier committee records describe a separate network. The current client cannot import those wallets, account balances or data directories.
 
-The Rust protocol, node and command-line tools support isolated research domains. Each spendable output belongs to one domain. The [execution rules](https://github.com/RunlaiDeng/rldcoin/blob/01d3da4ed868b327ae468978a5e3dbf23baeb3d5/crates/protocol/src/replay.rs) admit certified Mint operations, local payments, selected service operations and validator handoffs. A payment must account for every input through recipient outputs, change and fees under the same acceptance policies.
+The default `rld network` command reports the open-research network identifier
 
-RLD is the sole currency for payments and fees. The [issuance schedule](https://github.com/RunlaiDeng/rldcoin/blob/01d3da4ed868b327ae468978a5e3dbf23baeb3d5/tools/economics/ISSUANCE.zh-CN.md) starts with zero allocation and allows up to 4,096,000,000 RLD. One slot opens per second across 4,096 roots until all slots are open. An open slot carries no balance. A certified Mint consumes one eligible slot and creates a 1 RLD output.
+```text
+85faf483a864762b553692f2d6ab8f08dcbddbb9eb6f23d882552945d0f3e0eb
+```
 
-## Agreement and verification
+## What a node does today
 
-A committee consists of one or four validators. A decision requires one vote or three distinct votes, respectively. Each committee has 65,536 signing positions. The final position is reserved for [handoff](https://github.com/RunlaiDeng/rldcoin/blob/01d3da4ed868b327ae468978a5e3dbf23baeb3d5/docs/operations/EPOCHS.zh-CN.md). The committees can arrange an earlier change. A quorum of each must approve, the outgoing committee must record the handoff and the incoming committee must use fresh keys at the next height. Ordinary work pauses if the successor is unavailable when the signing positions for ordinary batches run out.
+| Area | Implemented behavior | Boundary |
+| --- | --- | --- |
+| Entry | Anyone can initialize a full node. A miner can supply a public payout address. There is no approval list or administrative key. | To join an existing network, an operator must obtain at least one reachable contact. There is no built-in bootstrap service. |
+| Accounts | ML-DSA-65 signatures bind the network, sender, recipient, amount, fee and next spend number. Amounts use integer atoms. | A signed instruction can become unfunded or out of sequence after a reorganization. Local relay acceptance is provisional. |
+| Work | The default Argon2id check uses 65,536 KiB, three iterations and one lane. Difficulty starts at 64 and adjusts every 32 blocks. | The ten-second target is an objective. Actual block times and the number of confirmations vary. |
+| Branches | Nodes follow the greatest validated cumulative work. An equal total goes to the smaller tip identifier. A branch switch reverses earlier changes and rechecks displaced payments. | A disconnected node can hold a valid but outdated history. Confirmations can be reversed. |
+| Issuance | Zero initial allocation. One slot opens per second. A block can consume one slot for 1 RLD up to a total of 4,096,000,000 RLD. One RLD equals 10²⁴ atoms. | An open slot carries no balance. At a sustained ten seconds per block, exhausting all slots would take roughly 1,298 years. No completion date is guaranteed. |
+| Fees | The minimum is one atom. The miner receives all included fees, including when no subsidy is available. | There is no mandatory operating fund. Fee income, archival continuity and long-term participation are unproven. |
+| Connections | TLS 1.3 with X25519MLKEM768 and ephemeral ML-DSA-65 peer keys protects exchanges. Nodes check received blocks locally. | A session key gives no permanent identity or mining authority. This design does not establish an indefinite security lifetime. |
+| Storage | The local journal records blocks and pending payments. A restart checks and replays its committed history. | The node retains accounts and block histories in memory. Long-term storage and replay costs require measurement. |
+| Offline exchange | Export one selected branch to a file and import it with an independently obtained tip identifier. Recheck every block from genesis and compare work normally. | Same-network only. No bridge, cross-domain credit, remote refund or instant interstellar settlement. |
 
-The [executable profile](https://github.com/RunlaiDeng/rldcoin/blob/01d3da4ed868b327ae468978a5e3dbf23baeb3d5/spec/EXECUTABLE_PROFILE.json) binds the source and locked dependencies to full replay from genesis. A history segment holds up to 16 steps. Verifiers need the preceding segments, each committee’s public key inventory and the target certificate. The offline verifier shares the Rust protocol code with the nodes.
+## What was exercised
 
-## Identity and wallet setup
+[GitHub Actions run 52808498258](https://github.com/RunlaiDeng/rldcoin/actions/runs/52808498258) passed on three x64 runners, Ubuntu 24.04, Windows Server 2022 and Intel macOS 26. The [workflow](https://github.com/RunlaiDeng/rldcoin/blob/e9510af1ce155a34cb9f7ba550cf5bd3bd2a76f8/.github/workflows/build.yml) ran formatting and lint checks, Rust release tests, a release build, Python client tests, the local process trial and client packaging. The graphical console launch, stop and replay test ran only on Linux. These jobs use one Rust implementation.
 
-Wallet authorization, admission, consensus votes and contact messages use ML-DSA-65 signatures. Peer connections require TLS 1.3, X25519MLKEM768 hybrid key exchange and a pinned ML-DSA-65 certificate. The [desktop client](https://github.com/RunlaiDeng/rldcoin/blob/01d3da4ed868b327ae468978a5e3dbf23baeb3d5/desktop/README.md) defaults to an offline preview. Use fresh keys and a separate directory for a new research domain. Keep the encrypted wallet and its matching latest head together. Wallets, signed operations, balances and checkpoints from incompatible domains cannot migrate.
+The [process trial](https://github.com/RunlaiDeng/rldcoin/blob/e9510af1ce155a34cb9f7ba550cf5bd3bd2a76f8/tools/network_trial.py) starts disposable processes on a single host. Alice receives the first block reward, pays Bob 0.25 RLD and pays a fee of 17 atoms. A second miner receives a new RLD plus the fee. Three nodes compare the exact balances after interruptions and recovery.
 
-## One RLD, 30 payments and two handoffs
+| Account | At height two, in atoms |
+| --- | ---: |
+| Alice | 749999999999999999999983 |
+| Bob | 250000000000000000000000 |
+| Second miner | 1000000000000000000000017 |
+| Total issued | 2000000000000000000000000 |
 
-Four validators and one observer ran on a single Linux host. The [experiment records](https://github.com/RunlaiDeng/rldcoin/tree/01d3da4ed868b327ae468978a5e3dbf23baeb3d5/docs/roadmap/evidence) identify the measured build as a792cbf. The reviewed source adds the records and supporting tools while retaining the same executable source digest.
+The automated development trial also introduces a 12-block competing branch, checks that the original payment loses its funding and exports the selected history for offline replay. Its development network uses a reduced work cost and a distinct network identifier. The separate full-cost mode exercises the default research parameters without the extra fork scenario. The automated jobs did not run that mode.
 
-| Ledger height | Confirmed result |
-| --- | --- |
-| 1 | A certified Mint issued 1 RLD to A. |
-| 2 and 3 | A paid B 0.6 RLD. B spent that output to pay C 0.4 RLD. |
-| 4 through 18 | In each of 14 rounds, A sent B 0.001 RLD and C did the same. These 28 payments brought the total to 30. |
-| 19 and 20 | Two successive handoffs changed the committee. After restart, all five processes agreed on the checkpoint and wallet outputs. |
+The [account tests](https://github.com/RunlaiDeng/rldcoin/blob/e9510af1ce155a34cb9f7ba550cf5bd3bd2a76f8/src/payment.rs) check authorization, exact atom values and spend ordering. The [work tests](https://github.com/RunlaiDeng/rldcoin/blob/e9510af1ce155a34cb9f7ba550cf5bd3bd2a76f8/src/pow/tests.rs) exercise issuance boundaries and a synthetic fee-only state. The [archive tests](https://github.com/RunlaiDeng/rldcoin/blob/e9510af1ce155a34cb9f7ba550cf5bd3bd2a76f8/src/archive.rs) check interrupted input, wrong networks, repeated import, weaker branches and reopening a journal.
 
-The [settlement checker](https://github.com/RunlaiDeng/rldcoin/blob/01d3da4ed868b327ae468978a5e3dbf23baeb3d5/tools/settlement/README.zh-CN.md) replayed the first three heights from records collected at two endpoints. The [paired payment trial](https://github.com/RunlaiDeng/rldcoin/blob/01d3da4ed868b327ae468978a5e3dbf23baeb3d5/tools/soak/WRITES.zh-CN.md) then followed the payments through the first history segment boundary. Rounds 3 and 7 stopped before confirmation. After restart the queued payments committed without resubmission. The missing timings prevent a sustained throughput estimate.
+## What remains open
 
-One RLD is 10²⁴ atomic units. Each payment in this trial allocated one atomic unit to the service provider, one to the work author and one to the archive reserve. At height 20 the three wallets held 10²⁴ minus 60 units across 61 outputs. A’s balance already included all 30 work-author shares. Another 30 units in service outputs and 30 locked in archive reserves account for the rest.
+Independent operators would need to demonstrate recovery across locations, prolonged disconnection, high sustained load and permanent media loss. A separate implementation should reconstruct the same intermediate states from public records. The present trials provide no independent audit, throughput guarantee, interstellar deployment or proof of economic durability after issuance.
 
-## Status reads and recovery
-
-The [recovery trials](https://github.com/RunlaiDeng/rldcoin/blob/01d3da4ed868b327ae468978a5e3dbf23baeb3d5/tools/soak/RECOVERY.zh-CN.md) measured status requests at fixed checkpoints. Each restart reused local storage. Recovery time runs from the restart of all five processes until all five reported the expected checkpoint.
-
-| Ledger state | Status reads | Verified | HTTP 503 | Recovery time |
-| --- | ---: | ---: | ---: | ---: |
-| Height 2, zero issuance in a separate domain | 9,000 | 8,925 | 75 | 4.898 s |
-| Height 3, two payments | 3,600 | 3,585 | 15 | 2.936 s |
-| Height 20, 30 payments and two handoffs | 9,000 | 8,683 | 317 | 7.238 s |
-
-The test sent no retries for the 407 requests that returned HTTP 503. These measurements cover local reads and recovery with retained data. A separate [boundary test](https://github.com/RunlaiDeng/rldcoin/blob/01d3da4ed868b327ae468978a5e3dbf23baeb3d5/crates/protocol/tests/epoch_replay.rs) started from a constructed state at height 65,535 and checked two further heights. It did not run 65,537 consecutive batches from genesis.
-
-## Open work
-
-The [two-domain experiments](https://github.com/RunlaiDeng/rldcoin/tree/01d3da4ed868b327ae468978a5e3dbf23baeb3d5/tools) use fixed examples and separate verification rules. Their proofs cannot authorize transfers on the native ledger. Operational cross-domain settlement, compact proofs for arbitrary histories, long-running trials across independent operators, recovery after permanent data loss and an independent security assessment remain open.
-
-A monetary launch would require a separate decision, fresh keys and a signed genesis with zero initial issuance. Research balances and signing authority would stay in their original domains.
-
-[White paper](https://rldcoin.com/whitepaper) · [Technical overview](https://rldcoin.com/documents/rldcoin-overview.pdf) · [Developer guide](https://rldcoin.com/developers) · [Network status](https://rldcoin.com/network)
+The [white paper](https://rldcoin.com/whitepaper) explains the accounting and the limits of local confirmation. The [build instructions](https://github.com/RunlaiDeng/rldcoin/blob/e9510af1ce155a34cb9f7ba550cf5bd3bd2a76f8/README.md) describe how to reproduce the trials. The [publication record](https://rldcoin.com/documents/rldcoin-whitepaper-release-open-pow.json) binds the website documents and figures to their exact file digests.

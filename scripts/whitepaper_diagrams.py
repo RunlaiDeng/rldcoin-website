@@ -3,7 +3,7 @@
 from pathlib import Path
 
 from reportlab.graphics import renderSVG
-from reportlab.graphics.shapes import Circle, Drawing, Line, Polygon, Rect, String
+from reportlab.graphics.shapes import Circle, Drawing, Line, Rect, String
 from reportlab.lib import colors
 
 WIDTH = 470
@@ -30,67 +30,54 @@ def frame(title, note):
     return drawing
 
 
-def timeline(drawing, points, gap=None):
-    y = 104
-    if gap:
-        left, right = gap
-        rule(drawing, 9, left, y)
-        rule(drawing, left, right, y, dashed=True)
-        rule(drawing, right, 457, y)
-    else:
-        rule(drawing, 9, 457, y)
-    drawing.add(Polygon([455, y - 3, 462, y, 455, y + 3],
-                        fillColor=BLACK, strokeColor=None))
-    for x, value in points:
-        drawing.add(Circle(x, y, 3, strokeColor=BLACK, fillColor=BLACK))
-        label(drawing, x, 119, value, 11, bold=True)
-
-
 def slot_schedule():
-    drawing = frame("GLOBAL SLOT SCHEDULE", "t0 = issuance start")
-    points = [(55, "t0 + 0 s"), (151, "t0 + 1 s"),
-              (319, "t0 + 4,095 s"), (415, "t0 + 4,096 s")]
-    timeline(drawing, points, gap=(177, 293))
-    label(drawing, 235, 112, "4,093 slots omitted", 9)
-    for (x, _), root, slot in zip(points, ("0", "1", "4,095", "0"), (0, 0, 0, 1)):
-        label(drawing, x, 82, f"Root {root}", bold=True)
-        label(drawing, x, 67, f"Slot {slot}")
-    rule(drawing, 8, WIDTH - 8, 52)
-    label(drawing, WIDTH / 2, 31, "One slot opens each second across all roots.", 10, bold=True)
-    label(drawing, WIDTH / 2, 15, "An open slot holds no balance. A certified Mint consumes it once and issues 1 RLD.")
+    drawing = frame("OPEN SLOTS AND ISSUANCE", "Example with three accepted blocks")
+    label(drawing, 12, 119, "Block time", bold=True, align="start")
+    label(drawing, 12, 90, "Slots open", align="start")
+    label(drawing, 12, 66, "RLD issued", align="start")
+    label(drawing, 12, 42, "Unused slots", align="start")
+    rule(drawing, 8, WIDTH - 8, 109)
+    for x, time, slots, issued in [(160, "Start", 1, 1), (282, "+ 10 s", 11, 2),
+                                    (404, "+ 20 s", 21, 3)]:
+        label(drawing, x, 119, time, bold=True)
+        for y, value in ((90, slots), (66, issued), (42, slots - issued)):
+            label(drawing, x, y, str(value), bold=(y == 66))
+    rule(drawing, 8, WIDTH - 8, 31)
+    label(drawing, WIDTH / 2, 12, "One slot opens per second. A block consumes at most one slot.", bold=True)
     return drawing
 
 
-def committee_handoff():
-    drawing = frame("FIRST COMMITTEE HANDOFF", "Example at the last available signing position")
-    points = [(76, "Height 65,535"), (235, "Height 65,536"), (394, "Height 65,537")]
-    timeline(drawing, points)
-    steps = [
-        ("Ordinary batch", "Outgoing committee signs"),
-        ("Handoff batch", "Both quorums approve"),
-        ("Next ordinary batch", "Incoming committee signs"),
-    ]
-    for (x, _), (title, detail) in zip(points, steps):
-        label(drawing, x, 82, title, bold=True)
-        label(drawing, x, 67, detail, 9.5)
-    label(drawing, 235, 54, "Outgoing committee commits", 9.5)
-    rule(drawing, 8, WIDTH - 8, 42)
-    label(drawing, WIDTH / 2, 19, "Ledger height continues. The incoming committee starts at signing position 0.")
+def branch_selection():
+    drawing = frame("COMPETING HISTORIES", "Equal difficulty of 4 per block")
+    for y, height in [(107, 2), (54, 3)]:
+        drawing.add(Line(82, 80, 130, y, strokeColor=BLACK, strokeWidth=1,
+                         strokeDashArray=[3, 3] if height == 2 else None))
+        rule(drawing, 130, 130 + 83 * (height - 1), y, dashed=(height == 2))
+        for n in range(height):
+            x = 130 + 83 * n
+            drawing.add(Circle(x, y, 13, fillColor=WHITE, strokeColor=BLACK))
+            label(drawing, x, y - 3.5, ("A" if height == 2 else "B") + str(n + 1), bold=True)
+    drawing.add(Rect(10, 66, 72, 28, strokeColor=BLACK, fillColor=WHITE))
+    label(drawing, 46, 77, "Parent", bold=True)
+    label(drawing, 350, 104, "+ 8 work", align="start")
+    label(drawing, 350, 51, "+ 12 work", bold=True, align="start")
+    rule(drawing, 8, WIDTH - 8, 30)
+    label(drawing, WIDTH / 2, 11, "The node selects B3. A payment found only in A2 loses confirmation.", bold=True)
     return drawing
 
 
 FIGURES = {
     "slot-schedule": (
         slot_schedule,
-        "Global slot schedule",
-        "Root 0 opens slot 0 at the start and slot 1 after 4,096 seconds. "
-        "A certified Mint consumes an open slot and issues 1 RLD.",
+        "Open slots and actual issuance",
+        "Three accepted blocks at ten-second intervals consume three of the "
+        "twenty-one slots available by the last block.",
     ),
-    "committee-handoff": (
-        committee_handoff,
-        "First committee handoff",
-        "In this example both quorums approve the handoff at height 65,536. "
-        "The outgoing committee commits it. The incoming committee signs at height 65,537.",
+    "branch-selection": (
+        branch_selection,
+        "Choosing a branch by cumulative work",
+        "Two branches share one parent. Branch A adds eight units of work. "
+        "Branch B adds twelve, so the node selects B3.",
     ),
 }
 

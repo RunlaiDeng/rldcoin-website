@@ -1,238 +1,109 @@
 "use client";
 
 import { useId, useState } from "react";
-import { Check, Fingerprint, LockKeyhole, Radio } from "lucide-react";
+import {
+  Fingerprint,
+  GitFork,
+  Pickaxe,
+  Radio,
+  ShieldCheck,
+  Wallet,
+} from "lucide-react";
 import styles from "./diagrams.module.css";
 
 const steps = [
   {
-    title: "Prepare locally",
-    label: "SOURCE / CANCELABLE ESCROW",
-    text: "The sender selects the funds and fees. The local ledger locks the amount under a separate controller. Until release, that controller can certify a cancellation and return the funds once. Preparation fees still apply.",
-    icon: LockKeyhole,
-  },
-  {
-    title: "Release and carry",
-    label: "CONTROLLER / ONE TERMINAL DECISION",
-    text: "Once the package is complete, the controller certifies release and rules out cancellation. A relay may store it until the next contact. Its acknowledgment only confirms that it has the data.",
-    icon: Radio,
-  },
-  {
-    title: "Import and spend",
-    label: "DESTINATION / ACCEPTANCE OUTCOME",
-    text: "The destination checks the sender’s authority, the original reservation and the full payment record. If it accepts, it credits the recipient once. The recipient can spend locally without waiting for a return message.",
+    title: "Sign locally",
+    label: "Wallet / nonce 1",
+    text: "Alice earned 1 RLD in the first block. Her wallet signs the network ID, both addresses, the amount, the fee and her first spend number, called a nonce. Her private key stays on her device.",
     icon: Fingerprint,
+    balances: ["1 RLD", "Signed locally", "0 RLD"],
   },
   {
-    title: "Reject and recover",
-    label: "DESTINATION / ALTERNATIVE OUTCOME",
-    text: "The destination can permanently reject the payment instead of accepting it. Only that signed decision, delivered back to the source, permits recovery after release. A missing reply can leave the funds pending indefinitely.",
-    icon: Check,
+    title: "Relay to peers",
+    label: "Pending payment",
+    text: "Alice submits the signed payment to a peer. It checks her signature, balance and nonce before sharing the payment. A pending payment leaves both confirmed balances unchanged.",
+    icon: Radio,
+    balances: ["1 RLD", "In the payment pool", "0 RLD"],
+  },
+  {
+    title: "Mine a block",
+    label: "Proof of work / block 2",
+    text: "A miner includes the payment in a candidate block and searches for a proof of work. In this example, the miner earns a 1 RLD subsidy and the full 17-atom fee if the block stays on the selected branch.",
+    icon: Pickaxe,
+    balances: ["1 RLD", "Block proposed", "0 RLD"],
+  },
+  {
+    title: "Verify the branch",
+    label: "Selected branch / height 2",
+    text: "Each node checks the work, replays the payments and compares the resulting balances with the block’s state root. Once it selects this branch, Bob can spend 0.25 RLD. Alice’s next spend uses nonce 2.",
+    icon: ShieldCheck,
+    balances: ["0.75 RLD − 17 atoms", "Block 2 verified", "0.25 RLD"],
   },
 ];
 
-function TransferMap({
-  selected,
-  mobile,
-}: {
-  selected: number;
-  mobile: boolean;
-}) {
-  const id = useId().replace(/:/g, "");
-  const source = mobile ? { x: 165, y: 110 } : { x: 180, y: 178 };
-  const relay = mobile ? { x: 165, y: 330 } : { x: 510, y: 178 };
-  const dest = mobile ? { x: 165, y: 550 } : { x: 840, y: 178 };
-  const line = mobile ? "M165 110V550" : "M180 178H840";
-  const back = mobile ? "M112 550H40V110H112" : "M840 224V316H180V224";
-  return (
-    <svg
-      className={`${styles.transferMap} ${mobile ? styles.mobileTransferMap : styles.desktopTransferMap}`}
-      viewBox={mobile ? "0 0 330 690" : "0 0 1020 380"}
-      aria-hidden="true"
-    >
-      <defs>
-        <pattern
-          id={`${id}-grid`}
-          width="24"
-          height="24"
-          patternUnits="userSpaceOnUse"
-        >
-          <circle cx="1" cy="1" r=".6" fill="#a8bcc7" opacity=".5" />
-        </pattern>
-        <marker
-          id={`${id}-arrow`}
-          markerWidth="7"
-          markerHeight="7"
-          refX="5"
-          refY="3"
-          orient="auto"
-        >
-          <path d="M0 0L6 3L0 6" fill="none" stroke="#648c9e" strokeWidth="1" />
-        </marker>
-      </defs>
-      <rect
-        width={mobile ? 330 : 1020}
-        height={mobile ? 690 : 380}
-        fill={`url(#${id}-grid)`}
-      />
-      <path
-        d={line}
-        className={`${styles.journeyLine} ${selected === 0 ? styles.journeyPending : ""}`}
-        markerEnd={`url(#${id}-arrow)`}
-      />
-      {selected === 3 && <path d={back} className={styles.returnLine} />}
-      {[source, relay, dest].map((p, i) => {
-        const active =
-          i === 0 ? selected === 0 : i === 1 ? selected === 1 : selected >= 2;
-        return (
-          <g key={i} transform={`translate(${p.x},${p.y})`}>
-            <circle
-              r={i === 1 ? 49 : 65}
-              fill="none"
-              stroke="#bfd0d9"
-              strokeWidth=".8"
-              strokeDasharray={i === 1 ? "2 5" : undefined}
-            />
-            <circle
-              r={i === 1 ? 38 : 53}
-              fill={active ? "#e3edf1" : "#f8fbfc"}
-              stroke={active ? "#3b738b" : "#a8bfcb"}
-            />
-            <g
-              fill="none"
-              stroke={active ? "#245d76" : "#789bab"}
-              strokeWidth="1.2"
-            >
-              {i === 1 ? (
-                <>
-                  <path d="M-16 4a18 18 0 0 1 32 0M-11 7a12 12 0 0 1 22 0M-6 10a6 6 0 0 1 12 0" />
-                  <circle cy="15" r="2" />
-                  <path d="M-9-14h18v11H-9zM-5-9h10" />
-                </>
-              ) : (
-                <>
-                  <circle cy="-5" r="23" />
-                  <ellipse cy="-5" rx="9" ry="23" />
-                  <path d="M-22-12h44M-22 2h44M0-28v46" />
-                  {i === 0 ? (
-                    <path d="M-9 24v-7a9 9 0 0 1 18 0v7M-13 24h26v15h-26z" />
-                  ) : (
-                    <path d="M-11 29l8 8 16-19" />
-                  )}
-                </>
-              )}
-            </g>
-            <text
-              y={i === 1 ? 77 : 93}
-              textAnchor="middle"
-              className={styles.transferTitle}
-            >
-              {i === 0
-                ? "Source domain"
-                : i === 1
-                  ? "Relay contacts"
-                  : "Destination domain"}
-            </text>
-            <text
-              y={i === 1 ? 99 : 115}
-              textAnchor="middle"
-              className={styles.transferSub}
-            >
-              {i === 0
-                ? selected === 0
-                  ? "Prepare controller escrow"
-                  : selected === 1
-                    ? "Released funds in flight"
-                    : selected === 2
-                      ? "Source right surrendered"
-                      : "Rejection permits recovery"
-                : i === 1
-                  ? "Store · carry · forward"
-                  : selected >= 2
-                    ? selected === 3
-                      ? "Certified rejection"
-                      : "Imported for local use"
-                    : "Await verified evidence"}
-            </text>
-            <text
-              y={i === 1 ? -68 : -85}
-              textAnchor="middle"
-              className={styles.transferKicker}
-            >
-              {i === 0
-                ? "LOCAL SETTLEMENT"
-                : i === 1
-                  ? "ASYNCHRONOUS TRANSPORT"
-                  : "LOCAL SETTLEMENT"}
-            </text>
-          </g>
-        );
-      })}
-      {selected === 1 && (
-        <g transform={`translate(${mobile ? 165 : 675},${mobile ? 440 : 178})`}>
-          <rect
-            x="-23"
-            y="-17"
-            width="46"
-            height="34"
-            rx="5"
-            fill="#fbf4e9"
-            stroke="#b58d57"
-          />
-          <path
-            d="M-10-4h20M-10 1h14M-10 6h8"
-            stroke="#a77c44"
-            strokeWidth="1.2"
-          />
-          <text
-            x={mobile ? 45 : 0}
-            y={mobile ? 5 : -29}
-            textAnchor={mobile ? "start" : "middle"}
-            className={styles.transferBadge}
-          >
-            Capsule
-          </text>
-        </g>
-      )}
-      {selected === 3 && (
-        <g transform={`translate(${mobile ? 40 : 510},${mobile ? 330 : 316})`}>
-          <circle r="15" fill="#fbf4e9" stroke="#b58d57" />
-          <path
-            d="M-6 0l4 4 8-9"
-            stroke="#a77c44"
-            fill="none"
-            strokeWidth="1.5"
-          />
-          {!mobile && (
-            <text y="28" textAnchor="middle" className={styles.transferSub}>
-              Certified rejection permits recovery
-            </text>
-          )}
-        </g>
-      )}
-    </svg>
-  );
-}
+const reorganization = {
+  title: "A different branch wins",
+  label: "Development example / height 12",
+  text: "A competing branch starting at genesis has more cumulative work. It omits Alice’s original reward, so she can no longer fund the payment. The nodes remove Bob’s credit and drop the payment from their pools.",
+  icon: GitFork,
+  balances: ["0 RLD", "Payment removed", "0 RLD"],
+};
+
+const route = [
+  { name: "Alice", label: "Sender" },
+  { name: "Local network", label: "Proof of work" },
+  { name: "Bob", label: "Recipient" },
+];
 
 export function TransferExplorer() {
-  const [selected, setSelected] = useState(0),
-    id = useId(),
-    active = steps[selected],
-    Icon = active.icon;
+  const [selected, setSelected] = useState(0);
+  const [reorg, setReorg] = useState(false);
+  const id = useId();
+  const active = reorg ? reorganization : steps[selected];
+  const Icon = active.icon;
+  const activeNode = [0, 1, 1, 2][selected];
+  function select(index: number) {
+    setSelected(index);
+    setReorg(false);
+  }
+
   return (
     <div className={styles.transfer}>
       <div className={styles.transferFigure}>
         <div className={styles.transferFigureTop}>
-          <span className={styles.overline}>CROSS-DOMAIN DESIGN</span>
-          <span>Proposed transfer · two possible outcomes</span>
+          <span className={styles.overline}>One network · example payment</span>
+          <span>0.25 RLD · 17-atom fee</span>
         </div>
-        <TransferMap selected={selected} mobile={false} />
-        <TransferMap selected={selected} mobile />
+        <div className={styles.transferFlow} data-reorg={reorg}>
+          {route.map((node, i) => {
+            const Symbol = i === 1 ? Icon : Wallet;
+            return (
+              <div
+                key={node.name}
+                className={styles.transferNode}
+                data-active={i === activeNode}
+                data-sent={selected >= (i === 0 ? 1 : 3) && !reorg}
+              >
+                <span className={styles.transferSymbol}>
+                  <Symbol size={33} strokeWidth={1.2} aria-hidden="true" />
+                </span>
+                <div>
+                  <span className={styles.overline}>{node.label}</span>
+                  <strong>{node.name}</strong>
+                  <span className={styles.transferAmount}>
+                    {active.balances[i]}
+                  </span>
+                </div>
+              </div>
+            );
+          })}
+        </div>
       </div>
       <div
         className={styles.transferTabs}
         role="tablist"
-        aria-label="Payment states and alternative destination outcomes"
+        aria-label="Local payment steps"
       >
         {steps.map((step, index) => (
           <button
@@ -243,21 +114,21 @@ export function TransferExplorer() {
             aria-selected={selected === index}
             aria-controls={`${id}-panel`}
             tabIndex={selected === index ? 0 : -1}
-            onClick={() => setSelected(index)}
+            onClick={() => select(index)}
             onKeyDown={(e) => {
               const next =
                 e.key === "ArrowRight"
-                  ? (selected + 1) % 4
+                  ? (index + 1) % steps.length
                   : e.key === "ArrowLeft"
-                    ? (selected + 3) % 4
+                    ? (index + steps.length - 1) % steps.length
                     : e.key === "Home"
                       ? 0
                       : e.key === "End"
-                        ? 3
+                        ? steps.length - 1
                         : null;
               if (next !== null) {
                 e.preventDefault();
-                setSelected(next);
+                select(next);
                 document.getElementById(`${id}-tab-${next}`)?.focus();
               }
             }}
@@ -270,19 +141,33 @@ export function TransferExplorer() {
       <div
         className={styles.transferExplanation}
         role="tabpanel"
+        tabIndex={0}
         id={`${id}-panel`}
         aria-labelledby={`${id}-tab-${selected}`}
       >
         <Icon size={22} aria-hidden="true" />
         <div>
-          <span className={styles.overline}>{active.label}</span>
-          <h3>{active.title}</h3>
-          <p>{active.text}</p>
+          <div aria-live="polite" aria-atomic="true">
+            <span className={styles.overline}>{active.label}</span>
+            <h3>{active.title}</h3>
+            <p>{active.text}</p>
+          </div>
+          {selected === 3 && (
+            <button
+              className={styles.relayToggle}
+              type="button"
+              aria-pressed={reorg}
+              onClick={() => setReorg(!reorg)}
+            >
+              <GitFork size={15} aria-hidden="true" />
+              {reorg ? "View the original branch" : "Show a reorganization"}
+            </button>
+          )}
         </div>
       </div>
       <p className={styles.transferCaption}>
-        Steps 1 and 2 prepare and release the payment. Choose 3 or 4 to explore
-        the two possible outcomes. A payment can finish only once.
+        The diagram follows a local research trial. At step 4 you can compare
+        the original payment with a competing branch from the development test.
       </p>
     </div>
   );

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import {
   ArrowRight,
-  ArrowUpRight,
+  Download,
   BookOpenCheck,
   Pickaxe,
   Wallet,
@@ -18,7 +18,7 @@ import {
 } from "@/lib/site";
 
 export const metadata = pageMetadata(
-  "Interstellar peer-to-peer payments",
+  "Open mining and peer-to-peer payments",
   INTRO,
   "/",
 );
@@ -46,23 +46,23 @@ export default function Home() {
         <HeroVideo />
         <div className="cinematic-shade" aria-hidden="true" />
         <div className="container cinematic-hero-content">
-          <p className="cinematic-kicker">Rldcoin / Payment research</p>
+          <p className="cinematic-kicker">Rldcoin / Open proof of work</p>
           <h1 id="home-mission-title">
-            Interstellar payments
+            Anyone can mine.
             <br />
-            <span>start locally.</span>
+            <span>Every node verifies.</span>
           </h1>
           <p className="cinematic-lead">
-            How could a crew pay for supplies while Earth is out of reach?
-            Rldcoin explores a shared currency that each community can verify on
-            its own ledger.
+            Run a full node and mine research RLD without registration or a
+            starting balance. Explore how peer-to-peer payments could work
+            across interstellar distances.
           </p>
           <div className="cinematic-actions">
-            <Link className="cinematic-button" href="/whitepaper">
-              Read the white paper <ArrowUpRight size={18} aria-hidden="true" />
+            <Link className="cinematic-button" href="/download">
+              Download client <Download size={18} aria-hidden="true" />
             </Link>
-            <Link className="cinematic-text-link" href="/how-it-works">
-              Follow a payment <ArrowRight size={17} aria-hidden="true" />
+            <Link className="cinematic-text-link" href="/whitepaper">
+              Read the white paper <ArrowRight size={17} aria-hidden="true" />
             </Link>
           </div>
           <p className="home-reality">
@@ -79,17 +79,17 @@ export default function Home() {
         <div className="container">
           <div className="section-heading">
             <div>
-              <Eyebrow>Inside the lab</Eyebrow>
+              <Eyebrow>The first two blocks</Eyebrow>
               <h2 id="home-introduction-title">
-                One reward.
+                One payment.
                 <br />
-                Two local payments.
+                Three nodes.
               </h2>
             </div>
             <p>
-              The lab began with an empty ledger. Follow the first reward
-              through two payments between three wallets. Imagine a miner buying
-              supplies and the supplier paying a courier.
+              In a local test, Alice mined the first block and sent a quarter of
+              her reward to Bob. After a restart, all three nodes agreed on who
+              owned each of the 2 RLD issued.
             </p>
           </div>
           <div className="home-basics">
@@ -97,17 +97,17 @@ export default function Home() {
               {
                 icon: Pickaxe,
                 title: "Alice earns 1 RLD",
-                text: "Alice submits work for an open issuance slot. Once the validators certify the Mint, her wallet can verify the reward.",
+                text: "Alice mines a valid block on an empty ledger. Each node checks the proof of work before it credits her address.",
               },
               {
                 icon: Wallet,
-                title: "Bob receives 0.6 RLD",
-                text: "Alice pays Bob for supplies. The ledger records his payment, deducts fees and returns the change to Alice.",
+                title: "Bob receives 0.25 RLD",
+                text: "Alice signs a payment offline. Her node relays it to a peer. Once mined, the payment costs Alice 0.25 RLD plus a fee of 17 atoms.",
               },
               {
                 icon: BookOpenCheck,
-                title: "Carol receives 0.4 RLD",
-                text: "Bob spends the output he just received to pay Carol for delivery. Another node can replay all three steps and check the balances.",
+                title: "The miner collects the fee",
+                text: "The next miner earns 1 RLD plus those 17 atoms. Only the block reward adds to supply. Any node can replay both blocks to check the totals.",
               },
             ].map(({ icon: Icon, title, text }) => (
               <article key={title}>
@@ -117,9 +117,7 @@ export default function Home() {
               </article>
             ))}
           </div>
-          <TextLink href={sources.settlement}>
-            Inspect the settlement exercise
-          </TextLink>
+          <TextLink href={sources.trial}>Inspect the network test</TextLink>
         </div>
       </section>
 
@@ -129,9 +127,9 @@ export default function Home() {
             <Eyebrow light>RLD issuance</Eyebrow>
             <h2>{BUDGET}</h2>
             <p>
-              The lifetime budget comes from 4,096 groups of one million slots.
-              All communities share the same schedule. Unused slots can wait
-              until a miner claims them.
+              The ledger starts empty. Each block can issue up to 1 RLD. Unused
+              slots stay open. Once the last reward is issued, miners can still
+              earn transaction fees.
             </p>
             <Button href="/rld" light>
               Explore the schedule
@@ -150,8 +148,11 @@ export default function Home() {
               </span>
             </div>
             <div>
-              <strong>1</strong>
-              <span>RLD issued per certified Mint</span>
+              <strong>10 s</strong>
+              <span>
+                target time between blocks, with difficulty reviewed every 32
+                blocks
+              </span>
             </div>
           </div>
         </div>
@@ -161,21 +162,21 @@ export default function Home() {
         <div className="container">
           <div className="section-heading">
             <div>
-              <Eyebrow>Open development</Eyebrow>
-              <h2>What can a node verify?</h2>
+              <Eyebrow>From Earth to orbit</Eyebrow>
+              <h2>What if contact breaks?</h2>
             </div>
             <p>
-              The same ledger went on to record 30 payments in total and two
-              changes of validators. Five processes on one machine agreed on all
-              three wallet balances after a restart.
+              During a long disconnection, miners can build different histories.
+              When they reconnect, each node follows the valid branch with the
+              most cumulative work. A payment on the other branch can disappear.
             </p>
           </div>
           <div className="progress-grid">
             <article>
-              <h3>Local verification</h3>
+              <h3>Competing branches</h3>
               <p>
-                See how the ledger keeps its history when validators change and
-                how an offline verifier checks each handoff.
+                See how nodes recovered from a restart and switched branches in
+                a controlled test on one machine.
               </p>
               <TextLink href="/network">Review the lab results</TextLink>
             </article>
@@ -185,15 +186,19 @@ export default function Home() {
                 Pause a relay in the interactive map to see how a proposed route
                 depends on contact between neighbors.
               </p>
-              <TextLink href="/node-network">Explore the relay map</TextLink>
+              <TextLink href="/node-network#relay-atlas">
+                Explore the relay map
+              </TextLink>
             </article>
             <article>
-              <h3>Research client</h3>
+              <h3>Post-quantum signatures</h3>
               <p>
-                Start with the offline preview or set up a fresh, isolated
-                domain to examine the evidence behind a payment.
+                Use ML-DSA-65 to sign a payment offline. Relay the signed file
+                from another machine while the spending key stays with you.
               </p>
-              <TextLink href="/developers">Open the developer guide</TextLink>
+              <TextLink href="/developers#payments">
+                Try a signed payment
+              </TextLink>
             </article>
           </div>
         </div>

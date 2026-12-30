@@ -31,12 +31,13 @@ X, R = (W - WIDTH) / 2, (W + WIDTH) / 2
 INK, TEXT, BRONZE, MUTED = "#102d3b", "#243d48", "#925d24", "#46636e"
 LINE = HexColor("#becfd3")
 COLUMNS = {
-    "Participant": (.265, .735),
-    "Allocation": (.295, .705),
-    "Public material": (.315, .685),
-    "Height": (.13, .18, .18, .16, .35),
-    "Wallet": (.21, .325, .465),
-    "Ledger state": (.36, .16, .15, .115, .215),
+    "Participant": (.255, .745),
+    "Check": (.24, .76),
+    "Address": (.18, .41, .41),
+    "Condition": (.34, .66),
+    "Trial": (.28, .72),
+    "Artifact": (.28, .72),
+    "Question": (.35, .65),
 }
 
 
@@ -59,10 +60,15 @@ def table(block, size):
         raise ValueError("Table shape mismatch")
     rows = []
     for i, row in enumerate(lines):
-        rows.append([paragraph(cell, size, size * 1.28, INK if i == 0 else TEXT,
-                               "Bold" if i == 0 else "Body",
-                               TA_RIGHT if align[j].endswith(":") else TA_LEFT)
-                     for j, cell in enumerate(row)])
+        cells = []
+        for j, cell in enumerate(row):
+            numeric = align[j].endswith(":")
+            font = "Bold" if i == 0 else ("Courier" if numeric else "Body")
+            if numeric and pdfmetrics.stringWidth(cell, font, size) > WIDTH * fractions[j] - 12:
+                raise ValueError("Numeric table cell exceeds the column width")
+            cells.append(paragraph(cell, size, size * 1.28, INK if i == 0 else TEXT,
+                                   font, TA_RIGHT if numeric else TA_LEFT))
+        rows.append(cells)
     return Table(rows, colWidths=[WIDTH * f for f in fractions], style=TableStyle([
         ("BACKGROUND", (0, 0), (-1, 0), HexColor("#e5eff0")),
         ("ROWBACKGROUNDS", (0, 1), (-1, -1), [HexColor("#ffffff"), HexColor("#f5f8f8")]),

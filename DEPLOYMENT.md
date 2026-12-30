@@ -53,7 +53,7 @@ The white paper has no numbered publication label. Keep the reader and PDF
 synchronized with the canonical Markdown. Store superseded documents, diagrams
 and receipts in `archive/whitepaper-history/` before changing the public files.
 Record their paths, lengths and digests in the inventory. Keep old receipts
-unchanged and link the [new record](public/documents/rldcoin-whitepaper-release-2026-12-30.json)
+unchanged and link the [new record](public/documents/rldcoin-whitepaper-release-open-pow.json)
 to its predecessor. Distinguish the measured executable commit from the source
 revision publishing its evidence.
 
@@ -61,22 +61,30 @@ Build the PDF with `scripts/build-whitepaper.py`. Pass `--source`, `--output`
 and `--skip-svg-export` to test a separate candidate without replacing public
 figures. The two current figures use the same drawings in the reader and PDF.
 Check text extraction, tables, links, geometry and rendered pages before release.
-Verify the Markdown and publication record against the protocol repository.
-Changing the paper must preserve the executable identity of recorded trials.
+Verify all references against the pinned protocol source and GitHub Actions
+run. The active protocol reference is `spec/OPEN_POW.md`. The website maintains
+the current paper independently of the archived committee publication.
+
+For client updates, download the original x64 ZIP archives from the verified
+main workflow and compare both the ZIP digests and every internal SHA256SUMS
+entry. Check that network.json identifies the expected network ID,
+`open-research` and `monetary: false`. Retain the binary archives without
+modification. Update the names and digests in `src/lib/downloads.ts` and
+`public/downloads/SHA256SUMS` together. Run the site audit after publication
+to compare the served ZIPs with the reviewed bytes.
 
 ## Public claims
 
-Use published genesis records and versioned protocol releases as sources. Keep
-native verification and separate two-domain trials distinct. Retain
-failed scopes and the limits of custody, independent operation, cryptographic
-horizons, real adapters and physical routes. The paper's long-term continuity
-objective is not a verified security lifetime.
+Describe the pinned source revision and verified trials. Distinguish
+low-cost development tests from the default research parameters. A block
+reward uses at most one open slot. Relay acknowledgments are provisional,
+and a competing valid history can reverse a prior payment.
 
-The node model calls for progressive signed neighbor discovery and durable
-multi-hop relay. The published contact-spool ground prototype is a separately
-started supplemental process. Transport receipt is distinct from ledger
-acceptance; an illustrative Earth–Proxima Centauri–Andromeda topology is not an
-operational route.
+A same-network branch archive can travel offline. The recipient verifies
+blocks from genesis and compares cumulative work. A file cannot transfer
+spending rights between networks. The Earth, Proxima Centauri and Andromeda
+diagram illustrates a future route. No operational cross-network or
+interstellar payment route exists.
 
 Diagrams show conceptual local networks joined by adjacent relays, including
 stationary habitats and mobile carriers. Circles do not assert radio ranges or
@@ -91,5 +99,5 @@ analytics or tracking cookies are implemented; fonts are bundled locally.
 
 A website release cannot initialize a ledger, authorize a mainnet, migrate test
 balances or keys, change signing custody, or qualify a physical interstellar
-route. A future mainnet requires a fresh signed zero-issuance genesis after
-qualification.
+route. The open research network starts with no allocation
+and uses no privileged signing authority.

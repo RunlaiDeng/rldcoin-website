@@ -19,3 +19,9 @@ the website public directory or used as the current mechanism.
 Historical failures and limitations remain failures and limitations. Moving the
 artifacts changes neither the paper body/PDF nor any protocol, keys, state,
 monetary genesis, evidence qualification or network operation.
+
+The 30 December 2026 committee paper, overview, implementation notes, two
+figures and original publication record describe the previous network. Its
+source code remains in the protocol repository under `legacy/committee/`.
+The succeeding paper covers the open proof-of-work implementation. The two
+networks have separate genesis rules, account histories and wallet formats.

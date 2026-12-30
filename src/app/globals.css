@@ -4305,7 +4305,7 @@ summary:focus-visible {
     padding-bottom: 60px;
   }
   .home-horizon h1 {
-    font-size: clamp(42px, 8vw, 59px);
+    font-size: clamp(28px, 9.2vw, 59px);
   }
   .home-horizon .cinematic-kicker {
     font-size: 10px;

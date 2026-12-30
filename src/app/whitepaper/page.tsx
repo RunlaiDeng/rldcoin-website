@@ -2,11 +2,16 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { Download } from "lucide-react";
 import { TechnicalFigure } from "@/components/technical-figure";
-import { pageMetadata, WHITEPAPER_PDF, WHITEPAPER_RELEASE } from "@/lib/site";
+import {
+  pageMetadata,
+  WEBSITE_REPOSITORY,
+  WHITEPAPER_PDF,
+  WHITEPAPER_RELEASE,
+} from "@/lib/site";
 
 export const metadata = pageMetadata(
   "White paper",
-  "Follow one RLD through 30 payments, two validator handoffs and a restart. Read the research results, review the source and download the paper.",
+  "Read how Rldcoin nodes verify proof of work, issue rewards, resolve competing histories and check a signed payment. Download the full paper and figures.",
   "/whitepaper",
 );
 
@@ -174,6 +179,12 @@ export default function Whitepaper() {
             <PaperBlock key={index} block={block} />
           ))}
           <aside className="whitepaper-history">
+            <a
+              href={`${WEBSITE_REPOSITORY}/blob/a7d7c32a23fa3e3084de58d6d75db5eefc5a0702/public/documents/rldcoin-whitepaper.pdf`}
+            >
+              Archived design · Before open mining
+            </a>
+            <br />
             <a href="/whitepaper/2026-10-20">
               Earlier publication · 20 October 2026
             </a>

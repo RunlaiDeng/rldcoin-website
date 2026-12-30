@@ -3,41 +3,36 @@
   PUBLIC '-//W3C//DTD SVG 1.0//EN'
   'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
 <svg width="470" height="172" preserveAspectRatio="xMinYMin meet" viewBox="0 0 470 172" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
-	<title>Global slot schedule</title>
-	<desc>Root 0 opens slot 0 at the start and slot 1 after 4,096 seconds. A certified Mint consumes an open slot and issues 1 RLD.</desc>
+	<title>Open slots and actual issuance</title>
+	<desc>Three accepted blocks at ten-second intervals consume three of the twenty-one slots available by the last block.</desc>
 	<clipPath id="clip">
 		<rect x="0" y="0" width="470" height="172"/>
 	</clipPath>
 	<g id="group" transform="scale(1,-1) translate(0,-172)" style="clip-path: url(#clip)">
 		<g transform="">
 			<rect x="0" y="0" width="470" height="172" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
-			<text x="8" y="155" style="font-family: Helvetica, Arial, sans-serif; font-weight: bold; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,310) scale(1,-1)">GLOBAL SLOT SCHEDULE</text>
-			<text x="384.6415" y="155" style="font-family: Helvetica, Arial, sans-serif; font-size: 9.5px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,310) scale(1,-1)">t0 = issuance start</text>
+			<text x="8" y="155" style="font-family: Helvetica, Arial, sans-serif; font-weight: bold; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,310) scale(1,-1)">OPEN SLOTS AND ISSUANCE</text>
+			<text x="310.4655" y="155" style="font-family: Helvetica, Arial, sans-serif; font-size: 9.5px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,310) scale(1,-1)">Example with three accepted blocks</text>
 			<path d="M 8,144 L 462,144 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 0.8;"/>
-			<path d="M 9,104 L 177,104 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 0.8;"/>
-			<path d="M 177,104 L 293,104 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 0.8; stroke-dasharray: 3, 3;"/>
-			<path d="M 293,104 L 457,104 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 0.8;"/>
-			<polygon points="455 101, 462 104, 455 107" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,0%,0%); fill-rule: evenodd;"/>
-			<circle cx="55" cy="104" r="3" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,0%,0%); fill-rule: evenodd;"/>
-			<text x="36.195499999999996" y="119" style="font-family: Helvetica, Arial, sans-serif; font-weight: bold; font-size: 11px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,238) scale(1,-1)">t0 + 0 s</text>
-			<circle cx="151" cy="104" r="3" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,0%,0%); fill-rule: evenodd;"/>
-			<text x="132.1955" y="119" style="font-family: Helvetica, Arial, sans-serif; font-weight: bold; font-size: 11px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,238) scale(1,-1)">t0 + 1 s</text>
-			<circle cx="319" cy="104" r="3" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,0%,0%); fill-rule: evenodd;"/>
-			<text x="289.4925" y="119" style="font-family: Helvetica, Arial, sans-serif; font-weight: bold; font-size: 11px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,238) scale(1,-1)">t0 + 4,095 s</text>
-			<circle cx="415" cy="104" r="3" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,0%,0%); fill-rule: evenodd;"/>
-			<text x="385.4925" y="119" style="font-family: Helvetica, Arial, sans-serif; font-weight: bold; font-size: 11px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,238) scale(1,-1)">t0 + 4,096 s</text>
-			<text x="197.23149999999998" y="112" style="font-family: Helvetica, Arial, sans-serif; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,224) scale(1,-1)">4,093 slots omitted</text>
-			<text x="39.445" y="82" style="font-family: Helvetica, Arial, sans-serif; font-weight: bold; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,164) scale(1,-1)">Root 0</text>
-			<text x="42.215" y="67" style="font-family: Helvetica, Arial, sans-serif; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,134) scale(1,-1)">Slot 0</text>
-			<text x="135.445" y="82" style="font-family: Helvetica, Arial, sans-serif; font-weight: bold; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,164) scale(1,-1)">Root 1</text>
-			<text x="138.215" y="67" style="font-family: Helvetica, Arial, sans-serif; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,134) scale(1,-1)">Slot 0</text>
-			<text x="293.715" y="82" style="font-family: Helvetica, Arial, sans-serif; font-weight: bold; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,164) scale(1,-1)">Root 4,095</text>
-			<text x="306.215" y="67" style="font-family: Helvetica, Arial, sans-serif; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,134) scale(1,-1)">Slot 0</text>
-			<text x="399.445" y="82" style="font-family: Helvetica, Arial, sans-serif; font-weight: bold; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,164) scale(1,-1)">Root 0</text>
-			<text x="402.215" y="67" style="font-family: Helvetica, Arial, sans-serif; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,134) scale(1,-1)">Slot 1</text>
-			<path d="M 8,52 L 462,52 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 0.8;"/>
-			<text x="127.46000000000001" y="31" style="font-family: Helvetica, Arial, sans-serif; font-weight: bold; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,62) scale(1,-1)">One slot opens each second across all roots.</text>
-			<text x="49.63499999999999" y="15" style="font-family: Helvetica, Arial, sans-serif; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,30) scale(1,-1)">An open slot holds no balance. A certified Mint consumes it once and issues 1 RLD.</text>
+			<text x="12" y="119" style="font-family: Helvetica, Arial, sans-serif; font-weight: bold; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,238) scale(1,-1)">Block time</text>
+			<text x="12" y="90" style="font-family: Helvetica, Arial, sans-serif; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,180) scale(1,-1)">Slots open</text>
+			<text x="12" y="66" style="font-family: Helvetica, Arial, sans-serif; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,132) scale(1,-1)">RLD issued</text>
+			<text x="12" y="42" style="font-family: Helvetica, Arial, sans-serif; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,84) scale(1,-1)">Unused slots</text>
+			<path d="M 8,109 L 462,109 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<text x="148.61" y="119" style="font-family: Helvetica, Arial, sans-serif; font-weight: bold; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,238) scale(1,-1)">Start</text>
+			<text x="157.22" y="90" style="font-family: Helvetica, Arial, sans-serif; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,180) scale(1,-1)">1</text>
+			<text x="157.22" y="66" style="font-family: Helvetica, Arial, sans-serif; font-weight: bold; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,132) scale(1,-1)">1</text>
+			<text x="157.22" y="42" style="font-family: Helvetica, Arial, sans-serif; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,84) scale(1,-1)">0</text>
+			<text x="267.96" y="119" style="font-family: Helvetica, Arial, sans-serif; font-weight: bold; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,238) scale(1,-1)">+ 10 s</text>
+			<text x="276.44" y="90" style="font-family: Helvetica, Arial, sans-serif; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,180) scale(1,-1)">11</text>
+			<text x="279.22" y="66" style="font-family: Helvetica, Arial, sans-serif; font-weight: bold; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,132) scale(1,-1)">2</text>
+			<text x="279.22" y="42" style="font-family: Helvetica, Arial, sans-serif; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,84) scale(1,-1)">9</text>
+			<text x="389.96" y="119" style="font-family: Helvetica, Arial, sans-serif; font-weight: bold; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,238) scale(1,-1)">+ 20 s</text>
+			<text x="398.44" y="90" style="font-family: Helvetica, Arial, sans-serif; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,180) scale(1,-1)">21</text>
+			<text x="401.22" y="66" style="font-family: Helvetica, Arial, sans-serif; font-weight: bold; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,132) scale(1,-1)">3</text>
+			<text x="398.44" y="42" style="font-family: Helvetica, Arial, sans-serif; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,84) scale(1,-1)">18</text>
+			<path d="M 8,31 L 462,31 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<text x="82.73500000000001" y="12" style="font-family: Helvetica, Arial, sans-serif; font-weight: bold; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,24) scale(1,-1)">One slot opens per second. A block consumes at most one slot.</text>
 		</g>
 	</g>
 </svg>

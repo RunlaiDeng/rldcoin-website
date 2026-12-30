@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { CommandExample } from "@/components/command-example";
+import { CI_RESULTS, TRIAL, formatRld } from "@/lib/network";
 import { notFound } from "next/navigation";
 import { Button, Eyebrow, Note, PageHero, TextLink } from "@/components/ui";
 import { TransferExplorer } from "@/components/transfer-explorer";
@@ -6,6 +8,9 @@ import { IssuanceTimeline } from "@/components/issuance-timeline";
 import { NetworkStatusPanel } from "@/components/network-status";
 import {
   CONTENT_REVIEW_DATE,
+  NETWORK_ID,
+  PROTOCOL_REVISION,
+  RUN_ID,
   BUDGET,
   OVERVIEW_PDF,
   WHITEPAPER_PDF,
@@ -68,42 +73,49 @@ function About() {
     <>
       <PageHero
         eyebrow="About Rldcoin"
-        title="What happens to money when contact breaks?"
-        description="Rldcoin is an open-source project exploring peer-to-peer payments across long distances. It starts with a problem that can be tested on Earth."
+        title="What happens when two ledgers meet again?"
+        description="Rldcoin is an open-source experiment in payments over unreliable links. Anyone can run the software, mine a block and check a payment on the research network."
       />
       <section className="section">
         <div className="container narrow prose">
-          <h2>Buying supplies in isolation</h2>
+          <h2>A ship loses contact with Earth</h2>
           <p>
-            Imagine a ship that can only exchange messages with Earth during
-            occasional contact windows. The crew still needs to buy meals and
-            pay for repairs between those windows. Asking Earth to confirm each
-            purchase would leave everyone waiting.
-          </p>
-          <h2>One home for each balance</h2>
-          <p>
-            In the Rldcoin design, a community maintains its own ledger, called
-            a domain. A ship could take funds assigned to its domain before
-            departure. As long as enough local validators can communicate and
-            verify the records, those funds can change hands aboard the ship.
+            Imagine a crew buying supplies during a long voyage. The ship and
+            Earth last agreed on the same accounts before departure. Both can
+            keep recording payments while the radio link is down. What if the
+            same balance gets spent in both places?
           </p>
           <p>
-            Each unit of RLD can be spent in only one domain at a time. A copy
-            of an Earth wallet cannot give the crew a second place to spend the
-            same balance. Moving funds between domains requires a verified
-            transfer of that right.
+            Today’s software treats those histories as competing branches. When
+            contact resumes, each node checks the blocks and selects the valid
+            branch with the most accumulated work. A payment the crew saw on
+            board could disappear from that history. The ship cannot treat a
+            disconnected payment as permanent.
           </p>
-          <h2>What the research build covers</h2>
+          <h2>What you can test today</h2>
           <p>
-            Rldcoin runs on a local research ledger. It lets developers study
-            issuance, signed payments and the history a second node needs to
-            verify them. Separate experiments test transfers between two
-            domains. There is no operational interstellar payment route.
+            Run two nodes, interrupt their connection and let one produce more
+            work. Reconnect them over the network or carry a file containing the
+            blocks. Each node can check the history from the same empty starting
+            state without asking a central operator to approve it.
+          </p>
+          <h2>What must survive a change of software?</h2>
+          <p>
+            Rldcoin defines its network by published parameters. A compiler,
+            release package or machine can change without changing that
+            identity. An independent implementation would still need to agree on
+            the precise bytes of a signed payment, every balance change and the
+            choice between competing histories.
+          </p>
+          <p>
+            The project has yet to demonstrate that agreement across independent
+            implementations. Settling between separate networks and operating an
+            interstellar payment route remain research goals.
           </p>
           <div className="guide-next-links">
             <Button href="/how-it-works">Follow a payment</Button>
             <Button href="/network" secondary>
-              See network status
+              Review the evidence
             </Button>
           </div>
         </div>
@@ -117,8 +129,8 @@ function Money() {
     <>
       <PageHero
         eyebrow="RLD & issuance"
-        title={`A lifetime budget of ${BUDGET}`}
-        description="The ledger starts with zero allocation. RLD is the only unit for payments and fees in the research ledger. Each RLD divides into 10²⁴ atomic units."
+        title={`A lifetime limit of ${BUDGET}`}
+        description="The ledger starts empty. A new slot opens every second, but a block can use only one. The difference between those two clocks determines how quickly research RLD enters the ledger."
       />
       <section className="section guide-section">
         <div className="container" id="issuance">
@@ -127,40 +139,46 @@ function Money() {
       </section>
       <section className="section soft-section">
         <div className="container narrow prose">
-          <h2>Where the limit comes from</h2>
+          <h2>Why issuance can take longer than the schedule</h2>
           <p>
-            Rldcoin divides the budget into 4,096 groups called roots. Each root
-            contains one million unique slots. All roots share a single clock
-            and each slot can be used only once. The design sets aside no RLD
-            for founders, investors, validators or a treasury.
+            A slot is permission for a block to issue one RLD. All slots open in
+            about 130 years. At the target of one block every ten seconds, using
+            every slot would take about 1,298 years at 365.25 days per year.
+            Actual block times vary. Unused slots stay open for later blocks.
           </p>
-          <h2 id="mining">How work becomes a reward</h2>
+          <h2 id="mining">What a miner earns</h2>
           <p>
-            A miner submits Argon2id work for an eligible slot. Validators check
-            the work and the slot against the ledger. When they certify a Mint,
-            the ledger consumes the slot and credits the worker with 1 RLD. A
-            solution waiting in a queue earns nothing on its own.
+            Miners use Argon2id to search for a block that meets the current
+            difficulty. Each node independently checks the work, the payments
+            and the resulting balances. If a slot is available at the block’s
+            timestamp, its miner receives 1 RLD in newly issued units. Otherwise
+            the block earns only its payment fees.
           </p>
           <p>
-            If no miners claim today’s slots, they can remain open for later.
-            Several earlier slots may be used in one second. The schedule
-            therefore sets a cumulative limit, while the timing of actual
-            rewards depends on valid work and confirmation.
+            When a different branch wins, the node reverses the rewards and
+            payments on the displaced branch. Competing histories never add
+            their issuance together.
           </p>
-          <h2 id="fees">Where payment fees go</h2>
+          <h2 id="fees">Where a payment fee goes</h2>
           <p>
-            The local payment exercise tracks a service fee, a share for an
-            earlier work author and a reserve for archiving. The sender funds
-            them from existing RLD. Paying fees does not open another slot.
+            One RLD equals 10²⁴ atoms. A sender pays a positive fee of at least
+            one atom. The miner of the block that includes the payment receives
+            the entire fee. Fees move existing balances and do not count toward
+            new issuance.
+          </p>
+          <p>
+            Mining can continue after the last slot is used. Whether fees can
+            support miners for that long is an open question. Ordinary nodes
+            receive no automatic payment for keeping a copy of the ledger.
           </p>
           <Note title="Research units only">
-            No mainnet has launched. The timeline models the issuance rules. It
-            does not measure circulating balances or predict mining income.
+            The timeline illustrates the rules. No monetary mainnet has
+            launched, and test balances have no monetary value.
           </Note>
           <div className="guide-next-links">
-            <Button href={sources.issuance}>Check the calculations</Button>
+            <Button href={sources.issuance}>Inspect the issuance code</Button>
             <Button href="/how-it-works" secondary>
-              Trace a reward
+              Trace a payment
             </Button>
           </div>
         </div>
@@ -174,91 +192,58 @@ function HowItWorks() {
     <>
       <PageHero
         eyebrow="How payments work"
-        title="Follow 1 RLD through a local ledger"
-        description="The first three checkpoints of a lab run show how a node verifies a mining reward and two local payments."
+        title="Alice sends Bob a quarter of an RLD"
+        description="Alice earned 1 research RLD. Follow her 0.25 RLD payment and its 17-atom fee, then see what happens when a competing branch wins."
       />
-      <section className="section" id="local-payments">
-        <div className="container narrow prose">
-          <h2>Three checkpoints in one domain</h2>
-          <p>
-            The trial began with zero allocation. Alice, Bob and Carol represent
-            the three research wallets. The amounts below are the recorded
-            payments, with fees charged separately.
-          </p>
-          <div className="step-list">
-            {[
-              [
-                "Alice earns 1 RLD",
-                "Alice submits work. The first checkpoint records a certified Mint. The verifier checks that it consumes one eligible slot and credits Alice exactly once.",
-              ],
-              [
-                "Alice pays Bob 0.6 RLD",
-                "Alice signs a payment using the reward. The second checkpoint records Bob’s output, the fees and Alice’s change. Her original reward can no longer be spent.",
-              ],
-              [
-                "Bob pays Carol 0.4 RLD",
-                "Bob uses the exact output from the second checkpoint. The verifier checks Carol’s output, Bob’s change and the fees. It also checks that Bob’s previous output is gone.",
-              ],
-            ].map(([title, text], i) => (
-              <div className="step-item" key={title}>
-                <span className="step-number">0{i + 1}</span>
-                <div>
-                  <h3>{title}</h3>
-                  <p>{text}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-          <h2>How another node checks the result</h2>
-          <p>
-            The verifier starts from the signed initial record and public
-            inventory. It replays the history from each endpoint and compares
-            the three checkpoints. Missing records leave the result unconfirmed.
-            In this run, the validator and observer agreed on all three
-            checkpoints.
-          </p>
-          <p>
-            Each payment included one atomic unit for service, one for the
-            original miner and one for archiving. Alice received both miner
-            shares. The three wallet balances plus four atomic units for
-            services and archiving add up to the original 1 RLD.
-          </p>
-          <TextLink href={sources.settlement}>
-            Read the verification procedure
-          </TextLink>
-          <h2>What happened to the same 1 RLD?</h2>
-          <p>
-            Alice and Carol each paid Bob 0.001 RLD in 14 rounds. Those 28
-            additional payments brought the total to 30. After two validator
-            handoffs and a restart, five processes on one host agreed on the
-            balances. Total issuance stayed at 1 RLD.
-          </p>
-          <TextLink href="/network#payments">
-            See the trial results and interruptions
-          </TextLink>
-        </div>
-      </section>
-      <section className="section soft-section" id="payment-states">
+      <section className="section guide-section" id="payment-states">
         <div className="container">
-          <div className="section-heading" id="receiving-capacity">
-            <div>
-              <Eyebrow>Research proposal</Eyebrow>
-              <h2>What if Carol is on another ledger?</h2>
-            </div>
-            <p>
-              The destination would first reserve capacity for a payment.
-              Explore how a sender could give up local spending rights and how
-              the destination could accept or reject the transfer. This path
-              remains outside the native ledger.
-            </p>
-          </div>
           <TransferExplorer />
           <div className="guide-next-links">
-            <Button href="/node-network">Explore the relay map</Button>
-            <Button href={sources.scope} secondary>
-              Check the scope of the trials
+            <Button href="/developers#payments">
+              Try this payment locally
+            </Button>
+            <Button href={sources.trial} secondary>
+              Read the test script
             </Button>
           </div>
+        </div>
+      </section>
+      <section className="section soft-section" id="local-payments">
+        <div className="container narrow prose">
+          <h2>What Bob can verify</h2>
+          <p>
+            The signature covers the network, sender, recipient, amount, fee and
+            a sequence number called the nonce. Alice’s first payment uses nonce
+            1. Her next payment must use 2. Bob’s node checks the signature, the
+            next nonce and the funds available at that point in the block.
+          </p>
+          <p>
+            Each block names its parent and commits to the account balances
+            after all payments and the miner payout. Bob’s node computes that
+            result for itself. It also checks that the sum of all balances
+            equals total issuance.
+          </p>
+          <h2>Why a confirmed payment can disappear</h2>
+          <p>
+            Two miners can build on the same parent. Nodes compare the sum of
+            block difficulties on each valid branch. If the sums match, the
+            smaller final block ID wins. A shorter branch can therefore replace
+            a longer one.
+          </p>
+          <p>
+            On a switch, the node rechecks payments from the displaced blocks.
+            If Alice’s original reward disappears and she has no other funds,
+            her payment can no longer go through. Bob should check his own node
+            again as more work accumulates.
+          </p>
+          <h2 id="receiving-capacity">When the link goes down</h2>
+          <p>
+            A node can export its selected history to a file. Another node on
+            the same network can receive the file later, replay the blocks and
+            compare their work with its own history. A file cannot transfer
+            spending rights between networks.
+          </p>
+          <TextLink href="/node-network">Explore how nodes reconnect</TextLink>
         </div>
       </section>
     </>
@@ -270,51 +255,64 @@ function Safety() {
     <>
       <PageHero
         eyebrow="Safety & limits"
-        title="What to know before testing Rldcoin"
-        description="Rldcoin runs in isolated research domains. There is no mainnet, token sale or exchange on this site. All test balances have zero monetary value."
+        title="Before you run a node"
+        description="Rldcoin is research software. There is no monetary mainnet, token sale or exchange. Test balances have no real value. Never send real funds to a research address."
       />
-      <section className="section">
+      <section className="section guide-section">
         <div className="container narrow prose">
-          <h2>Start with fresh keys</h2>
+          <h2>Check the network and start fresh</h2>
           <p>
-            Use a separate data directory for each experiment. The client cannot
-            import wallets, receipts, checkpoints or balances from the previous
-            protocol. Keep old files separate. Never share a wallet file,
-            password, private key or backup in a support request.
+            Run <code>rld network</code> and compare its network ID with the{" "}
+            <Link href="/developers#install">operator guide</Link>. Use a new
+            wallet and a separate, empty directory for each node. Earlier
+            committee wallets, keys, balances and data directories are
+            incompatible. Keep your old files separately for historical replay.
           </p>
-          <h2>Know what the wallet has checked</h2>
+          <h2>Keep spending keys away from the miner</h2>
           <p>
-            The desktop client opens in offline preview by default. A research
-            configuration needs matching software, signed initial records,
-            public inventory and certificate details. If verification fails,
-            stop and check those records. A submission receipt only means a node
-            received the request.
+            A full node needs no wallet. A miner needs only a public payout
+            address. Keep an encrypted wallet backup outside the node directory
+            and protect the password separately. There is no password reset.
+            Never send keys, passwords or wallet files to this website, another
+            operator or an issue tracker.
           </p>
-          <h2>Keep the full history</h2>
+          <h2>Review a payment before signing</h2>
           <p>
-            The verifier needs all earlier ledger segments and the public key
-            inventory for each group of validators. The desktop package does not
-            synchronize these files. If a balance cannot be confirmed, restore
-            the matching records before checking again. The amount remains
-            unknown until verification succeeds.
+            Confirm the network, recipient, amount, fee and next nonce. The
+            command line takes whole atoms. A signed payment file can travel
+            without your wallet, and anyone who obtains that file can relay the
+            authorization. Research ledger records can reveal amounts, addresses
+            and timing.
           </p>
-          <h2>Understand the limits of signatures</h2>
+          <h2>Check your own copy of the ledger</h2>
           <p>
-            ML-DSA-65 signatures identify the keys that authorized messages.
-            Ledger checks still depend on correct execution, available data and
-            enough responsive validators. Independent review of the complete
-            system remains open.
+            A submission receipt acknowledges delivery to a node. Look for
+            inclusion on the selected branch and allow further work to
+            accumulate. An isolated node may show a different balance after
+            reconnecting. A report from a peer describes only that peer’s view.
           </p>
-          <h2>Allow for communication failures</h2>
           <p>
-            In the proposed cross-domain design, an interrupted relay can leave
-            a released payment pending. A missing reply cannot safely trigger a
-            refund because the destination may already have accepted the funds.
+            Use loopback addresses for a local trial. For wider testing, obtain
+            several reachable peer addresses independently. A TLS connection
+            proves possession of temporary keys. An operator’s reputation and
+            whether their node has seen the latest blocks remain unknown.
           </p>
+          <h2>Plan for recovery</h2>
+          <p>
+            Stop the node before opening its directory with another command.
+            Preserve a damaged journal and rebuild in a fresh directory from
+            peers or an independently checked history. Keep pending signed
+            payments separately. Branch exports contain confirmed blocks only.
+          </p>
+          <Note title="Limits of the evidence">
+            Passing local tests does not establish long-term reliability,
+            financial safety or an independent assessment of the complete
+            system.
+          </Note>
           <div className="guide-next-links">
-            <Button href={sources.desktop}>Read the client guide</Button>
+            <Button href="/developers#recovery">Practice recovery</Button>
             <Button href="/network" secondary>
-              Check research limits
+              Check test coverage
             </Button>
           </div>
         </div>
@@ -323,89 +321,298 @@ function Safety() {
   );
 }
 
+const chapters = [
+  ["install", "Get the client"],
+  ["run-a-node", "Connect two nodes"],
+  ["mining", "Mine a reward"],
+  ["payments", "Sign and confirm"],
+  ["recovery", "Replay a history"],
+  ["participate", "Reproduce the tests"],
+] as const;
+
 function Developers() {
   return (
     <>
       <PageHero
-        eyebrow="Developers"
-        title="Build and verify Rldcoin"
-        description="Run the Rust protocol, node and command-line tools in an isolated domain. Use new keys and a new data directory for every research network."
+        eyebrow="Operator guide"
+        title="Run a node and verify a payment"
+        description="Connect two local nodes, mine one research RLD and follow a signed payment from Alice to Bob. Finish by checking the same history in a fresh directory."
       >
         <div className="hero-actions">
-          <Button href={sources.build}>Build instructions</Button>
-          <Button href={sources.lab} secondary>
-            Linux lab guide
+          <Button href="/download">Download the client</Button>
+          <Button href={sources.profile} secondary>
+            Read the rules
           </Button>
         </div>
       </PageHero>
-      <section className="section">
-        <div className="container narrow prose">
-          <h2>Check the build first</h2>
-          <p>
-            Use the toolchain and locked dependencies in the reviewed revision.
-            The <a href={sources.profile}>executable profile</a> binds the
-            source and dependency versions to the verifier. All participants
-            need the same profile. The default workspace and distribution use
-            native replay without an external prover.
-          </p>
-          <h2>Choose the right test</h2>
-          <ul>
-            <li>
-              <strong>Connection checks.</strong> Start one or four validators
-              on loopback. Check admissions, signed contacts, certificate pins
-              and TLS negotiation at ledger height zero.
-            </li>
-            <li>
-              <strong>Payment and restart tests.</strong> Use synthetic balances
-              to test the local execution path and reopening the ledger from
-              disk.
-            </li>
-            <li>
-              <strong>Settlement exercise.</strong> Capture a certified Mint and
-              two linked payments from a validator and an observer. Verify the
-              outputs, fees and checkpoints at both endpoints.
-            </li>
-          </ul>
-          <TextLink href={sources.settlement}>
-            Check a settlement capture
-          </TextLink>
-          <h2>Verify a change of validators</h2>
-          <p>
-            The <a href={sources.epochs}>handoff guide</a> explains how to get
-            both committees’ approvals and prepare the next public inventory.
-            Run <code>verify_ledger</code> in a clean directory with the
-            complete history, committee inventories and independently retained
-            identifiers. Compare the output with the checkpoint you retained
-            from the same ledger at the same height.
-          </p>
-          <h2>Repeat the payment and recovery trials</h2>
-          <p>
-            The <a href={sources.writes}>concurrent payment exercise</a> follows
-            two senders through 14 rounds. Compare each new payment with its
-            original signed request, then check all three wallets after the
-            handoffs. For a separate test of a validator rejoining the group,
-            follow the <a href={sources.quorum}>catch-up procedure</a>.
-          </p>
-          <h2>Trying the desktop client</h2>
-          <p>
-            The default <a href={sources.desktop}>desktop preview</a> starts
-            offline with wallet and mining actions disabled. A research package
-            must pass its initial ledger checks. Keep each committee’s public
-            inventory and all preceding segments available for balance
-            verification.
-          </p>
-          <h2 id="participate">Share a reproducible result</h2>
-          <p>
-            Include the commit, toolchain, domain configuration, test inputs,
-            expected outcome and the result you observed. State whether the
-            starting balances were synthetic. Leave private keys, wallet files,
-            credentials and private node data out of reports.
-          </p>
-          <div className="guide-next-links">
-            <Button href={`${REPOSITORY}/issues`}>Protocol issues</Button>
-            <Button href={`${WEBSITE_REPOSITORY}/issues`} secondary>
-              Website issues
-            </Button>
+      <section className="section guide-section">
+        <div className="container guide-layout">
+          <nav className="guide-contents" aria-label="Operator guide">
+            <Eyebrow>In this guide</Eyebrow>
+            {chapters.map(([id, title], i) => (
+              <a key={id} href={`#${id}`}>
+                0{i + 1} &nbsp; {title}
+              </a>
+            ))}
+            <a className="guide-paper-link" href={sources.lab}>
+              中文运行手册 ↗
+            </a>
+          </nav>
+          <div className="guide-body prose">
+            <Note title="Research only">
+              You can run a full node without registering, staking or creating a
+              wallet. Stop after step 2 to run a node without mining, or
+              continue to test payments. Research RLD has no monetary value.
+            </Note>
+            <section className="guide-chapter" id="install">
+              <h2>01 &nbsp; Get the client</h2>
+              <p>
+                The commands use Bash on Linux or macOS. Open two terminals in
+                the directory containing <code>rld</code>. For the{" "}
+                <Link href="/download">downloaded package</Link>, verify the
+                checksum, extract it and run <code>chmod +x rld</code>. Windows
+                packages include <code>rld.exe</code>. The optional Chinese
+                desktop console needs Python 3.10 or later with Tk.
+              </p>
+              <details>
+                <summary style={{ cursor: "pointer" }}>
+                  Build from the reviewed Rust source instead
+                </summary>
+                <p>
+                  Install Git, Rust 1.98.0, CMake and a native C/C++ toolchain.
+                  The last command enters the folder containing the binary.
+                </p>
+                <CommandExample
+                  label="Source build"
+                  text={`git clone ${REPOSITORY}.git
+cd rldcoin
+git checkout --detach ${PROTOCOL_REVISION}
+cargo build --locked --release --bin rld
+cd target/release`}
+                />
+              </details>
+              <CommandExample
+                label="Terminal A · Check the client"
+                text="./rld network"
+              />
+              <p>
+                Confirm <code>domain</code> is <code>open-research</code> and
+                both <code>development</code> and <code>monetary</code> are
+                false. Compare the full network ID below before sharing data.
+              </p>
+              <CommandExample label="Expected network ID" text={NETWORK_ID} />
+              <p>
+                The examples use a new folder at <code>$HOME/rld-lab</code>. If
+                it already exists, choose a different name in both terminals.
+                Keep the original windows open so the shell variables persist.
+              </p>
+            </section>
+            <section className="guide-chapter" id="run-a-node">
+              <h2>02 &nbsp; Connect two nodes</h2>
+              <p>
+                Start the first node. Wait for the <code>listening</code> event.
+                It has no assigned peers. Loopback keeps the listener on your
+                own computer.
+              </p>
+              <CommandExample
+                label="Terminal A · First full node"
+                text={`LAB="$HOME/rld-lab"
+./rld node --data "$LAB/a" --listen 127.0.0.1:9736`}
+              />
+              <p>
+                Give the second node its own port and directory. The seed is the
+                first contact. Each node checks the work and transactions
+                itself.
+              </p>
+              <CommandExample
+                label="Terminal B · Second full node"
+                text={`LAB="$HOME/rld-lab"
+./rld node --data "$LAB/b" --listen 127.0.0.1:9737 --seed 127.0.0.1:9736`}
+              />
+              <p>
+                Once B is listening, use{" "}
+                <strong>Ctrl+C in terminal A only</strong>. Query B from A. A
+                fresh ledger shows height 0. Leave B running.
+              </p>
+              <CommandExample
+                label="Terminal A · Inspect B"
+                text="./rld status --peer 127.0.0.1:9737"
+              />
+              <h3>Joining an existing network</h3>
+              <p>
+                Rldcoin has no built-in seed service. Obtain reachable endpoints
+                independently and repeat <code>--seed host:port</code> for each.
+                Set <code>--listen</code> to a reachable interface if you intend
+                to accept incoming connections. For a forwarded port, set{" "}
+                <code>--advertise</code> to the public IP and port. The software
+                leaves firewall and router configuration to you.
+              </p>
+              <p>
+                The <code>peers</code> list shows neighbors reached by outbound
+                connections. Nodes remember contact hints in{" "}
+                <code>peers.json</code>. A new node without a reachable peer can
+                mine an isolated branch.
+              </p>
+            </section>
+            <section className="guide-chapter" id="mining">
+              <h2>03 &nbsp; Mine a reward</h2>
+              <p>
+                Keep the ledger directories separate from the wallet files.
+                These commands use Python 3 to read public addresses from the
+                client’s JSON. Enter and confirm a password for each wallet.
+                Keep backups and passwords separate. The client cannot reset a
+                password.
+              </p>
+              <CommandExample
+                label="Terminal A · Three fresh research wallets"
+                text={`new_address() {
+  ./rld wallet --wallet "$1" |
+    python3 -c 'import json,sys; print(json.load(sys.stdin)["address"])'
+}
+ALICE=$(new_address "$LAB/alice.wallet")
+BOB=$(new_address "$LAB/bob.wallet")
+MINER=$(new_address "$LAB/miner.wallet")
+printf '%s\\n' "$ALICE" "$BOB" "$MINER"`}
+              />
+              <p>
+                Check that three distinct 64-character addresses appeared. To
+                recover Alice’s address later, use{" "}
+                <code>./rld address --wallet "$LAB/alice.wallet"</code>. Only
+                the public payout address goes to the miner.
+              </p>
+              <CommandExample
+                label="Terminal A · Mine one block and keep serving"
+                text={`./rld node --data "$LAB/a" --listen 127.0.0.1:9736 \\
+  --seed 127.0.0.1:9737 --mine-to "$ALICE" --blocks 1`}
+              />
+              <p>
+                Wait for the <code>mined</code> event at height 1. The mining
+                worker stops after one local win, while A continues serving
+                blocks. Allow B to sync, then press{" "}
+                <strong>Ctrl+C in terminal A</strong>. Repeat the query below
+                until B reports height 1 and Alice’s balance is 1 followed by 24
+                zeros. If B missed the block, restart A without the mining flags
+                and let the nodes reconnect.
+              </p>
+              <CommandExample
+                label="Terminal A · Verify the reward on B"
+                text={`./rld status --peer 127.0.0.1:9737 --address "$ALICE"`}
+              />
+            </section>
+            <section className="guide-chapter" id="payments">
+              <h2>04 &nbsp; Sign and confirm a payment</h2>
+              <p>
+                Alice has never spent from this address, so her first nonce is
+                1. Check that her previous nonce and B’s pending count are both
+                zero. She will pay Bob {formatRld(TRIAL.amount)} RLD plus a fee
+                of {TRIAL.fee.toString()} atoms. Both amounts on the command
+                line are whole atoms.
+              </p>
+              <CommandExample
+                label="Terminal A · Sign locally"
+                text={`./rld sign --wallet "$LAB/alice.wallet" --to "$BOB" \\
+  --amount ${TRIAL.amount} --fee ${TRIAL.fee} --nonce 1 --out "$LAB/tx.json"`}
+              />
+              <p>
+                Compare the returned sender, recipient, amount and fee with your
+                intent. Signing can happen offline. Only the signed file needs
+                to reach the connected machine.
+              </p>
+              <CommandExample
+                label="Terminal A · Relay to B"
+                text={`./rld submit --peer 127.0.0.1:9737 --input "$LAB/tx.json"
+./rld status --peer 127.0.0.1:9737 --address "$BOB"`}
+              />
+              <p>
+                Expect <code>confirmed</code> to be false and B to show one
+                pending payment.{" "}
+                <strong>Stop B with Ctrl+C in terminal B.</strong> Both nodes
+                should now be stopped. Mine the second block on B’s stored
+                ledger so the payment goes to Bob and the fee goes to a separate
+                miner.
+              </p>
+              <CommandExample
+                label="Terminal A · Mine and replay"
+                text={`./rld mine --data "$LAB/b" --to "$MINER" --blocks 1
+./rld audit --data "$LAB/b" --address "$BOB"`}
+              />
+              <p>
+                At height 2, check that the pending count is zero and Bob’s
+                balance is <code>{TRIAL.amount.toString()}</code> atoms. The
+                next transaction from Alice would use nonce 2 on this branch.
+                Check again after a reorganization.
+              </p>
+              <TextLink href="/network#payments">
+                Compare all three balances
+              </TextLink>
+            </section>
+            <section className="guide-chapter" id="recovery">
+              <h2>05 &nbsp; Replay a history offline</h2>
+              <p>
+                The tip is the ID of the final block on the selected branch.
+                Here the sender records it from a local replay before exporting.
+                For remote delivery, give the receiver that ID through a
+                separate channel. Never take it from the archive itself.
+              </p>
+              <CommandExample
+                label="Terminal A · Export from stopped node B"
+                text={`TIP=$(./rld audit --data "$LAB/b" |
+  python3 -c 'import json,sys; print(json.load(sys.stdin)["tip"])')
+./rld export --data "$LAB/b" --out "$LAB/branch.jsonl"`}
+              />
+              <CommandExample
+                label="Terminal A · Verify in a new directory"
+                text={`./rld import --data "$LAB/receiver" \\
+  --input "$LAB/branch.jsonl" --expected-tip "$TIP"
+./rld audit --data "$LAB/receiver" --address "$BOB"`}
+              />
+              <p>
+                Compare the tip, state root and Bob’s balance with B. An
+                existing receiver may keep a stronger branch. Reimporting a file
+                never credits the same payment twice. Keep copies of outstanding
+                signed payments separately.
+              </p>
+              <h3>If a node will not reopen</h3>
+              <p>
+                Check that only one process uses the directory, the clock is
+                synchronized and the network ID matches. A restart replays the
+                committed journal. If those records fail verification, preserve
+                the directory and rebuild in a new location from verified
+                history or other peers. Removing a stopped node’s address cache
+                can reset its contacts without changing the ledger.
+              </p>
+            </section>
+            <section className="guide-chapter" id="participate">
+              <h2>06 &nbsp; Reproduce the tests</h2>
+              <p>
+                From the source checkout root, build the release binary first.
+                The default process trial uses reduced work costs and tests
+                competing branches. The optional second run uses the normal
+                research parameters and skips the extra fork scenario.
+              </p>
+              <CommandExample
+                label="Source checkout · Verification"
+                text={`cargo build --locked --release --bin rld
+cargo test --locked --all-targets
+python3 -B -m unittest discover -s clients -v
+python3 -B tools/network_trial.py`}
+              />
+              <CommandExample
+                label="Optional · Normal research mining costs"
+                text="python3 -B tools/network_trial.py --full-cost"
+              />
+              <p>
+                To report a result, include the revision, operating system,
+                toolchain, network ID, steps and expected versus observed
+                behavior. Omit credentials, wallet files and private node data.
+              </p>
+              <div className="guide-next-links">
+                <Button href={`${REPOSITORY}/issues`}>Protocol issues</Button>
+                <Button href={`${WEBSITE_REPOSITORY}/issues`} secondary>
+                  Website issues
+                </Button>
+              </div>
+            </section>
           </div>
         </div>
       </section>
@@ -418,9 +625,16 @@ function Network() {
     <>
       <PageHero
         eyebrow="Network status"
-        title="Rldcoin runs in research domains"
-        description="No mainnet has launched. The software verifies local payments in isolated domains. Test balances have no monetary value and cannot migrate to a future mainnet."
-      />
+        title="Open research network"
+        description="Anyone can run a node or mine on the research network. No monetary mainnet has launched. These results describe one software build. You can query a local node to see its current peers."
+      >
+        <div className="hero-actions">
+          <Button href="/download">Download the client</Button>
+          <Button href="/developers" secondary>
+            Run your own node
+          </Button>
+        </div>
+      </PageHero>
       <section className="section guide-section">
         <div className="container">
           <NetworkStatusPanel />
@@ -428,127 +642,96 @@ function Network() {
       </section>
       <section className="section soft-section">
         <div className="container narrow prose">
-          <h2>What a node can verify</h2>
+          <h2>What the build verified</h2>
           <p>
-            The <a href={sources.replay}>native verifier</a> checks certified
-            issuance, local payments, committee changes and selected service
-            operations. It replays every segment from the initial state using
-            each committee’s public inventory. The latest segment alone cannot
-            establish a balance. The default build performs these checks locally
-            without an external prover.
-          </p>
-          <h2 id="handoffs">How the ledger continues after a handoff</h2>
-          <p>
-            Each committee has 65,536 signing positions. The final one is
-            reserved for a handoff. Operators can arrange the change earlier.
-            Both committees must approve it, and the outgoing validators must
-            record it on the ledger. Without the handoff, the ledger pauses when
-            ordinary positions run out.
+            <a href={sources.evidence}>GitHub Actions run {RUN_ID}</a> tested
+            revision{" "}
+            <a href={sources.revision}>{PROTOCOL_REVISION.slice(0, 8)}</a> on{" "}
+            {new Intl.ListFormat("en-US").format(CI_RESULTS.platforms)}. Each
+            x64 runner built the Rust client, ran the test suites and launched
+            separate node processes on its own machine. Linux also exercised the
+            desktop console in a virtual display.
           </p>
           <p>
-            A <a href={sources.boundary}>boundary test</a> started with a
-            simulated ledger at height 65,535. The outgoing committee signed a
-            handoff at 65,536 and its successor signed the next one at 65,537. A
-            separate run started from zero and completed 17 handoffs with one
-            validator per committee. Its offline verifier had to read the
-            archived first 16 blocks to confirm block 17.
+            The <a href={sources.trial}>network_trial.py script</a> used an
+            isolated development network with reduced mining costs. The three
+            runners did not form one distributed network.
           </p>
-          <TextLink href={sources.epochs}>Read the handoff procedure</TextLink>
-          <h2 id="payments">One mining reward and 30 payments</h2>
+          <h2 id="payments">One payment, checked on three nodes</h2>
           <p>
-            A miner earned 1 research RLD through CPU work on a ledger with no
-            initial allocation. Two payments moved 0.6 and 0.4 RLD in turn. Two
-            senders then made another 28 payments in 14 rounds. The ledger
-            reached height 18. The next two blocks recorded handoffs at heights
-            19 and 20.
+            Alice mined 1 RLD. Two other nodes joined, and one went offline.
+            Alice signed a 0.25 RLD payment to Bob. The second node received the
+            payment, stopped and recovered it from disk before mining block two.
+            It paid the new miner 1 RLD plus Alice’s 17-atom fee.
           </p>
           <p>
-            The write trial stopped twice. The cause of the first alert remains
-            unknown. In the second case a replica reported a vote before it had
-            the full proposal. The pending payments cleared after restart
-            without resubmission. The interruptions prevent a sustained
-            throughput estimate.
+            The third node rejoined using saved contacts. At height 2 all three
+            agreed on the same tip, an empty pending pool and these balances.
+          </p>
+          <dl className="vocabulary-list" aria-label="Balances at height two">
+            {[
+              ["Alice", TRIAL.alice],
+              ["Bob", TRIAL.bob],
+              ["Second miner", TRIAL.miner],
+              ["Total issued", TRIAL.alice + TRIAL.bob + TRIAL.miner],
+            ].map(([label, amount]) => (
+              <div key={String(label)}>
+                <dt>{String(label)}</dt>
+                <dd
+                  style={{
+                    fontVariantNumeric: "tabular-nums",
+                    overflowWrap: "anywhere",
+                  }}
+                >
+                  {formatRld(amount)} RLD
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <h2 id="recovery">What changed after reconnection</h2>
+          <p>
+            A fourth node brought a separately mined 12-block history with more
+            total work. All four nodes switched to it. Alice’s original reward
+            was absent, her spend nonce returned to zero and Bob’s balance fell
+            to zero. The unfunded payment stayed out of the pending pool.
           </p>
           <p>
-            After the handoffs and recovery, four validators and one observer
-            agreed on all three wallet balances. The wallets held 61 spendable
-            outputs. Their combined balances plus 30 atomic units in service
-            fees and 30 reserved for archiving accounted for the full 1 RLD.
+            The test then exported the selected branch and imported it into an
+            empty directory. Replaying that file produced the same state root.
+            The file can transport a history during an interruption. It cannot
+            move funds between separate networks.
           </p>
-          <TextLink href={sources.writes}>
-            Inspect the payment and balance checks
+          <TextLink href="/how-it-works#payment-states">
+            Explore the reorganization
           </TextLink>
-          <h2 id="recovery">What the recovery tests measured</h2>
+          <h2>How to check your own node</h2>
           <p>
-            The tests used five processes on one Linux host. Across three
-            trials, 21,193 of 21,600 status requests returned verified results.
-            The remaining 407 returned a busy response (HTTP 503).
+            If you are running a local node on port 9736, run this command from
+            the client directory. Compare the network ID, tip and accumulated
+            work with other independent nodes. The peer list includes successful
+            outbound contacts only.
           </p>
-          <ul>
-            <li>
-              <strong>Height 2, separate ledger.</strong> After two handoffs on
-              an empty ledger, 8,925 of 9,000 reads succeeded. All five
-              processes resynchronized in 4.898 seconds after a restart.
-            </li>
-            <li>
-              <strong>Height 3.</strong> After the mining reward and first two
-              payments, 3,585 of 3,600 reads succeeded. Recovery took 2.936
-              seconds.
-            </li>
-            <li>
-              <strong>Height 20.</strong> After all 30 payments and two
-              handoffs, 8,683 of 9,000 reads succeeded. Recovery took 7.238
-              seconds.
-            </li>
-          </ul>
+          <CommandExample
+            label="Local status"
+            text="./rld status --peer 127.0.0.1:9736"
+          />
+          <h2 id="next-steps">What remains untested</h2>
           <p>
-            All three trials kept the ledger height fixed during reads and left
-            the operating system and disks running. Each recovery time measures
-            how long it took all five processes to agree on the expected
-            checkpoint after restarting together.
+            These trials do not measure sustained public throughput, recovery
+            across regions or the cost of keeping years of competing histories.
+            The current node holds accounts and full block histories in memory
+            and replays the committed journal at startup.
           </p>
-          <TextLink href={sources.evidence}>
-            Find the published trial records
-          </TextLink>
-          <h2>Post-quantum signatures and peer connections</h2>
           <p>
-            Wallet authorizations, admissions, consensus votes and node messages
-            use ML-DSA-65 signatures. Peer connections require TLS 1.3, hybrid
-            X25519MLKEM768 key exchange and a pinned ML-DSA-65 certificate.
-            Independent assessment of the complete system remains open.
+            Long-term fee funding, agreement with an independently written
+            client and an independent assessment of the complete software remain
+            open. Compact ledger proofs and cross-network settlement are
+            unavailable.
           </p>
-          <h2>What the two-domain trials show</h2>
-          <p>
-            A fixed experiment checks seven ledger states across two domains.
-            The recipient still needs the underlying histories to verify
-            signatures, work and execution. A separate trial with four
-            validators on each side uses full replay. Neither trial enables
-            transfers between native ledgers.
-          </p>
-          <TextLink href={sources.scope}>Review the protocol scope</TextLink>
-          <h2 id="next-steps">What remains before mainnet</h2>
-          <ul>
-            <li>
-              Test repeated handoffs over long runs with independent operators
-              and realistic network interruptions.
-            </li>
-            <li>
-              Verify arbitrary ledger histories with compact proofs and
-              integrate cross-domain settlement.
-            </li>
-            <li>
-              Measure sustained write capacity and verify recovery across
-              multiple machines and regions.
-            </li>
-            <li>
-              Complete an independent security audit and separately authorize a
-              fresh genesis with zero initial issuance.
-            </li>
-          </ul>
           <div className="guide-next-links">
-            <Button href="/developers">Explore the lab</Button>
-            <Button href={sources.profile} secondary>
-              Inspect the build profile
+            <Button href={sources.scope}>Read the test limits</Button>
+            <Button href="/developers#participate" secondary>
+              Repeat the tests
             </Button>
           </div>
         </div>
@@ -560,31 +743,61 @@ function Network() {
 function Resources() {
   const groups = [
     {
-      title: "Start here",
+      title: "Use the client",
+      items: [
+        [
+          "Downloads",
+          "Find the research client for Linux, Windows or macOS and check its files.",
+          "/download",
+        ],
+        [
+          "Operator guide",
+          "Run two local nodes, send research RLD and verify a history offline.",
+          "/developers",
+        ],
+        [
+          "Safety & limits",
+          "Protect your wallet and understand what can change after reconnection.",
+          "/you-need-to-know",
+        ],
+        [
+          "Network status",
+          "See the recorded build results and inspect the payment trial.",
+          "/network",
+        ],
+        [
+          "Chinese operator guide",
+          "Read the command reference and recovery instructions in Chinese.",
+          sources.lab,
+        ],
+      ],
+    },
+    {
+      title: "Read the research",
       items: [
         [
           "White paper",
-          "Read how Rldcoin issues funds, verifies payments and transfers authority between committees.",
+          "Read the rules for proof of work, account payments and selection between branches.",
           "/whitepaper",
         ],
         [
           "White paper PDF",
-          "Download the complete paper with figures and references.",
+          "Download the paper for offline reading.",
           WHITEPAPER_PDF,
         ],
         [
           "White paper in Markdown",
-          "Read the source text for the web and PDF editions.",
+          "Read the text in a portable format.",
           "/documents/rldcoin-whitepaper.md",
         ],
         [
           "Publication record",
-          "Check the publication date and file hashes.",
+          "Compare the reviewed revision, dates and file digests.",
           WHITEPAPER_RELEASE,
         ],
         [
-          "One-page overview",
-          "Download a short introduction to issuance, local payments and verification.",
+          "Overview PDF",
+          "Start with the essentials of mining and verification.",
           OVERVIEW_PDF,
         ],
         [
@@ -594,7 +807,7 @@ function Resources() {
         ],
         [
           "Implementation status",
-          "What the software checks and what remains open before mainnet.",
+          "Check which features work in the research client.",
           "/documents/rldcoin-implementation-status.md",
         ],
       ],
@@ -604,77 +817,82 @@ function Resources() {
       items: [
         [
           "RLD & issuance",
-          "Explore the slot schedule and see how miners earn a reward.",
+          "Compare the rate of slot openings with the target block interval.",
           "/rld",
         ],
         [
-          "Local payments",
-          "Trace one certified Mint through two payments on a single ledger.",
+          "How payments work",
+          "Trace a transfer before and after a competing history wins.",
           "/how-it-works",
         ],
         [
           "Nodes & relays",
-          "Explore an illustrated route through intermittent contacts.",
+          "Explore peer discovery and delayed delivery of block histories.",
           "/node-network",
         ],
         [
-          "Safety & limits",
-          "Understand what can leave a payment or a balance unconfirmed.",
-          "/you-need-to-know",
+          "Consensus rules",
+          "Check block validity, difficulty adjustment, commitments and fork choice.",
+          sources.profile,
         ],
       ],
     },
     {
-      title: "Reproduce the research",
+      title: "Inspect the code",
       items: [
         [
-          "Build Rldcoin",
-          "Toolchain, locked dependencies and verification commands.",
+          "Build instructions",
+          "Reproduce the reviewed Rust build with locked dependencies.",
           sources.build,
         ],
         [
-          "Desktop client",
-          "Offline preview, research profiles and wallet checks. In Chinese.",
-          sources.desktop,
+          "Network trial",
+          "Inspect the local mining, payment, restart and reorganization checks.",
+          sources.trial,
         ],
         [
-          "Linux lab",
-          "Create an isolated research domain with fresh keys. In Chinese.",
-          sources.lab,
+          "Verification commands",
+          "Run the code checks and optional full-cost trial.",
+          sources.verify,
         ],
         [
-          "Settlement exercise",
-          "Inspect local outputs and fees from two endpoints. In Chinese.",
-          sources.settlement,
+          "Wallet",
+          "Inspect encrypted key storage and local signing.",
+          sources.wallet,
         ],
         [
-          "Validator handoffs",
-          "Check a change of committee and replay the full ledger offline. In Chinese.",
-          sources.epochs,
+          "Payments",
+          "Check the signing message and account updates.",
+          sources.payment,
         ],
         [
-          "Concurrent payments",
-          "Follow the two-sender trial and check wallet balances after a restart. In Chinese.",
-          sources.writes,
+          "Chain selection",
+          "Follow the undo and replay logic for competing branches.",
+          sources.replay,
         ],
         [
-          "Validator catch-up",
-          "Inspect a handoff with one validator offline. In Chinese.",
-          sources.quorum,
+          "Peer synchronization",
+          "Read the block and pending payment exchange code.",
+          sources.peer,
         ],
         [
-          "Recovery trial",
-          "Read the results of a five-process test on one host, including busy responses. In Chinese.",
+          "Journal recovery",
+          "See how a restart checks committed data and handles interrupted writes.",
           sources.recovery,
         ],
         [
-          "Protocol scope",
-          "See which operations the native ledger supports and find the separate two-domain experiments.",
-          sources.scope,
+          "Offline history",
+          "Check how nodes export and replay one branch.",
+          sources.archive,
+        ],
+        [
+          "Desktop console",
+          "Inspect the optional Python interface for the local client.",
+          sources.desktop,
         ],
         [
           "Website source",
-          "Browse the website code, media credits and review history.",
+          "Browse the website code and media credits.",
           WEBSITE_REPOSITORY,
         ],
       ],
@@ -685,7 +903,7 @@ function Resources() {
       <PageHero
         eyebrow="Resources"
         title="Documents and source code"
-        description="Read the white paper, download the one-page overview or follow the lab instructions to check a result."
+        description="Get the client, read the research or trace a result back to its code and test run."
       />
       <section className="section">
         <div className="container">
@@ -723,7 +941,7 @@ function FAQ() {
       <PageHero
         eyebrow="FAQ"
         title="Frequently asked questions"
-        description="Research access, RLD issuance, wallet verification and the limits of long-distance payments."
+        description="Find out how to join the research network, mine, check a transfer and recover after a disconnection."
       />
       <section className="section">
         <div className="container narrow">
@@ -736,6 +954,7 @@ function FAQ() {
             ))}
           </div>
           <div className="guide-next-links">
+            <Button href="/developers">Run a local test</Button>
             <Button href="/whitepaper" secondary>
               Read the white paper
             </Button>
@@ -753,7 +972,7 @@ function Privacy() {
     <>
       <PageHero
         eyebrow="Privacy"
-        title="A simple, public website."
+        title="Your data on this website"
         description="What this website requests, what it stores, and where its links take you."
       />
       <section className="section">
@@ -770,9 +989,9 @@ function Privacy() {
           </p>
           <h2>Public ledger privacy is a separate question</h2>
           <p>
-            Test ledgers expose records that can link participants, payments and
-            timing. Use new research identities and avoid putting personal
-            information into test data. Read about{" "}
+            A research node shares public ledger records that can link
+            addresses, payments and timing. Use new research identities and
+            avoid putting personal information into test data. Read about{" "}
             <Link href="/you-need-to-know">wallet and ledger safety</Link>.
           </p>
           <h2>Hosting and network status</h2>
@@ -793,9 +1012,10 @@ function Privacy() {
           <h2>External services</h2>
           <p>
             Links to GitHub and other external pages leave this website. Those
-            services have their own practices. Fonts are served with the
-            website. Your browser does not need to contact a third-party font
-            provider.
+            services have their own practices. Copy buttons write the displayed
+            command or identifier to your clipboard only when you choose to copy
+            it. Fonts are served with the website. Your browser does not need to
+            contact a third-party font provider.
           </p>
           <h2>Questions or corrections</h2>
           <p>

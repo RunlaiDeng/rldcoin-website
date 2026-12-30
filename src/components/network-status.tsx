@@ -1,47 +1,65 @@
 import { ArrowUpRight } from "lucide-react";
-import { CONTENT_REVIEW_DATE, PROTOCOL_REVISION, sources } from "@/lib/site";
+import { CI_RESULTS } from "@/lib/network";
+import {
+  CONTENT_REVIEW_DATE,
+  PROTOCOL_REVISION,
+  RUN_ID,
+  sources,
+} from "@/lib/site";
 
 export function NetworkStatusPanel() {
+  const { platforms, rustTests, clientTests } = CI_RESULTS;
   return (
-    <section className="live-panel" aria-label="Research ledger configuration">
+    <section
+      className="live-panel"
+      aria-label="Recorded build and test results"
+    >
       <div className="live-panel-top">
         <div>
-          <span className="eyebrow plain">Rldcoin / Ledger configuration</span>
-          <h2>One local ledger, replayed in full</h2>
+          <span className="eyebrow plain">Recorded test results / x64</span>
+          <h2>Linux, Windows and macOS passed</h2>
         </div>
         <div className="live-badge is-pending">Research only</div>
       </div>
       <div className="live-metrics">
         <div>
-          <span>Validators per committee</span>
-          <strong>1 or 4</strong>
-          <small>One or three votes required</small>
+          <span>Platform builds</span>
+          <strong>
+            {platforms.length} / {platforms.length}
+          </strong>
+          <small>All three on x64</small>
         </div>
         <div>
-          <span>Steps per segment</span>
-          <strong>16</strong>
-          <small>Maximum segment size</small>
+          <span>Rust tests</span>
+          <strong>{rustTests}</strong>
+          <small>Passed on each platform</small>
         </div>
         <div>
-          <span>Signing positions</span>
-          <strong>65,536</strong>
-          <small>Per committee, including handoff</small>
+          <span>Client tests</span>
+          <strong>{clientTests}</strong>
+          <small>Passed on each platform</small>
         </div>
         <div>
-          <span>Initial allocation</span>
-          <strong>0 RLD</strong>
-          <small>Fresh research keys required</small>
+          <span>Network trial</span>
+          <strong>
+            {platforms.length} / {platforms.length}
+          </strong>
+          <small>Local processes on each runner</small>
         </div>
       </div>
       <div className="live-panel-bottom">
         <p>
-          Configuration reviewed {CONTENT_REVIEW_DATE}. This page does not poll
-          live nodes.
+          Reviewed {CONTENT_REVIEW_DATE}. This page does not poll live nodes.
         </p>
-        <a href={sources.build}>
-          Revision {PROTOCOL_REVISION.slice(0, 7)}{" "}
-          <ArrowUpRight size={14} aria-hidden="true" />
-        </a>
+        <div>
+          <a href={sources.revision}>
+            {PROTOCOL_REVISION.slice(0, 8)}{" "}
+            <ArrowUpRight size={14} aria-hidden="true" />
+          </a>
+          <a href={sources.evidence}>
+            Run {RUN_ID} <ArrowUpRight size={14} aria-hidden="true" />
+          </a>
+        </div>
       </div>
     </section>
   );

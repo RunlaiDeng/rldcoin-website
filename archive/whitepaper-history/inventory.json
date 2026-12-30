@@ -204,6 +204,54 @@
       "archive_path": "archive/whitepaper-history/diagrams/issuance-strands-2026-10-20.svg",
       "bytes": 6257,
       "sha256": "4e793fff4ee622282ad0ece014d51dc65831ff616f597d01750c5d990da4ca27"
+    },
+    {
+      "previous_public_path": "/documents/rldcoin-implementation-status.md",
+      "archive_path": "archive/whitepaper-history/documents/rldcoin-implementation-status-2026-12-30-committee.md",
+      "bytes": 6674,
+      "sha256": "f621a099c42d512f541f75d5e43916b4f9cb66bd824f67114e5d48fd576810ca"
+    },
+    {
+      "previous_public_path": "/documents/rldcoin-overview.md",
+      "archive_path": "archive/whitepaper-history/documents/rldcoin-overview-2026-12-30-committee.md",
+      "bytes": 2649,
+      "sha256": "6b248f0a6cc3c0247777688313726f6858d9b38606198c516fad098f0cd080e0"
+    },
+    {
+      "previous_public_path": "/documents/rldcoin-overview.pdf",
+      "archive_path": "archive/whitepaper-history/documents/rldcoin-overview-2026-12-30-committee.pdf",
+      "bytes": 23420,
+      "sha256": "326b8b518693933d1ee5cb22961e669e1874927685492a486aca3cbd0d335794"
+    },
+    {
+      "previous_public_path": "/documents/rldcoin-whitepaper-release-2026-12-30.json",
+      "archive_path": "archive/whitepaper-history/documents/rldcoin-whitepaper-release-2026-12-30.json",
+      "bytes": 3043,
+      "sha256": "dd3bf41dcaa5ab6116807d4b2ed05bfd857d86e7c66f617b5710d1bdf26323d2"
+    },
+    {
+      "previous_public_path": "/documents/rldcoin-whitepaper.md",
+      "archive_path": "archive/whitepaper-history/documents/rldcoin-whitepaper-2026-12-30-committee.md",
+      "bytes": 28919,
+      "sha256": "8cc388b20aeccd38be98d0828aa8421759064bfee8229054e5d7531df9a72b8f"
+    },
+    {
+      "previous_public_path": "/documents/rldcoin-whitepaper.pdf",
+      "archive_path": "archive/whitepaper-history/documents/rldcoin-whitepaper-2026-12-30-committee.pdf",
+      "bytes": 99650,
+      "sha256": "a47e46d7272cc90f20dd1dffc007d3d7ad0c444d7c5e1621027db861df65f515"
+    },
+    {
+      "previous_public_path": "/diagrams/committee-handoff.svg",
+      "archive_path": "archive/whitepaper-history/diagrams/committee-handoff-2026-12-30-committee.svg",
+      "bytes": 4640,
+      "sha256": "331409819f9ad2f6e477d08133e41a18c71657cf75c1180f54270b288695893b"
+    },
+    {
+      "previous_public_path": "/diagrams/slot-schedule.svg",
+      "archive_path": "archive/whitepaper-history/diagrams/slot-schedule-2026-12-30-committee.svg",
+      "bytes": 5728,
+      "sha256": "aad60c34f621d8e0ce4183bbda093dfb030e2fc14e3cc9d5dc35dca0e008c7e4"
     }
   ]
 }

@@ -131,7 +131,7 @@
   stroke-opacity: 0.3;
 }
 .selectedCore .coreHalo,
-.relayCore:hover .coreHalo {
+.relayCore[role="button"]:hover .coreHalo {
   stroke-opacity: 1;
   stroke: #426f88;
 }
@@ -377,52 +377,100 @@
   font-size: 10px;
   color: #5f7583;
 }
-.transferMap {
-  width: 100%;
-  height: auto;
+.transferFlow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 15px;
+  padding: 40px 0;
+  background-image: radial-gradient(#a9bfce66 0.7px, transparent 0.9px);
+  background-size: 24px 24px;
+}
+.transferNode {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  position: relative;
+  gap: 26px;
+}
+.transferNode:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 47px;
+  left: calc(50% + 63px);
+  width: calc(100% - 126px);
+  border-top: 1.5px dashed #a4bbc6;
+}
+.transferNode[data-sent="true"]::after {
+  border-color: #547f98;
+  border-top-style: solid;
+}
+.transferSymbol {
+  display: grid;
+  place-items: center;
+  width: 94px;
+  height: 94px;
+  border-radius: 50%;
+  background: #f9fbfc;
+  border: 1px solid #adc4d0;
+  color: #698b9d;
+  outline: 1px dashed #b9cfd9;
+  outline-offset: 9px;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+.transferNode[data-active="true"] .transferSymbol {
+  background: #e6f1f5;
+  color: #204f68;
+  border-color: #4c809b;
+  outline-style: solid;
+}
+.transferFlow[data-reorg="true"] .transferSymbol {
+  background: #fcf5eb;
+  color: #936128;
+  border-color: #bf945f;
+  outline-color: #e2ceb6;
+}
+.transferFlow[data-reorg="true"] .transferNode::after {
+  border-color: #bb8a53;
+}
+.transferNode .overline {
+  font-size: 9px;
+  color: #507185;
+}
+.transferNode strong,
+.transferAmount {
   display: block;
 }
-.mobileTransferMap {
-  display: none;
+.transferNode strong {
+  font:
+    550 21px/1.3 var(--font-display),
+    sans-serif;
+  letter-spacing: -0.4px;
+  color: #153c50;
+  margin-top: 3px;
 }
-.transferMap text {
-  font-family: var(--font-body), sans-serif;
+.transferAmount {
+  color: #476576;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  margin-top: 4px;
 }
-.transferTitle {
-  font-family: var(--font-display), sans-serif !important;
-  font-size: 21px;
-  font-weight: 500;
-  fill: #153c50;
-  letter-spacing: -0.5px;
+.transferExplanation .relayToggle {
+  margin-top: 17px;
+  font-size: 13px;
+  min-height: 42px;
 }
-.transferSub {
-  font-size: 11px;
-  fill: #546e7d;
+.transferTabs button:focus-visible,
+.transferExplanation:focus-visible,
+.networkPicker button:focus-visible {
+  outline: 2px solid #997442;
+  outline-offset: -3px;
 }
-.transferKicker {
-  font-size: 9px;
-  letter-spacing: 1.5px;
-  fill: #537589;
-}
-.transferBadge {
-  font-size: 10px;
-  font-weight: 500;
-  fill: #24536b;
-}
-.journeyLine {
-  stroke: #648c9e;
-  stroke-width: 1.4;
-  fill: none;
-}
-.journeyPending {
-  stroke-dasharray: 3 6;
-  opacity: 0.6;
-}
-.returnLine {
-  stroke: #b78e58;
-  fill: none;
-  stroke-width: 1.2;
-  stroke-dasharray: 4 6;
+.transferTabs button:hover,
+.networkPicker button:hover {
+  background: #f0f5f7;
+  color: #14384b;
 }
 .transferTabs {
   display: grid;
@@ -577,7 +625,7 @@
     font-size: 13px;
   }
   .networkKind {
-    font-size: 6px;
+    font-size: 7.5px;
     letter-spacing: 0.9px;
   }
   .atlasLegend {
@@ -648,24 +696,57 @@
     align-items: flex-start;
   }
   .transferFigureTop .overline {
-    font-size: 7px;
+    font-size: 9px;
     letter-spacing: 1px;
   }
   .transferFigureTop > span:last-child {
-    font-size: 8px;
+    font-size: 10px;
     text-align: right;
   }
-  .desktopTransferMap {
-    display: none;
+  .transferFlow {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding: 18px 10px 28px;
   }
-  .mobileTransferMap {
-    display: block;
+  .transferNode {
+    grid-template-columns: 56px minmax(0, 1fr);
+    align-items: center;
+    justify-items: start;
+    text-align: left;
+    gap: 20px;
   }
-  .transferTitle {
-    font-size: 19px;
+  .transferSymbol {
+    width: 56px;
+    height: 56px;
+    outline-offset: 5px;
   }
-  .transferSub {
-    font-size: 11px;
+  .transferSymbol svg {
+    width: 24px;
+    height: 24px;
+  }
+  .transferNode:not(:last-child)::after {
+    top: calc(50% + 34px);
+    left: 28px;
+    width: 0;
+    height: calc(100% - 38px);
+    border-top: 0;
+    border-left-width: 1.5px;
+    border-left-style: dashed;
+  }
+  .transferNode[data-sent="true"]::after {
+    border-left-style: solid;
+  }
+  .transferNode strong {
+    font-size: 18px;
+  }
+  .transferAmount {
+    font-size: 12px;
+    margin-top: 1px;
+  }
+  .transferExplanation .relayToggle {
+    white-space: normal;
+    font-size: 12px;
+    text-align: left;
   }
   .transferTabs {
     grid-template-columns: repeat(2, 1fr);
@@ -699,7 +780,8 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .networkField {
+  .networkField,
+  .transferSymbol {
     transition: none;
   }
   .evidenceTrace {
@@ -805,7 +887,7 @@
   font-size: 8px;
   color: #000;
 }
-.figureDialogHead h2 {
+.figureDialogHead strong {
   font-size: 23px;
   letter-spacing: -0.5px;
   margin-top: 7px;
@@ -885,7 +967,7 @@
     flex-wrap: wrap;
     gap: 15px;
   }
-  .figureDialogHead h2 {
+  .figureDialogHead strong {
     font-size: 21px;
   }
   .zoomControls button {
@@ -913,5 +995,178 @@
   }
   .expandMark {
     display: none;
+  }
+}
+
+.archiveChoices {
+  margin: 0 42px;
+  display: flex;
+  align-items: stretch;
+  border-bottom: 1px solid #dce5ea;
+  gap: 24px;
+}
+.archiveChoices button {
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  padding: 12px 0;
+  min-height: 44px;
+  color: #526f81;
+  font-size: 14px;
+  line-height: 1.45;
+  text-align: left;
+}
+.archiveChoices button:hover,
+.archiveChoices button[aria-pressed="true"] {
+  color: #163b50;
+  border-color: #4d7b93;
+}
+.branchChart {
+  display: grid;
+  gap: 12px;
+  padding: 30px 42px;
+}
+.branch {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr) 128px;
+  gap: 24px;
+  align-items: center;
+  padding: 14px 22px;
+  color: #547386;
+  background: #f9fbfc;
+  border: 1px solid #e1e9ed;
+  border-radius: 7px;
+}
+.branch[data-selected="true"] {
+  background: #eff6f8;
+  border-color: #bad2df;
+  color: #1b4c65;
+}
+.branchLabel {
+  display: grid;
+  gap: 1px;
+  font-size: 12px;
+}
+.branchLabel strong,
+.branchTotal strong {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 550;
+  font-size: 15px;
+  letter-spacing: -0.3px;
+}
+.branchTotal {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.branchTotal strong {
+  font-size: 20px;
+  margin-right: 4px;
+}
+.branchTrack {
+  display: grid;
+  grid-template-columns: repeat(36, minmax(0, 1fr));
+  gap: clamp(2px, 0.23vw, 4px);
+}
+.branchTrack span {
+  background: #91b0c1;
+  border-radius: 2px;
+  aspect-ratio: 1;
+}
+.branch[data-selected="true"] .branchTrack span {
+  background: #477d97;
+}
+.branchTrack span[data-level="2"] {
+  background: #c4d6df;
+}
+.branch[data-selected="true"] .branchTrack span[data-level="8"] {
+  background: #b47e41;
+}
+.branch .branchTrack span[data-level="0"] {
+  background: transparent;
+  border: 1px dashed #c9d6dd;
+}
+.branchDecision {
+  display: flex;
+  gap: 16px;
+  padding: 0 42px 34px;
+  align-items: flex-start;
+}
+.branchDecision > svg {
+  color: #a67944;
+  margin-top: 1px;
+}
+.branchDecision h3 {
+  font-size: 21px;
+}
+.branchDecision p {
+  max-width: 810px;
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.75;
+}
+@media (max-width: 850px) {
+  .archiveChoices {
+    margin-inline: 26px;
+  }
+  .branchChart {
+    padding: 24px 26px;
+  }
+  .branchDecision {
+    padding: 0 26px 24px;
+  }
+  .branch {
+    grid-template-columns: 1fr auto;
+    gap: 14px;
+  }
+  .branchTrack {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 600px) {
+  .atlasHeading:not(.preview .atlasHeading) {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+  }
+  .archiveChoices {
+    margin-inline: 20px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .archiveChoices button {
+    font-size: 12px;
+  }
+  .branchChart {
+    padding: 20px 15px;
+  }
+  .branch {
+    padding: 13px 14px;
+    gap: 12px 4px;
+  }
+  .branchLabel strong {
+    font-size: 13px;
+  }
+  .branchLabel span,
+  .branchTotal {
+    font-size: 11px;
+  }
+  .branchTotal strong {
+    font-size: 16px;
+  }
+  .branchTrack {
+    grid-template-columns: repeat(18, minmax(0, 1fr));
+    gap: 3px;
+  }
+  .branchDecision {
+    gap: 11px;
+    padding: 0 20px 22px;
+  }
+  .branchDecision h3 {
+    font-size: 18px;
+  }
+  .branchDecision p {
+    font-size: 13px;
   }
 }

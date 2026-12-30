@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import {
   BUDGET,
+  NETWORK_ID,
   PROTOCOL_REVISION,
   CONTENT_REVIEW_DATE,
   sources,
@@ -21,7 +22,11 @@ test("Paper, overview and status agree with the reviewed revision and issuance b
       BUDGET,
       PROTOCOL_REVISION,
       CONTENT_REVIEW_DATE,
-      "65,536",
+      "65,536 KiB",
+      "Argon2id",
+      "17 atoms",
+      "0.25 RLD",
+      "52808498258",
       "ML-DSA-65",
       "X25519MLKEM768",
       "No mainnet",
@@ -32,20 +37,21 @@ test("Paper, overview and status agree with the reviewed revision and issuance b
       document,
       /21,000,000 RLD|21 million RLD|0\.005126953125|\bv5\b/i,
     );
-    assert.match(document, /30 payments/);
+    assert.doesNotMatch(
+      document,
+      /certified Mint|30 payments|validator handoff/i,
+    );
     for (const link of document.matchAll(
       /\]\((https:\/\/github\.com\/RunlaiDeng\/rldcoin\/[^)]+)\)/g,
     )) {
       assert.ok(
-        link[1].includes(PROTOCOL_REVISION) ||
-          link[1] ===
-            "https://github.com/RunlaiDeng/rldcoin/tree/a792cbf6094b4c629df56ed8e09244d0ec43688a",
+        link[1].includes(PROTOCOL_REVISION) || link[1] === sources.evidence,
         link[1],
       );
     }
   }
   for (const link of Object.values(sources))
-    assert.ok(link.includes(PROTOCOL_REVISION));
+    assert.ok(link.includes(PROTOCOL_REVISION) || link === sources.evidence);
 });
 
 test("the publication matches its source, PDF, figures and related documents", () => {
@@ -55,7 +61,9 @@ test("the publication matches its source, PDF, figures and related documents", (
   assert.equal(receipt.reviewed_commit, PROTOCOL_REVISION);
   assert.equal(receipt.publication_version_label, null);
   const source = readFileSync(receipt.canonical_markdown.path, "utf8");
-  assert.ok(source.includes(receipt.executable_source_digest));
+  assert.equal(receipt.measured_commit, PROTOCOL_REVISION);
+  assert.equal(receipt.ci_run, sources.evidence);
+  assert.equal(receipt.network_id, NETWORK_ID);
   assert.ok(source.includes(receipt.measured_commit));
   assert.equal(source.match(/^## /gm)?.length, 12);
   assert.equal(source.match(/^!\[/gm)?.length, receipt.figures.length);

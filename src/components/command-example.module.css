@@ -1,0 +1,61 @@
+.example {
+  margin: 20px 0 26px;
+  border-radius: 6px;
+  background: #102d3b;
+  color: #fbfcfa;
+  overflow: hidden;
+}
+.example figcaption,
+.example button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+.example figcaption {
+  padding: 7px 12px 7px 20px;
+  justify-content: space-between;
+  color: #ecd2ac;
+  border-bottom: 1px solid #ffffff2b;
+}
+.example button {
+  flex: none;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  padding: 9px;
+  color: white;
+}
+.example button:hover,
+.example button:focus-visible {
+  background: #ffffff17;
+}
+.example pre {
+  padding: 17px 20px;
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.7;
+  font-size: 14px;
+}
+.example code {
+  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+.example :focus-visible {
+  outline: 2px solid #ecd2ac;
+  outline-offset: -3px;
+}
+@media print {
+  .example {
+    background: white;
+    color: black;
+    border: 1px solid #ccc;
+    break-inside: avoid;
+  }
+  .example figcaption {
+    color: black;
+  }
+  .example button {
+    display: none;
+  }
+}

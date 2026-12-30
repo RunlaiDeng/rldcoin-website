@@ -7,7 +7,7 @@ export const relayNetworks = [
   {
     name: "Earth",
     kind: "Planetary network",
-    text: "Local validators confirm payments on Earth. A relay can carry evidence of a released transfer without gaining the right to spend it.",
+    text: "Imagine someone on Earth paying a distant recipient. Earth’s nodes could check the local history, but the recipient’s ledger would need its own way to verify the payment.",
     role: "Local origin",
     icon: "earth",
     x: 170,
@@ -18,7 +18,7 @@ export const relayNetworks = [
   {
     name: "Deep-space station",
     kind: "Habitat network",
-    text: "A stationary habitat can retain admitted payment material between contacts. Its custody acknowledgment concerns complete bytes, not successful destination import.",
+    text: "A station could store the message until a ship arrives. A receipt from the station would tell the sender only that the station has a copy.",
     role: "Stationary relay",
     icon: "station",
     x: 375,
@@ -29,7 +29,7 @@ export const relayNetworks = [
   {
     name: "Proxima Centauri",
     kind: "Stellar network",
-    text: "A distant community can keep paying with local funds. It may relay another domain’s payment without importing that RLD or becoming a signer for Earth.",
+    text: "A community around another star could pass the message onward while its residents continue making payments on their own network.",
     role: "Regional relay",
     icon: "star",
     x: 580,
@@ -40,7 +40,7 @@ export const relayNetworks = [
   {
     name: "Carrier vessel",
     kind: "Moving network",
-    text: "A ship prepares local funds, keys and receiving arrangements before departure. It can carry other parties’ complete evidence along its actual travel and contact opportunities.",
+    text: "A ship could carry a copy of the message between contacts. Its crew would need a way to check that the copy survived the voyage intact.",
     role: "Mobile relay",
     icon: "carrier",
     x: 785,
@@ -51,7 +51,7 @@ export const relayNetworks = [
   {
     name: "Andromeda",
     kind: "Galactic community",
-    text: "The destination checks the released package against its reservation and rules. The recipient can spend the funds locally once the community certifies the import.",
+    text: "Before crediting a recipient, the distant network would need proof that the sender could no longer spend the same funds on Earth. This remains an open research question.",
     role: "Local destination",
     icon: "galaxy",
     x: 990,
@@ -146,16 +146,14 @@ export function RelayNetworkArt({
             aria-labelledby={`${prefix}-title ${prefix}-desc`}
           >
             <title id={`${prefix}-title`}>
-              Five local networks connected through neighboring relays
+              A proposed route between five local networks
             </title>
             <desc id={`${prefix}-desc`}>
-              Concept: Earth, a deep-space station, Proxima Centauri, a carrier
-              vessel and an Andromeda community each contain a local network.
-              Neighboring relays extend the path. Circles represent networks,
-              not physical signal range. Positions and travel times are not to
-              scale.
+              A future message could travel from Earth through a deep-space
+              station, Proxima Centauri and a carrier vessel to a community in
+              Andromeda. The diagram compresses distance and travel time.
               {interrupted
-                ? " The station contact is paused; admitted evidence remains subject to its declared retention and resource policy."
+                ? " The station is offline and the route is interrupted."
                 : ""}
             </desc>
             <defs>
@@ -188,7 +186,7 @@ export function RelayNetworkArt({
                 </text>
                 <path d="M28 50h34M28 50v20M1132 50h-34M1132 50v20M28 568h34M28 568v-20M1132 568h-34M1132 568v-20" />
                 <text x="28" y="596">
-                  A PATH GROWS ONE CONTACT AT A TIME
+                  HYPOTHETICAL MESSAGE ROUTE
                 </text>
                 <text x="1132" y="596" textAnchor="end">
                   RLD / CONCEPT ATLAS
@@ -228,7 +226,7 @@ export function RelayNetworkArt({
                 return (
                   <g
                     key={`route-${i}`}
-                    className={`${broken ? styles.brokenContact : styles.contact} ${layer === "journey" && !interrupted ? styles.highlightRoute : ""}`}
+                    className={`${broken ? styles.brokenContact : ""} ${layer === "journey" && !interrupted ? styles.highlightRoute : ""}`}
                   >
                     <path d={d} className={styles.contactUnderlay} />
                     <path d={d} className={styles.contactLine} />
@@ -329,7 +327,7 @@ export function RelayNetworkArt({
                     className={styles.networkKind}
                   >
                     {interrupted && i === 1
-                      ? "CONTACT PAUSED · EVIDENCE HELD"
+                      ? "CONTACT PAUSED"
                       : relayNetworks[i].kind.toUpperCase()}
                   </text>
                 </g>
@@ -351,9 +349,8 @@ export function RelayAtlasPreview() {
       </div>
       <RelayNetworkArt />
       <figcaption className={styles.atlasCaption}>
-        Each circle is a local network. Neighboring relays connect the networks,
-        one contact at a time. Schematic positions; circles are not signal
-        ranges.
+        A relay could pass messages between distant networks. The current
+        software supports offline delivery of history within one network only.
       </figcaption>
     </figure>
   );

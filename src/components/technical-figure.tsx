@@ -6,8 +6,8 @@ import { Maximize2, X, ZoomIn, ZoomOut } from "lucide-react";
 import styles from "./diagrams.module.css";
 
 const titles: Record<string, string> = {
-  "slot-schedule": "Issuance across roots",
-  "committee-handoff": "Validator committee handoff",
+  "slot-schedule": "Open slots and actual issuance",
+  "branch-selection": "Choosing a branch by cumulative work",
 };
 
 export function TechnicalFigure({
@@ -18,6 +18,7 @@ export function TechnicalFigure({
   caption: string;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
+  const canvas = useRef<HTMLDivElement>(null);
   const [zoom, setZoom] = useState(1);
   const id = useId(),
     number = caption.match(/^Figure (\d+)\./)?.[1] ?? "";
@@ -37,6 +38,7 @@ export function TechnicalFigure({
         onClick={() => {
           setZoom(1);
           dialog.current?.showModal();
+          canvas.current?.scrollTo(0, 0);
         }}
       >
         <Image src={src} alt={caption} width={470} height={172} unoptimized />
@@ -94,7 +96,12 @@ export function TechnicalFigure({
             </button>
           </div>
         </div>
-        <div className={styles.figureDialogCanvas}>
+        <div
+          ref={canvas}
+          className={styles.figureDialogCanvas}
+          tabIndex={0}
+          aria-label="Scrollable diagram"
+        >
           <Image
             src={src}
             alt={caption}

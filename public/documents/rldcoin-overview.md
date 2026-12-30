@@ -1,25 +1,25 @@
 # Rldcoin technical overview
 
-30 December 2026 · [Reviewed source 01d3da4](https://github.com/RunlaiDeng/rldcoin/tree/01d3da4ed868b327ae468978a5e3dbf23baeb3d5)
+30 December 2026 · Open proof-of-work research network
 
-How can a crew pay the ship’s workshop while Earth is out of reach? In a Rldcoin research domain, owners sign payments and local validators record them. No mainnet has launched. Test balances have no monetary value.
+Anyone can run a node, verify payments or mine to a public address. No mainnet has launched. The balances used in these experiments have no monetary value.
 
-## How RLD enters circulation
+## A ledger anyone can check
 
-The [issuance schedule](https://github.com/RunlaiDeng/rldcoin/blob/01d3da4ed868b327ae468978a5e3dbf23baeb3d5/tools/economics/ISSUANCE.zh-CN.md) starts with zero allocation. Each of 4,096 roots holds 1,000,000 slots, giving a lifetime budget of 4,096,000,000 RLD. One slot opens each second across all roots until the last opens. A miner submits Argon2id work. Only a certified Mint consumes a slot and issues 1 RLD. The ledger records RLD to 24 decimal places.
+The network starts with empty accounts. Each node checks work, payment signatures and the resulting balances. It selects the valid branch with the most cumulative work. An equal total goes to the smaller tip identifier. A later branch can reverse an earlier confirmation.
 
-## Following one RLD through 30 payments
+## When new RLD enters circulation
 
-In the [payment trial](https://github.com/RunlaiDeng/rldcoin/blob/01d3da4ed868b327ae468978a5e3dbf23baeb3d5/tools/soak/WRITES.zh-CN.md), A mined 1 RLD and paid B 0.6 RLD. B paid C 0.4 RLD. In each of 14 rounds, A sent B 0.001 RLD and C did the same. The three wallets held all but 60 atomic units. Service outputs held 30 and archive reserves held 30. A’s balance included all 30 work-author fees.
+One slot opens per second. Each block can use one available slot to issue 1 RLD. The limit is 4,096,000,000 RLD. At ten seconds per block it would take about 1,298 years to use them all. Fees go to the block miner and remain available as an incentive after issuance ends.
 
-## How the ledger survives a change of validators
+## A payment from Alice to Bob
 
-A committee of one or four validators has 65,536 signing positions. The last is reserved for [handoff](https://github.com/RunlaiDeng/rldcoin/blob/01d3da4ed868b327ae468978a5e3dbf23baeb3d5/docs/operations/EPOCHS.zh-CN.md). A quorum of each committee must approve the change, which can happen earlier. The successor signs at the next height. Verifiers replay the history from genesis in segments of up to 16 steps using each committee’s public key inventory.
+Alice signs a transfer of 0.25 RLD with ML-DSA-65. In the [process trial](https://github.com/RunlaiDeng/rldcoin/blob/e9510af1ce155a34cb9f7ba550cf5bd3bd2a76f8/tools/network_trial.py), the miner collects a fee of 17 atoms. After a restart, three nodes agree on all three balances. A competing branch later displaces the payment in the development trial.
 
-## Signatures and wallet setup
+## Exchanging history after an outage
 
-Wallets and validators sign with ML-DSA-65. Peer connections require TLS 1.3, X25519MLKEM768 hybrid key exchange and a pinned ML-DSA-65 certificate. The [desktop app](https://github.com/RunlaiDeng/rldcoin/blob/01d3da4ed868b327ae468978a5e3dbf23baeb3d5/desktop/README.md) defaults to an offline preview. A new research domain requires fresh keys.
+The default work test uses Argon2id with 65,536 KiB of memory. Peers use TLS 1.3 with X25519MLKEM768 key exchange. A disconnected node can replay a file from its own network and compare the tip with a separate record. It cannot import funds from another network.
 
-## What the trial established
+## Evidence and limits
 
-After two handoffs and a [restart](https://github.com/RunlaiDeng/rldcoin/blob/01d3da4ed868b327ae468978a5e3dbf23baeb3d5/tools/soak/RECOVERY.zh-CN.md), four validators and one observer on a single host confirmed the same checkpoint at height 20. Two interruptions left gaps in write timings. Sustained payment throughput remains unmeasured. Cross-domain settlement and an independent security assessment remain open.
+All three x64 jobs in [GitHub Actions run 52808498258](https://github.com/RunlaiDeng/rldcoin/actions/runs/52808498258) passed on Linux, Windows and Intel macOS. The trials used local processes on each host. See the [reviewed source](https://github.com/RunlaiDeng/rldcoin/tree/e9510af1ce155a34cb9f7ba550cf5bd3bd2a76f8) and [white paper](https://rldcoin.com/whitepaper) for the rules, exact balances and limits of the evidence.
