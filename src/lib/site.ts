@@ -53,28 +53,7 @@ export const CONTENT_REVIEW_DATE = new Date(REVIEWED).toLocaleDateString(
 export const BUDGET = `${SUPPLY_CAP.toLocaleString("en-US")} RLD`;
 export const HOME_TITLE = "A peer-to-peer currency for interstellar payments";
 export const INTRO =
-  "Rldcoin is a peer-to-peer currency for interstellar payments, currently in research. Explore the eight design goals and how anyone can build on RLD.";
-
-export const navigation = [
-  {
-    name: "Learn",
-    links: [
-      ["About Rldcoin", "/about"],
-      ["On-chain transfers", "/how-it-works"],
-      ["RLD & issuance", "/rld"],
-      ["Nodes & relays", "/node-network"],
-      ["Safety & limits", "/you-need-to-know"],
-    ],
-  },
-  {
-    name: "Resources",
-    links: [
-      ["Documents & source", "/resources"],
-      ["Protocol on GitHub", REPOSITORY],
-      ["FAQ", "/faq"],
-    ],
-  },
-] as const;
+  "Rldcoin is a peer-to-peer currency for interstellar payments, currently in research. Explore the small core protocol and five proposed payment modes.";
 
 export function pageMetadata(
   title: string,
@@ -220,7 +199,7 @@ export const faqs = [
   ],
   [
     "Where do future payment systems fit?",
-    "Retail payments, digital cash, AI agents and interstellar payments are separate application projects for the future. Today an archive carries history within one network only. Moving value between independent ledgers would require rules for locking funds, verifying finality and preventing duplicate credits. Some of those rules could require a protocol upgrade.",
+    "Rldcoin keeps its core small so others can build wallets and payment systems independently. Proposed uses include local payments, direct interstellar transfers, preauthorized payments, AI agent payments and travel funds. Today an archive carries history within one network only. Moving value between independent ledgers would require rules for locking funds, verifying finality and preventing duplicate credits. Some of those rules could require a protocol upgrade.",
   ],
   [
     "What has been tested?",

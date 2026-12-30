@@ -32,6 +32,8 @@ INK, TEXT, BRONZE, MUTED = "#102d3b", "#243d48", "#925d24", "#46636e"
 LINE = HexColor("#becfd3")
 COLUMNS = {
     "Design goal": (.31, .69),
+    "Payment mode": (.30, .70),
+    "Proposed technology": (.30, .70),
     "Participant": (.255, .745),
     "Check": (.24, .76),
     "Address": (.18, .41, .41),
@@ -165,8 +167,8 @@ def render(source, output):
             sections.append((name, current))
         else:
             current.append(block)
-    if len(sections) != 13:
-        raise ValueError("Expected the goals and twelve technical sections")
+    if len(sections) != 15:
+        raise ValueError("Expected the goals and fourteen numbered sections")
 
     pdf = Canvas(str(output), pagesize=A4, invariant=True, lang="en")
     published = datetime.strptime(date, "%d %B %Y").strftime("D:%Y%m%d000000Z")
@@ -197,9 +199,10 @@ def render(source, output):
     pdf.setStrokeColor(LINE)
     pdf.setLineWidth(.6)
     pdf.line(X, 228, R, 228)
+    per_column = len(sections) // 2
     for n, (name, _) in enumerate(sections[1:], 1):
-        x = X + ((n - 1) // 6) * 245
-        y = 205 - ((n - 1) % 6) * 24
+        x = X + ((n - 1) // per_column) * 245
+        y = 205 - ((n - 1) % per_column) * 21
         label(pdf, x, y, f"{n:02}", 9, BRONZE)
         if pdfmetrics.stringWidth(name, "Body", 10) > 206:
             raise ValueError("Contents line too long")

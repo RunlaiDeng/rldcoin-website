@@ -1,0 +1,343 @@
+.page {
+  color: var(--ink);
+  font: 400 clamp(1rem, 1.25vw, 1.13rem)/1.66 var(--body);
+  padding-block: clamp(3.2rem, 7vw, 7rem) clamp(5rem, 9vw, 10rem);
+  counter-reset: chapter;
+  overflow-wrap: anywhere;
+}
+.page :where(p, h1, h2, h3, dl, dd, ul, pre, fieldset, legend) {
+  margin: 0;
+  padding: 0;
+}
+.page :is(h1, h2, h3) {
+  color: var(--ink);
+  font: 500 2rem/1.13 var(--display);
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+.page :is(a, button):focus-visible,
+.page summary:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
+.page :is(a, button, summary) {
+  cursor: pointer;
+}
+.page a {
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-color: color-mix(in srgb, currentColor 50%, transparent);
+}
+.page :is(strong, b) {
+  font-weight: 600;
+  color: var(--ink);
+}
+.page code {
+  font: 0.88em/1.55 var(--mono);
+  color: var(--ink);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.page .tag,
+.part h2::before,
+.choices legend,
+.command > div,
+.page .slider {
+  font: 500 0.72rem/1.5 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+}
+.page .tag a {
+  text-decoration: none;
+  color: var(--muted);
+  margin-right: 0.5em;
+}
+.heading {
+  padding-bottom: clamp(3rem, 6vw, 6rem);
+}
+.heading h1 {
+  font-size: clamp(2.55rem, 6.4vw, 6rem);
+  line-height: 1.05;
+  letter-spacing: -0.065em;
+  margin: 0.36em 0 0.34em;
+}
+.heading p {
+  max-width: 63ch;
+  color: var(--muted);
+  font-size: clamp(1.06rem, 1.65vw, 1.42rem);
+  line-height: 1.5;
+}
+.heading nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.15rem 1.9rem;
+  margin-top: 1.5rem;
+}
+.heading nav a,
+.page .list a {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+}
+.heading nav a {
+  font-size: 1rem;
+  min-height: 44px;
+}
+.part {
+  counter-increment: chapter;
+  display: grid;
+  grid-template-columns: 30% minmax(0, 1fr);
+  gap: 6%;
+  border-top: 1px solid var(--line);
+  padding-block: clamp(2.5rem, 5vw, 5.4rem);
+  scroll-margin-top: 1rem;
+}
+.part:last-child {
+  padding-bottom: 0;
+}
+.part h2 {
+  font-size: clamp(1.55rem, 2.5vw, 2.5rem);
+}
+.part h2::before {
+  content: counter(chapter, decimal-leading-zero);
+  display: block;
+  margin-bottom: 1.15rem;
+}
+.copy {
+  min-width: 0;
+  max-width: 74ch;
+  color: var(--muted);
+}
+.copy h3 {
+  font-size: clamp(1.25rem, 1.9vw, 1.6rem);
+  letter-spacing: -0.03em;
+}
+.copy > * + *,
+.copy details > * + *,
+.copy p + p,
+.copy dl + p {
+  margin-top: 1.05rem;
+}
+.copy > * + h3 {
+  margin-top: 2.2rem;
+}
+.copy details {
+  border-bottom: 1px solid var(--line);
+  margin: 0;
+}
+.copy details[open] {
+  padding-bottom: 1.6rem;
+}
+.copy details summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9rem;
+  font: 500 1.08rem/1.4 var(--display);
+  color: var(--ink);
+  padding: 1.08rem 0;
+}
+.copy details:first-child summary,
+.page .list li:first-child a {
+  padding-top: 0.35rem;
+}
+.copy summary::-webkit-details-marker {
+  display: none;
+}
+.copy summary::after {
+  content: "+";
+  color: var(--gold);
+  font: 400 1.45rem/1 var(--mono);
+}
+.copy details[open] summary::after {
+  content: "−";
+}
+.copy summary + p {
+  margin-top: 0;
+}
+.page .list {
+  list-style: none;
+}
+.page .list li {
+  border-bottom: 1px solid var(--line);
+}
+.page .list a {
+  justify-content: space-between;
+  color: var(--ink);
+  padding: 0.85em 0;
+  min-height: 44px;
+}
+.page .list svg {
+  color: var(--gold);
+  flex: none;
+}
+.page a:hover,
+.page summary:hover {
+  color: var(--ink);
+  text-decoration-color: currentColor;
+}
+.page .list a:hover,
+.page summary:hover,
+.page .tag a:hover {
+  color: var(--gold);
+}
+.facts div,
+.scale > div,
+.command > div,
+.page .slider {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.3rem 1rem;
+}
+.facts div {
+  border-bottom: 1px solid var(--line);
+  padding: 0.68rem 0;
+  font-size: 0.95em;
+}
+.facts dd {
+  font: 0.91em/1.5 var(--mono);
+  color: var(--ink);
+}
+.command {
+  padding: 0.65rem 1.25rem 1.35rem;
+  background: #121316;
+  border-left: 1px solid var(--line);
+  margin-block: 1.35rem;
+}
+.command:last-child {
+  margin-bottom: 0;
+}
+.command > div {
+  margin-bottom: 0.55rem;
+  color: var(--muted);
+}
+.command pre {
+  white-space: pre-wrap;
+  line-height: 1.52;
+  font-size: 1rem;
+}
+.page button {
+  background: none;
+  border: none;
+  border-radius: 0;
+  color: var(--gold);
+  font: inherit;
+  min-height: 44px;
+  padding: 0;
+}
+.command button {
+  font-size: 0.83rem;
+  text-transform: none;
+}
+.page button:hover {
+  color: var(--ink);
+}
+.choices {
+  border: 0;
+  min-width: 0;
+}
+.choices legend {
+  margin-bottom: 0.55rem;
+  color: var(--muted);
+}
+.choices label {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+}
+.choices input {
+  opacity: 0;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+.choices input:focus-visible + span {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0;
+}
+.page .actions button,
+.choices label span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font: 500 0.94rem/1.35 var(--body);
+  padding: 0.55rem 0.85rem;
+  min-height: 44px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+}
+.page .actions button:hover,
+.choices label:hover span {
+  color: var(--ink);
+}
+.page .actions button[aria-pressed="true"],
+.choices input:checked + span {
+  color: var(--gold);
+  border-color: var(--gold);
+  background: #f4c98d0a;
+}
+.page .slider {
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+}
+.slider input {
+  flex: 1;
+  min-width: 8rem;
+  margin: 0;
+  height: 44px;
+  accent-color: var(--gold);
+  cursor: pointer;
+}
+.scale {
+  padding: 0.55rem 0 1.15rem;
+  font-variant-numeric: tabular-nums;
+}
+.scale > div:last-child {
+  margin-top: 0.65rem;
+  height: 4px;
+  background: var(--line);
+}
+.scale span {
+  height: 100%;
+  background: var(--gold);
+}
+.scale:first-child span {
+  background: var(--muted);
+}
+@media (max-width: 800px) {
+  .part {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.55rem;
+  }
+  .part h2 {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+  }
+  .part h2::before {
+    margin-bottom: 0;
+  }
+  .heading nav {
+    gap: 0 1rem;
+  }
+  .page .actions button,
+  .choices label span {
+    padding-inline: 0.62rem;
+  }
+  .command {
+    padding-inline: 0.85rem;
+  }
+}

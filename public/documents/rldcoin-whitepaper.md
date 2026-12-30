@@ -6,11 +6,11 @@ dengrunlai@gmail.com · rldcoin.com
 
 30 December 2026
 
-**Abstract.** Rldcoin aims to let people on distant worlds send RLD directly to one another and verify each payment for themselves. A receiver may spend years out of contact with the sender. What evidence must survive the journey, and how can the receiver tell whether the same funds were spent elsewhere?
+**Abstract.** Rldcoin keeps its base protocol small so anyone can build payment systems on RLD. The long-term goal is to let people on distant worlds pay one another directly. The base defines how to issue, transfer and verify RLD. Independent applications could add local spending, interstellar transfers, preauthorization, AI agents and travel funds.
 
-The base protocol gives both parties a common set of rules for issuing RLD, checking transfers and reconstructing balances. Anyone can mine. Each full node independently checks the lifetime limit of 4,096,000,000 RLD. We trace a payment of 0.25 RLD and show how a competing history can reverse it.
+Anyone can mine. Each full node independently checks the lifetime limit of 4,096,000,000 RLD. We trace a payment of 0.25 RLD and show how a competing history can reverse it.
 
-One complete archive can preserve a history for independent verification. A copy alone cannot reserve funds on another network. We describe the evidence a future payment system would need to connect two communities without crediting the same RLD twice.
+One complete archive can preserve a history for independent verification. Transferring value across independent networks requires additional evidence. Sections 13 and 14 follow a traveler’s 100 RLD from Earth to a ship and a distant settlement. They describe how future applications could handle delays, duplicate messages and missing receipts.
 
 **Research status.** The client supports transfers within a single research network. Digital cash and interstellar settlement remain long-term goals. No mainnet has launched. Test balances have no monetary value.
 
@@ -300,7 +300,7 @@ The report lists the tip, state root, total work and issuance. An optional addre
 
 ## 12. Where payment applications begin
 
-Anyone can build a payment system on RLD. Two people on the same network can use different wallets and still verify the same transfer. People on independent networks also need a shared rule for when a debit on one ledger can justify a credit on the other.
+Keeping the base small lets an operator verify RLD without running a shop, routing messages between stars or trusting an AI agent. Developers can use the read-only verifier today. They can change their own applications independently. Changes to the rules that nodes use to accept a block require agreement among operators.
 
 ### What separate programs would need to establish
 
@@ -320,3 +320,46 @@ One future design could reserve the funds on Earth before departure. Bob would n
 ### Current priorities
 
 The [implementation status](https://rldcoin.com/documents/rldcoin-implementation-status.md) tracks public observation, independent review and recovery at scale. No mainnet has launched. No application can convert research balances into monetary RLD.
+
+## 13. Five payment modes
+
+Imagine a traveler with 100 RLD, a ship bound for Proxima Centauri and a supplier waiting at the destination. The traveler needs to know where each unit can be spent, who may authorize a purchase and which payments still depend on a message in flight. These are proposed applications for future networks.
+
+| Payment mode | What a future wallet could offer |
+| --- | --- |
+| Local payments | Pay an onboard repair shop from a balance already assigned to the ship. Once the local network confirms the payment, the shop could buy parts without waiting for Earth. |
+| Direct interstellar transfers | Choose a distant recipient and send funds. Show the source reservation, delivery progress and destination credit separately. A new instruction must reach the destination before it can act. |
+| Preauthorized payments | Place funds, a payee, an amount and a delivery condition at the destination in advance. A local inspection could release payment without another round trip to Earth. |
+| AI agent payments | Allow an agent to compare suppliers and book a room. An independent signer would enforce the budget and merchant restrictions. The model would have no access to spending keys. |
+| Travel funds | Divide one existing balance among home, the vessel and the destination. Show each allocation, funds in transit, fees and the most recent confirmation from each network. |
+
+### One voyage, one balance
+
+Suppose 20 RLD stays on Earth, 30 has already reached the ship and 50 is reserved for the destination. Ignoring fees, the traveler can spend 20 on Earth and 30 aboard. The remaining 50 is in transit. After the destination accepts it, the traveler has 20, 30 and 50 in the three places, still 100 in total.
+
+If a lodging agent can spend up to 8 of the destination’s 50 RLD, that authority creates no additional money. A 6 RLD booking leaves 44 at the destination and a remaining allowance of 2. Retrying the same booking must return its earlier result without a second debit.
+
+### Local decisions during silence
+
+A preauthorized supplier can act locally only when the funds and rules are already present. A last-minute change from Earth must travel to the supplier. Until a receipt returns, Earth may have to show the outcome as unknown.
+
+## 14. Interstellar payment technology
+
+The present node can replay an exported branch from the same network, check its history against an expected tip and recover stored records. The following technologies would extend that foundation. None of them currently moves an RLD balance between independent networks.
+
+| Proposed technology | What the system would need to verify |
+| --- | --- |
+| Local settlement | Each community would run a ledger for its own allocated funds. Local confirmation would require a functioning local network even when distant links are down. |
+| Source locks and finality | Reserve a specific amount for one destination and recipient. The destination needs evidence that the source can no longer spend it, including after a change of branch. The present proof-of-work rule alone cannot guarantee this. |
+| Delay-tolerant networking | Stations and ships could store signed messages, forward them during contact windows and resume interrupted deliveries. Receivers would check integrity and identify missing parts. |
+| Duplicate prevention | Bind each transfer ID to its source, destination, amount and payee. Record the accepted ID and credit together so repeated delivery or a restart cannot create a second credit. |
+| Conditional authorization | Store a funded spending limit, permitted actions and evidence of fulfillment locally. Enforce the remaining budget across retries, restarts and changes of agent. |
+| Receipts and reconciliation | Distinguish a relay receipt from a ledger credit. A refund needs verifiable evidence that redemption is no longer possible. Silence leaves the transfer unresolved. |
+
+### What must change in the protocol
+
+Wallets, route planning and agent decisions can evolve independently. If a reservation or refund changes which balances a node may spend, all participating ledgers must enforce compatible rules. The finality and cancellation rules remain open research questions.
+
+### A test before deployment
+
+Disconnect Earth after reserving the traveler’s 50 RLD. Deliver the same message twice, restart the destination and withhold its receipt. Try a conflicting source history. A viable design must preserve the 100 RLD total, credit the destination at most once and keep disputed funds unavailable until the conflict is resolved.

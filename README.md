@@ -1,18 +1,17 @@
 # Rldcoin website
 
-The English public information website for [rldcoin.com](https://rldcoin.com).
+**A peer-to-peer currency for interstellar payments.**
 
-## What is this repository?
+[Project goals](https://rldcoin.com/#goals) · [White paper](https://rldcoin.com/whitepaper) · [Forum](https://rldcoin.com/forum)
 
-This repository contains the website, concise design explanations, interactive relay and
-transfer illustrations, and the [Rldcoin white paper](https://rldcoin.com/whitepaper).
-Rldcoin’s vision is a peer-to-peer currency for interstellar payments.
-The [eight design goals](https://rldcoin.com/#goals) guide that work.
-The base protocol acts as a digital mine and mint. It governs open mining,
-limited issuance, signed transfers and independent ledger verification.
-Retail payments, digital cash, AI agents and interstellar payments are future
-applications to develop separately. The [protocol and node code](https://github.com/RunlaiDeng/rldcoin)
-is maintained in a separate repository.
+This repository powers [rldcoin.com](https://rldcoin.com). The [base protocol](https://github.com/RunlaiDeng/rldcoin)
+acts as a digital mine and mint. It keeps the rules for mining, issuance, signed
+transfers and independent ledger verification small so anyone can build on RLD.
+
+The [five proposed payment modes](https://rldcoin.com/#interstellar) cover local
+payments, direct interstellar transfers, preauthorization, AI agents and travel
+funds. The [voyage simulation](https://rldcoin.com/#voyage) follows a budget of
+100 RLD across Earth, a ship and a distant destination.
 
 Anyone can start the [open research client](https://rldcoin.com/download),
 run a full node and mine to a public address. Each node validates proof of work
@@ -48,7 +47,7 @@ With that production server running, use a second terminal:
 node scripts/check-site.mjs http://127.0.0.1:3100
 ```
 
-The site has fourteen primary content pages, including the research client downloads and the RLD issuance guide.
+The site has fifteen primary content pages, including the research client downloads and the RLD issuance guide.
 Previous audience, research and roadmap URLs redirect to the corresponding
 consolidated pages.
 
@@ -62,7 +61,7 @@ navigation, keyboard operation, reduced motion and browser errors.
 | Path                                             | Purpose                                                            |
 | ------------------------------------------------ | ------------------------------------------------------------------ |
 | [src/app](src/app)                               | Pages, shared layout, styles, metadata and sitemap                 |
-| [src/components](src/components)                 | Navigation, media, educational figures and interactive explorers   |
+| [src/components](src/components)                 | Interactive voyage and white paper figures                         |
 | [src/lib](src/lib)                               | Shared content, evidence links and amount formatting               |
 | [public](public)                                 | Published documents, diagrams, brand assets, photographs and video |
 | [tests](tests)                                   | Focused website tests                                              |

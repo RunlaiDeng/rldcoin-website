@@ -113,6 +113,31 @@ test("the publication matches its source, PDF, figures and related documents", (
     assert.ok(status.includes("| " + goal + " |"), goal);
     assert.ok(home.includes('"' + goal + '"'), goal);
   }
+  const modes = [
+    "Local payments",
+    "Direct interstellar transfers",
+    "Preauthorized payments",
+    "AI agent payments",
+    "Travel funds",
+  ];
+  const proposed = source
+    .split("## 13. Five payment modes")[1]
+    ?.split("## 14. Interstellar payment technology")[0];
+  assert.ok(proposed);
+  assert.deepEqual(
+    proposed
+      .split("\n")
+      .filter((row) => row.startsWith("| "))
+      .slice(2)
+      .map((row) => row.split("|")[1].trim()),
+    modes,
+  );
+  for (const mode of modes)
+    assert.ok(status.includes("| " + mode + " |"), mode);
+  assert.ok(source.includes("## 14. Interstellar payment technology"));
+  assert.ok(source.includes("Source locks and finality"));
+  assert.ok(source.includes("Duplicate prevention"));
+  assert.ok(source.includes("Receipts and reconciliation"));
   assert.ok(source.startsWith(`# ${receipt.title}\n`));
   for (const term of [
     "verify-branch",
@@ -126,9 +151,9 @@ test("the publication matches its source, PDF, figures and related documents", (
   }
   assert.equal(receipt.network_id, NETWORK_ID);
   assert.ok(source.includes(receipt.measured_commit));
-  assert.equal(source.match(/^## \d+\. /gm)?.length, 12);
+  assert.equal(source.match(/^## \d+\. /gm)?.length, 14);
   assert.equal(source.match(/^!\[/gm)?.length, receipt.figures.length);
-  assert.equal(receipt.pdf.pages, 14);
+  assert.equal(receipt.pdf.pages, 16);
   for (const entry of [
     receipt.canonical_markdown,
     receipt.pdf,

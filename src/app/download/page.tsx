@@ -1,194 +1,130 @@
-import {
-  Download,
-  Laptop,
-  Monitor,
-  Terminal,
-  ChevronDown,
-  ArrowUpRight,
-} from "lucide-react";
-import { CommandExample } from "@/components/command-example";
-import { Eyebrow, TextLink } from "@/components/ui";
+import { Download } from "lucide-react";
 import { downloads } from "@/lib/downloads";
 import {
-  pageMetadata,
-  PROTOCOL_REVISION,
   CLIENT_REVISION,
+  PROTOCOL_REVISION,
   REPOSITORY,
-  CONTENT_REVIEW_DATE,
   sources,
+  pageMetadata,
 } from "@/lib/site";
-import styles from "./download.module.css";
+import { Command } from "../[slug]/experiments";
+import { Guide, Part } from "../[slug]/reference";
+import s from "./download.module.css";
 
 export const metadata = pageMetadata(
-  "Download the Rldcoin client",
-  "Get the research node for Windows, Linux or Intel macOS. Check the ZIP against its SHA-256 checksum, verify the network and start a local node.",
+  "Download Rldcoin",
+  "Download and verify the x64 research client for Windows, Intel macOS or Linux. Find the source build for archive recovery and read-only verification.",
   "/download",
 );
 
-const icons = { windows: Monitor, macos: Laptop, linux: Terminal };
-const checks = {
-  windows: "Get-FileHash -Algorithm SHA256 ",
-  macos: "shasum -a 256 ",
-  linux: "sha256sum ",
+const hashCommands = {
+  windows: "Get-FileHash -Algorithm SHA256",
+  macos: "shasum -a 256",
+  linux: "sha256sum",
 };
 
 export default function Downloads() {
   return (
-    <>
-      <section className={styles.banner}>
-        <div className="container">
-          <Eyebrow light>Open proof of work</Eyebrow>
-          <h1>Download Rldcoin</h1>
-          <p>
-            Run a full node on your computer. Mining is optional. No mainnet has
-            launched and research balances have no monetary value.
-          </p>
-          <div className={styles.meta}>
-            <a href={`${REPOSITORY}/commit/${CLIENT_REVISION}`}>
-              ZIP source {CLIENT_REVISION.slice(0, 8)}{" "}
-              <ArrowUpRight size={14} aria-hidden />
-            </a>
-            <span>{CONTENT_REVIEW_DATE}</span>
-            <a href={sources.build}>
-              Newer source {PROTOCOL_REVISION.slice(0, 8)}{" "}
-              <ArrowUpRight size={14} aria-hidden />
-            </a>
-          </div>
-        </div>
-      </section>
-      <section
-        className={styles.packages}
-        aria-label="Research client packages"
-      >
-        <div className="container">
-          <p className={styles.notice}>
-            These ZIPs run the original open-research client. For the separate
-            testnet profile, read-only verification and single-node archive
-            recovery,
-            <a href={sources.build}> build the reviewed source</a>. Use separate
-            data directories for different builds and networks.
-          </p>
-          <div className={styles.platforms}>
-            {downloads.map(({ platform, label, arch, path, bytes, sha256 }) => {
-              const Icon = icons[platform];
-              const filename = path.split("/").pop();
-              return (
-                <article key={platform}>
-                  <div className={styles.title}>
-                    <Icon size={29} strokeWidth={1.55} aria-hidden />
-                    <h2>{label}</h2>
-                  </div>
-                  <p>
+    <Guide
+      category="Downloads"
+      title="Get the research client"
+      intro="Run a full node on your own computer. You can verify blocks without a wallet. No mainnet has launched and test RLD has no monetary value."
+      links={[
+        ["All checksums", "/downloads/SHA256SUMS"],
+        ["Build logs", sources.evidence],
+        ["Operator guide", "/developers"],
+      ]}
+    >
+      <Part title="Choose your system">
+        <p>
+          These packages run the original{" "}
+          <a href={`${REPOSITORY}/commit/${CLIENT_REVISION}`}>
+            open-research build {CLIENT_REVISION.slice(0, 8)}
+          </a>
+          . Each ZIP includes the command-line client and an optional Chinese
+          desktop console.
+        </p>
+        <div className={s.packages}>
+          {downloads.map(({ label, platform, arch, path, bytes, sha256 }) => (
+            <div key={platform}>
+              <div className={s.package}>
+                <div>
+                  <h3>{label}</h3>
+                  <span>
                     {arch} · ZIP · {(bytes / 1_000_000).toFixed(2)} MB
-                  </p>
-                  <a
-                    download
-                    href={path}
-                    className={styles.get}
-                    aria-label={`Download Rldcoin for ${label} ${arch}`}
-                  >
-                    Download for {label} <Download size={18} aria-hidden />
-                  </a>
-                  <details className={styles.hash}>
-                    <summary>
-                      Verify SHA-256 <ChevronDown size={15} aria-hidden />
-                    </summary>
-                    <p>
-                      Run this in the download folder before extracting. Compare
-                      all 64 characters with the value below.
-                    </p>
-                    <CommandExample
-                      label={platform === "windows" ? "PowerShell" : "Terminal"}
-                      text={checks[platform] + filename}
-                    />
-                    <code>{sha256}</code>
-                  </details>
-                </article>
-              );
-            })}
-          </div>
-          <div className={styles.links}>
-            <TextLink href="/downloads/SHA256SUMS">All checksums</TextLink>
-            <TextLink href={sources.evidence}>Build and test logs</TextLink>
-            <TextLink href={sources.archiveSpec}>
-              Archive recovery guide
-            </TextLink>
-          </div>
+                  </span>
+                </div>
+                <a
+                  download
+                  href={path}
+                  aria-label={`Download Rldcoin for ${label} ${arch}`}
+                >
+                  Download <Download size={16} aria-hidden />
+                </a>
+              </div>
+              <details>
+                <summary>
+                  Verify SHA-256<span className={s.sr}> for {label}</span>
+                </summary>
+                <p>
+                  In the download folder, run the command below. Compare all 64
+                  characters with the expected digest before extracting. If they
+                  differ, stop.
+                </p>
+                <Command
+                  label={platform === "windows" ? "PowerShell" : "Terminal"}
+                  text={hashCommands[platform] + " " + path.split("/").pop()}
+                />
+                <Command label="Expected digest" text={sha256} />
+              </details>
+            </div>
+          ))}
         </div>
-      </section>
-      <section className={`soft-section ${styles.start}`}>
-        <div className="container">
-          <div>
-            <Eyebrow>Getting started</Eyebrow>
-            <h2>Run your first node</h2>
-            <p>
-              Each ZIP includes the command-line client, an optional Chinese
-              desktop console and the network rules. The macOS package is for
-              Intel processors. There is no native Apple Silicon download for
-              this build.
-            </p>
-            <TextLink href="/developers">Node and mining guide</TextLink>
-          </div>
-          <div>
-            <h3>1. Check the network</h3>
-            <p>
-              Extract the ZIP and open a terminal in the extracted folder. Check
-              that the domain is <code>open-research</code> and the monetary
-              flag is <code>false</code>.
-            </p>
-            <CommandExample
-              label="Windows · PowerShell"
-              text={".\\rld.exe network"}
-            />
-            <CommandExample
-              label="macOS and Linux"
-              text={"chmod +x rld\n./rld network"}
-            />
-            <h3>2. Start with an empty directory</h3>
-            <p>
-              This runs a node on your computer without a wallet. Keep all
-              previous research data separate.
-            </p>
-            <CommandExample
-              label="Windows · PowerShell"
-              text={".\\rld.exe node --data var/a --listen 127.0.0.1:9736"}
-            />
-            <CommandExample
-              label="macOS and Linux"
-              text="./rld node --data var/a --listen 127.0.0.1:9736"
-            />
-            <h3>3. Connect a peer</h3>
-            <p>
-              The client has no built-in seed servers. Follow the guide to start
-              a second local node or supply a reachable peer address on the same
-              network. Only use fresh research wallets. Never share a wallet
-              file or password.
-            </p>
-            <p>
-              For the optional desktop console, install Python 3.10 or later
-              with Tk. Run <code>python open_node.py</code> on Windows or{" "}
-              <code>python3 open_node.py</code> on macOS and Linux.
-            </p>
-            <h3>4. Choose whether to mine</h3>
-            <p>
-              To verify without mining, leave the checkbox off. To mine from the
-              console, stop the command-line node first. Set a public reward
-              address, enable the mining checkbox and start your node. The miner
-              never needs your spending key.
-            </p>
-            <TextLink href="/developers#mining">
-              Create a wallet and mine one block
-            </TextLink>
-            <p>
-              <TextLink
-                href={`${REPOSITORY}/blob/${CLIENT_REVISION}/docs/OPERATIONS.zh-CN.md`}
-              >
-                ZIP operator manual · 中文
-              </TextLink>
-            </p>
-          </div>
-        </div>
-      </section>
-    </>
+        <p>
+          For the separate testnet profile, wallet-free build, read-only
+          verifier or all-branch recovery,{" "}
+          <a href="/developers#install">
+            compile source {PROTOCOL_REVISION.slice(0, 8)}
+          </a>
+          . Keep each build and network in its own directory.
+        </p>
+      </Part>
+      <Part title="Check before starting">
+        <p>
+          Extract the verified ZIP. In that folder, check that the domain is{" "}
+          <code>open-research</code> and the monetary flag is <code>false</code>
+          . Compare the <a href="/developers#install">full network ID</a>.
+        </p>
+        <Command label="Windows · PowerShell" text={".\\rld.exe network"} />
+        <Command label="macOS and Linux" text={"chmod +x rld\n./rld network"} />
+      </Part>
+      <Part title="Start locally">
+        <p>
+          Choose a fresh directory. The following commands start one node on
+          this machine, with mining off. It will stay isolated until you{" "}
+          <a href="/developers#run-a-node">connect a peer</a>.
+        </p>
+        <Command
+          label="Windows · PowerShell"
+          text={".\\rld.exe node --data var/a --listen 127.0.0.1:9736"}
+        />
+        <Command
+          label="macOS and Linux"
+          text="./rld node --data var/a --listen 127.0.0.1:9736"
+        />
+        <p>
+          For the desktop console, stop the command-line node first. Install
+          Python 3.10 or later with Tk, then run{" "}
+          <code>python open_node.py</code> on Windows or{" "}
+          <code>python3 open_node.py</code> on macOS and Linux. Mining requires
+          only a <a href="/developers#mining">public reward address</a>.
+        </p>
+        <a
+          href={`${REPOSITORY}/blob/${CLIENT_REVISION}/docs/OPERATIONS.zh-CN.md`}
+        >
+          ZIP operator manual · 中文
+        </a>
+      </Part>
+    </Guide>
   );
 }

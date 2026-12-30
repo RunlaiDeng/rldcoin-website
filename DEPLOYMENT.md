@@ -11,6 +11,11 @@ The project uses Next.js and Node.js 24. The owner manages external DNS;
 `www.rldcoin.com` redirects to the apex domain. Website maintenance does not
 require changing DNS, the separate forum, or protocol/node services.
 
+The [forum directory](https://rldcoin.com/forum) and homepage both link to the
+[original forum](https://forum.rldcoin.com/) and the
+[GitHub Issues fallback](https://github.com/RunlaiDeng/rldcoin/issues).
+Check both links independently of the site deployment.
+
 ## Verify a release
 
 From a Node.js 24 environment, install dependencies with `npm ci`, then run:

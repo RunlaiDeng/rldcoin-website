@@ -39,3 +39,11 @@ identifies the earlier downloadable client separately. The six documents and
 two figures match [website commit d92bc1b1](https://github.com/RunlaiDeng/rldcoin-website/tree/d92bc1b186da826b710a238237d32cec2ff11edf/public).
 To verify these files, replace the `public/` prefix in each record path with
 `2026-12-30-mine-and-mint/` and compare the lengths and SHA-256 digests.
+
+The [design goals edition](2026-12-30-design-goals/documents/rldcoin-whitepaper.md)
+sets out eight goals for a peer-to-peer currency for interstellar payments.
+Its [publication record](2026-12-30-design-goals/documents/rldcoin-whitepaper-release-open-pow.json)
+identifies protocol revision `53ff90af`. All six documents and both figures
+match [website commit b674a95b](https://github.com/RunlaiDeng/rldcoin-website/tree/b674a95bd60f59138de272bd6fecaf658b8e4fde/public).
+For verification, replace the `public/` prefix in the record paths with
+`2026-12-30-design-goals/` and compare the lengths and SHA-256 digests.

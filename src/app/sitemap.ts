@@ -4,6 +4,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     "",
     "download",
+    "forum",
     "whitepaper",
     "node-network",
     ...Object.keys(pages),

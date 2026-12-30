@@ -1,19 +1,13 @@
-import { Button, PageHero } from "@/components/ui";
 export default function NotFound() {
   return (
-    <>
-      <PageHero
-        eyebrow="404 / Off course"
-        title="Let’s find your way back."
-        description="This page is outside our known orbit. Explore Rldcoin from the beginning."
-      >
-        <div className="hero-actions">
-          <Button href="/">Back to Earth</Button>
-          <Button href="/resources" secondary>
-            Browse resources
-          </Button>
-        </div>
-      </PageHero>
-    </>
+    <div className="shell" style={{ paddingBlock: "18vh" }}>
+      <p style={{ fontFamily: "var(--mono)", color: "var(--gold)" }}>404</p>
+      <h1 style={{ fontSize: "clamp(36px,6vw,84px)", marginBlock: 24 }}>
+        Page not found.
+      </h1>
+      <a href="/" style={{ textDecoration: "underline" }}>
+        Return to Rldcoin
+      </a>
+    </div>
   );
 }

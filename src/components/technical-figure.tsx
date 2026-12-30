@@ -1,121 +1,87 @@
 "use client";
 
+import { Maximize2, Minus, Plus, X } from "lucide-react";
 import Image from "next/image";
-import { useId, useRef, useState } from "react";
-import { Maximize2, X, ZoomIn, ZoomOut } from "lucide-react";
-import styles from "./diagrams.module.css";
-
-const titles: Record<string, string> = {
-  "slot-schedule": "Open slots and actual issuance",
-  "branch-selection": "Choosing a branch by cumulative work",
-};
+import { useRef, useState } from "react";
+import css from "../app/whitepaper/reader.module.css";
 
 export function TechnicalFigure({
-  name,
+  url,
   caption,
 }: {
-  name: string;
+  url: string;
   caption: string;
 }) {
-  const dialog = useRef<HTMLDialogElement>(null);
-  const canvas = useRef<HTMLDivElement>(null);
-  const [zoom, setZoom] = useState(1);
-  const id = useId(),
-    number = caption.match(/^Figure (\d+)\./)?.[1] ?? "";
-  const title = titles[name],
-    src = `/diagrams/${name}.svg`;
-  if (!title) throw new Error(`Unknown white paper figure: ${name}`);
+  const modal = useRef<HTMLDialogElement>(null);
+  const [scale, setScale] = useState(100);
+  const number = caption.match(/Figure (\d+)/)?.[1];
+  const label = "Figure " + number;
+  const diagram = (
+    <Image unoptimized width={470} height={172} alt={caption} src={url} />
+  );
+
   return (
-    <figure className={styles.technicalFrame}>
-      <div className={styles.technicalHeader}>
-        <span>FIGURE {number.padStart(2, "0")}</span>
-        <span>{title}</span>
-      </div>
+    <figure className={css.figure}>
       <button
+        aria-label={"Open figure " + number}
         type="button"
-        className={styles.figureOpen}
-        aria-label={`Open figure ${number}: ${title}`}
-        onClick={() => {
-          setZoom(1);
-          dialog.current?.showModal();
-          canvas.current?.scrollTo(0, 0);
-        }}
+        onClick={() => modal.current?.showModal()}
       >
-        <Image src={src} alt={caption} width={470} height={172} unoptimized />
-        <span className={styles.expandMark}>
-          <Maximize2 size={15} aria-hidden="true" />
+        {diagram}
+        <span>
+          <Maximize2 size={16} aria-hidden /> Enlarge
         </span>
       </button>
       <figcaption>
-        {caption}
-        <a href={src} target="_blank" rel="noopener noreferrer">
+        {caption}{" "}
+        <a href={url} target="_blank" rel="noreferrer">
           Open SVG
         </a>
       </figcaption>
       <dialog
-        ref={dialog}
-        className={styles.figureDialog}
-        aria-labelledby={`${id}-title`}
-        onClick={(e) => {
-          if (e.target === e.currentTarget) dialog.current?.close();
+        aria-label={label}
+        className={css.viewer}
+        ref={modal}
+        onClose={() => setScale(100)}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) modal.current?.close();
         }}
       >
-        <div className={styles.figureDialogHead}>
-          <div>
-            <span className={styles.overline}>
-              FIGURE {number.padStart(2, "0")} / SVG
-            </span>
-            <strong id={`${id}-title`} className="whitepaper-figure-title">
-              {title}
-            </strong>
-          </div>
-          <div className={styles.zoomControls}>
-            <button
-              type="button"
-              aria-label="Zoom out"
-              disabled={zoom <= 1}
-              onClick={() => setZoom(Math.max(1, zoom - 0.25))}
-            >
-              <ZoomOut size={18} aria-hidden="true" />
-            </button>
-            <span aria-live="polite">{Math.round(zoom * 100)}%</span>
-            <button
-              type="button"
-              aria-label="Zoom in"
-              disabled={zoom >= 2.5}
-              onClick={() => setZoom(Math.min(2.5, zoom + 0.25))}
-            >
-              <ZoomIn size={18} aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              aria-label="Close figure"
-              onClick={() => dialog.current?.close()}
-            >
-              <X size={20} aria-hidden="true" />
-            </button>
-          </div>
+        <div className={css.controls}>
+          <strong>{label}</strong>
+          <button
+            type="button"
+            aria-label="Zoom out"
+            onClick={() => setScale(scale - 25)}
+            disabled={scale <= 100}
+          >
+            <Minus size={18} aria-hidden />
+          </button>
+          <output>{scale}%</output>
+          <button
+            type="button"
+            aria-label="Zoom in"
+            onClick={() => setScale(scale + 25)}
+            disabled={scale >= 300}
+          >
+            <Plus size={18} aria-hidden />
+          </button>
+          <button
+            type="button"
+            aria-label="Close figure"
+            onClick={() => modal.current?.close()}
+          >
+            <X size={20} aria-hidden />
+          </button>
         </div>
         <div
-          ref={canvas}
-          className={styles.figureDialogCanvas}
+          className={css.viewport}
           tabIndex={0}
-          aria-label="Scrollable diagram"
+          aria-label="Scrollable figure"
+          role="region"
         >
-          <Image
-            src={src}
-            alt={caption}
-            width={470}
-            height={172}
-            style={{
-              width: `${zoom * 100}%`,
-              minWidth: `${660 * zoom}px`,
-              height: "auto",
-            }}
-            unoptimized
-          />
+          <div style={{ width: scale + "%" }}>{diagram}</div>
         </div>
-        <p className={styles.figureDialogCaption}>{caption}</p>
       </dialog>
     </figure>
   );

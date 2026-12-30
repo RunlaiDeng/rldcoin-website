@@ -6,7 +6,7 @@ Rldcoin aims to let people on distant worlds send RLD directly to one another an
 
 **No mainnet has launched. Research balances have no monetary value.** This report describes [source revision 53ff90af](https://github.com/RunlaiDeng/rldcoin/tree/53ff90af889679ea5487ca0a2b9e775bc4eff420) and the [protocol specification](https://github.com/RunlaiDeng/rldcoin/blob/53ff90af889679ea5487ca0a2b9e775bc4eff420/spec/OPEN_POW.md). Earlier committee records describe a separate network. The current client cannot import those wallets, account balances or data directories.
 
-The base protocol acts as a digital mine and mint. Its [monetary rules](https://github.com/RunlaiDeng/rldcoin/blob/53ff90af889679ea5487ca0a2b9e775bc4eff420/src/mint.rs) define issuance, transfers and supply accounting. No founder key or external application can change balances by submitting a receipt. The [build options](https://github.com/RunlaiDeng/rldcoin/tree/53ff90af889679ea5487ca0a2b9e775bc4eff420#what-belongs-in-the-base) separate public verification, local signing, storage and live networking. A node built without the wallet can still mine, validate blocks, relay signed transfers and recover an archive.
+Rldcoin keeps the base protocol small so independent applications can evolve without requiring every node to run them. The base acts as a digital mine and mint. Its [monetary rules](https://github.com/RunlaiDeng/rldcoin/blob/53ff90af889679ea5487ca0a2b9e775bc4eff420/src/mint.rs) define issuance, transfers and supply accounting. No founder key or external application can change balances by submitting a receipt. The [build options](https://github.com/RunlaiDeng/rldcoin/tree/53ff90af889679ea5487ca0a2b9e775bc4eff420#what-belongs-in-the-base) separate public verification, local signing, storage and live networking. A node built without the wallet can still mine, validate blocks, relay signed transfers and recover an archive.
 
 ## Eight design goals and the evidence so far
 
@@ -67,11 +67,32 @@ The [process trial](https://github.com/RunlaiDeng/rldcoin/blob/53ff90af889679ea5
 
 The automated development trial also introduces a 12-block competing branch, checks that the original payment loses its funding and exports the selected history for offline replay. Its development network uses a reduced work cost and a distinct network identifier. The separate full-cost mode exercises the default research parameters without the extra fork scenario. The automated jobs did not run that mode.
 
-## Independent applications
+## What independent applications can verify today
 
 An application can use [rld::branch::verify](https://github.com/RunlaiDeng/rldcoin/blob/53ff90af889679ea5487ca0a2b9e775bc4eff420/src/branch.rs) to recompute one branch from genesis and display balances at its tip. This interface takes public records only. It cannot decide which of several unseen histories is current. A merchant still needs a policy for accepting the risk of a reorganization.
 
-Retail checkout, offline digital cash, AI agents and interstellar settlement are future applications outside this build. Cross-domain transfer would require a verifiable source debit, finality rules, one-time credit and a way to resolve transfers that never receive a reply. Changes to monetary rules would need separate review and voluntary adoption.
+## Future interstellar applications
+
+The following designs describe research directions for separate applications. The current client has no cross-network settlement service. Retail checkout, offline digital cash and automated agents also remain outside this build.
+
+### Technology needed across networks
+
+- **Delay-tolerant networking.** Relays could store and forward payment messages when a link becomes available. After an interruption they could resume from the last verified segment. A relay could acknowledge a message while settlement is still pending.
+- **Evidence of a transfer between ledgers.** The source would lock or debit the funds. The destination would check finality under agreed rules and verify a record binding the source, destination, recipient, amount and unique transfer ID. It would credit that ID only once, including after a restart or repeated delivery. The current branch verifier alone cannot establish finality.
+- **Preauthorized spending limits.** A sender could reserve funds for one destination before contact is lost. The local network would track the remaining allowance and reject spending beyond it. The source could not spend the reserved funds at the same time.
+- **Refunds after a lost reply.** A timeout alone cannot justify a refund. The destination may already have paid. The source would need proof that the destination permanently rejected the transfer or can no longer credit it. Funds could remain unavailable if the link never returns.
+
+### What users could do
+
+| Proposed function | User experience | What must be available |
+| --- | --- | --- |
+| Local payments | Pay a shop or receive RLD in the same community. | The local network must be able to verify and settle the funds independently. |
+| Direct interstellar transfers | Send RLD to someone on another network and track delivery and settlement separately. | New instructions must reach the recipient’s network. Signal travel, outages and verification all affect timing. |
+| Preauthorized payments | Authorize a payment in advance, optionally on a condition such as delivery of a shipment. | The destination must hold an exclusive allowance and be able to verify the agreed evidence before paying. |
+| AI agent payments | Let an agent buy supplies locally while the owner is out of contact. | The application must enforce spending caps, permitted recipients and an expiry. Remote changes take effect only after they arrive. |
+| Travel funds | Divide a balance before departure among Earth, the ship and the destination. | Each location can spend only its own share. The three allocations together must equal the original balance. Copying a ledger grants no extra spending rights. |
+
+New rules for locking funds or accepting evidence from other ledgers could require a protocol upgrade. Changes to monetary rules would need separate review and voluntary adoption.
 
 ## What remains open
 

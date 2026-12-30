@@ -1,6 +1,12 @@
 import { readFileSync } from "node:fs";
-import { join } from "node:path";
-import { Download } from "lucide-react";
+import { resolve } from "node:path";
+import {
+  ArrowUp,
+  ArrowUpRight,
+  Braces,
+  Download,
+  FileText,
+} from "lucide-react";
 import { TechnicalFigure } from "@/components/technical-figure";
 import {
   pageMetadata,
@@ -8,208 +14,219 @@ import {
   WHITEPAPER_PDF,
   WHITEPAPER_RELEASE,
 } from "@/lib/site";
+import { PaperIndex } from "./paper-index";
+import css from "./reader.module.css";
 
 export const metadata = pageMetadata(
   "White paper · A peer-to-peer currency for interstellar payments",
-  "Read the eight design goals, see how a research node verifies RLD and explore what a future interstellar payment system would need to prove.",
+  "Read the Rldcoin white paper. Explore a small base protocol, eight design goals and the technology behind five proposed payment modes.",
   "/whitepaper",
 );
 
-// The PDF and this reader share a single, limited Markdown source.
-const markdown = "/documents/rldcoin-whitepaper.md";
-const [heading, author, contact, publicationDate, ...blocks] = readFileSync(
-  join(process.cwd(), "public", markdown),
+const source = "/documents/rldcoin-whitepaper.md";
+const [heading, author, contact, date, ...content] = readFileSync(
+  resolve("public" + source),
   "utf8",
 )
   .trim()
-  .replaceAll("\r\n", "\n")
-  .split(/\n\s*\n/);
-const [email, website] = contact.split(" · ");
-const sections = blocks
-  .filter((block) => block.startsWith("## "))
-  .map((block) => block.slice(3).trim());
+  .split(/\r?\n\s*\r?\n/);
+const [email, site] = contact.split(" · ");
+const title = heading.replace(/^# /, "");
+const earlier = [
+  ["Eight design goals", "b674a95bd60f59138de272bd6fecaf658b8e4fde"],
+  ["A Digital Mine and Mint", "d92bc1b186da826b710a238237d32cec2ff11edf"],
+  ["Open Proof-of-Work Payments", "a4004d85ff77dde46189c830e103b4953b83d671"],
+  ["Before open mining", "a7d7c32a23fa3e3084de58d6d75db5eefc5a0702"],
+];
 
-function idFor(title: string) {
-  return title
+function slug(value: string) {
+  return value
     .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
+    .match(/[a-z0-9]+/g)!
+    .join("-");
 }
 
-function Contents() {
-  return sections.map((title) => (
-    <a href={`#${idFor(title)}`} key={title}>
-      {title}
-    </a>
-  ));
-}
+const sections = [
+  { id: "abstract", text: "Abstract" },
+  ...content
+    .filter((block) => block.startsWith("## "))
+    .map((block) => {
+      const text = block.substring(3);
+      return { id: slug(text), text };
+    }),
+];
 
-function inline(text: string) {
-  return text
-    .split(/(\*\*[^*]+\*\*|\[[^\]]+\]\(https:\/\/[^)]+\))/g)
-    .map((part, index) => {
-      if (part.startsWith("**"))
-        return <strong key={index}>{part.slice(2, -2)}</strong>;
-      const link = part.match(/^\[([^\]]+)\]\((https:\/\/[^)]+)\)$/);
-      return link ? (
-        <a key={index} href={link[2]}>
-          {link[1]}
-        </a>
+// Recognize only the inline styles present in the canonical paper. All other
+// text stays plain text, including any raw HTML.
+function richText(value: string) {
+  const fragments = [];
+  let cursor = 0;
+  for (const item of value.matchAll(
+    /\*\*([^*]+)\*\*|\[([^\]]+)\]\((https:\/\/[^)]+)\)/g,
+  )) {
+    fragments.push(value.slice(cursor, item.index));
+    fragments.push(
+      item[1] ? (
+        <strong key={item.index}>{item[1]}</strong>
       ) : (
-        part
-      );
-    });
+        <a key={item.index} href={item[3]}>
+          {item[2]}
+        </a>
+      ),
+    );
+    cursor = item.index + item[0].length;
+  }
+  fragments.push(value.slice(cursor));
+  return fragments;
 }
 
-function PaperTable({ block }: { block: string }) {
-  const [columns, alignment, ...rows] = block.split("\n").map((line) =>
-    line
+function DataTable({ value }: { value: string }) {
+  const [labels, format, ...records] = value.split(/\r?\n/).map((row) =>
+    row
       .slice(1, -1)
       .split("|")
-      .map((cell) => cell.trim()),
+      .map((part) => part.trim()),
   );
-  const numeric = (i: number) =>
-    alignment[i].endsWith(":") ? "numeric" : undefined;
-
-  const hasNumbers = alignment.some((value) => value.endsWith(":"));
-  const mobileLabel = (i: number) =>
-    hasNumbers && (
-      <span className="mobile-column" aria-hidden="true">
-        {columns[i]}{" "}
-      </span>
-    );
+  const amounts = format.some((part) => part.endsWith(":"));
   return (
-    <div
-      className="whitepaper-table"
-      role="region"
-      aria-label={columns.join(", ")}
-      tabIndex={0}
+    <table
+      className={amounts ? css.amounts : css.data}
+      aria-label={labels.join(", ")}
     >
-      <table>
-        <thead>
-          <tr>
-            {columns.map((column, i) => (
-              <th key={column} scope="col" className={numeric(i)}>
-                {inline(column)}
-              </th>
+      <thead>
+        <tr>
+          {labels.map((label) => (
+            <th key={label} scope="col">
+              {label}
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {records.map(([key, ...values]) => (
+          <tr key={key}>
+            <th scope="row">{richText(key)}</th>
+            {values.map((field, i) => (
+              <td key={labels[i + 1]} data-column={labels[i + 1]}>
+                {richText(field)}
+              </td>
             ))}
           </tr>
-        </thead>
-        <tbody>
-          {rows.map(([label, ...values]) => (
-            <tr key={label}>
-              <th scope="row">
-                {mobileLabel(0)}
-                {inline(label)}
-              </th>
-              {values.map((value, i) => (
-                <td key={columns[i + 1]} className={numeric(i + 1)}>
-                  {mobileLabel(i + 1)}
-                  {inline(value)}
-                </td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+        ))}
+      </tbody>
+    </table>
   );
 }
 
-function PaperBlock({ block }: { block: string }) {
-  if (block.startsWith("## ")) {
-    const title = block.slice(3).trim();
-    return <h2 id={idFor(title)}>{title}</h2>;
-  }
-  if (block.startsWith("### ")) return <h3>{block.slice(4)}</h3>;
-  if (block.startsWith("|")) return <PaperTable block={block} />;
-  if (block.startsWith("![")) {
-    const match = block.match(
-      /^!\[(.*?)\]\((?:https:\/\/rldcoin\.com)?\/diagrams\/([a-z-]+)\.svg\)$/,
-    );
-    if (!match) throw new Error(`Unsupported white paper figure: ${block}`);
-    return <TechnicalFigure name={match[2]} caption={match[1]} />;
-  }
-  if (block.startsWith("```text\n") && block.endsWith("\n```")) {
+function Passage({ value, first }: { value: string; first: boolean }) {
+  if (value.startsWith("## "))
+    return <h2 id={slug(value.slice(3))}>{value.slice(3)}</h2>;
+  if (value.startsWith("### ")) return <h3>{value.slice(4)}</h3>;
+  if (value.startsWith("|")) return <DataTable value={value} />;
+  const code = /^\x60{3}text\r?\n([\s\S]*?)\r?\n\x60{3}$/.exec(value);
+  if (code)
     return (
-      <pre className="whitepaper-code" tabIndex={0}>
-        <code>{block.slice(8, -4)}</code>
+      <pre tabIndex={0}>
+        <code>{code[1]}</code>
       </pre>
     );
+  if (value.startsWith("![")) {
+    const diagram =
+      /^!\[(.+)\]\((?:https:\/\/rldcoin\.com)?(\/diagrams\/[a-z-]+\.svg)\)$/.exec(
+        value,
+      );
+    if (!diagram) throw new Error("Expected a local white paper diagram");
+    return <TechnicalFigure url={diagram[2]} caption={diagram[1]} />;
   }
-  return <p>{inline(block.replaceAll("\n", " "))}</p>;
+  return <p id={first ? "abstract" : undefined}>{richText(value)}</p>;
 }
 
-export default function Whitepaper() {
+export default function Paper() {
   return (
-    <div className="whitepaper-document">
-      <section className="whitepaper-hero">
-        <div className="container narrow">
-          <p className="eyebrow plain">WHITE PAPER · {publicationDate}</p>
-          <h1 className="paper-title">
-            {heading
-              .slice(2)
-              .split(/(\S+-\S+)/)
-              .map((part, i) => (i % 2 ? <span key={i}>{part}</span> : part))}
-          </h1>
-          <p className="whitepaper-byline">
-            {author} · <a href={`mailto:${email}`}>{email}</a> · {website}
+    <div className={css.paper}>
+      <section id="paper-cover" className={css.cover}>
+        <div className="shell">
+          <p className={css.imprint}>
+            White paper <span /> {date}
           </p>
-          <div className="whitepaper-actions">
-            <a className="button" href={WHITEPAPER_PDF} download>
-              <Download size={17} aria-hidden="true" /> Download PDF
+          <h1>
+            {title
+              .split(/(Peer-to-Peer|Interstellar Payments)/g)
+              .map((part) =>
+                part === "Interstellar Payments" ? (
+                  <em key={part}>{part}</em>
+                ) : part === "Peer-to-Peer" ? (
+                  <span key={part}>{part}</span>
+                ) : (
+                  part
+                ),
+              )}
+          </h1>
+          <p className={css.author}>
+            <span>{author}</span>
+            <a href={"mailto:" + email}>{email}</a>
+            <a href={"https://" + site}>{site}</a>
+          </p>
+          <div
+            className={css.actions}
+            role="group"
+            aria-label="White paper files"
+          >
+            <a download href={WHITEPAPER_PDF}>
+              <Download aria-hidden size={17} />
+              Download PDF
             </a>
-            <a href={markdown} download>
+            <a download href={source}>
+              <FileText aria-hidden size={17} />
               Markdown
             </a>
-            <a href={WHITEPAPER_RELEASE} download>
-              Publication record (JSON)
+            <a download href={WHITEPAPER_RELEASE}>
+              <Braces aria-hidden size={17} />
+              Publication record<span>JSON</span>
             </a>
           </div>
         </div>
       </section>
-      <div className="container whitepaper-layout">
-        <nav className="whitepaper-contents" aria-label="Paper contents">
-          <span>CONTENTS</span>
-          <Contents />
-        </nav>
-        <details className="whitepaper-mobile-contents">
-          <summary>Contents · {sections.length} sections</summary>
-          <nav aria-label="Paper contents on mobile">
-            <Contents />
-          </nav>
-        </details>
-        <article className="whitepaper-paper">
-          {blocks.map((block, index) => (
-            <PaperBlock key={index} block={block} />
-          ))}
-          <aside className="whitepaper-history">
-            <a
-              href={
-                WEBSITE_REPOSITORY +
-                "/blob/d92bc1b186da826b710a238237d32cec2ff11edf/public/documents/rldcoin-whitepaper.pdf"
-              }
-            >
-              Earlier paper · A Digital Mine and Mint
-            </a>
-            <br />
-            <a
-              href={`${WEBSITE_REPOSITORY}/blob/a4004d85ff77dde46189c830e103b4953b83d671/public/documents/rldcoin-whitepaper.pdf`}
-            >
-              Earlier paper · Open Proof-of-Work Payments
-            </a>
-            <br />
-            <a
-              href={`${WEBSITE_REPOSITORY}/blob/a7d7c32a23fa3e3084de58d6d75db5eefc5a0702/public/documents/rldcoin-whitepaper.pdf`}
-            >
-              Archived design · Before open mining
-            </a>
-            <br />
+      <div className={"shell " + css.layout}>
+        <PaperIndex sections={sections} />
+        <div className={css.column}>
+          <article id="paper-reader" aria-label={title} className={css.article}>
+            {content.map((value, index) => (
+              <Passage key={index} first={index === 0} value={value} />
+            ))}
+          </article>
+          <aside className={css.history} aria-label="Publication history">
+            <div>
+              <strong>Publication history</strong>
+              <a href="#paper-cover">
+                Back to top <ArrowUp size={15} aria-hidden />
+              </a>
+            </div>
+            {earlier.map(([name, sha]) => (
+              <a
+                key={sha}
+                href={
+                  WEBSITE_REPOSITORY +
+                  "/blob/" +
+                  sha +
+                  "/public" +
+                  WHITEPAPER_PDF
+                }
+              >
+                {name}
+                <span>
+                  PDF <ArrowUpRight aria-hidden size={15} />
+                </span>
+              </a>
+            ))}
             <a href="/whitepaper/2026-10-20">
-              Earlier publication · 20 October 2026
+              20 October 2026
+              <span>
+                Archive <ArrowUpRight size={15} aria-hidden />
+              </span>
             </a>
           </aside>
-        </article>
+        </div>
       </div>
     </div>
   );

@@ -15,14 +15,14 @@
   "network_id": "85faf483a864762b553692f2d6ab8f08dcbddbb9eb6f23d882552945d0f3e0eb",
   "canonical_markdown": {
     "path": "public/documents/rldcoin-whitepaper.md",
-    "bytes": 28611,
-    "sha256": "6c28cec446654c6c1a0bc3a90a1190c172ef9f6397f37fc9713624b2793f68c6"
+    "bytes": 33259,
+    "sha256": "0730e4940dc29a02474d7c94212f56724b96bfeed7c2fc48825d2c497baf45b6"
   },
   "pdf": {
     "path": "public/documents/rldcoin-whitepaper.pdf",
-    "bytes": 103507,
-    "sha256": "8c59797a915ab775ce7a1d60579904c436abef1d6e38e0f7ae42d258cdc21c16",
-    "pages": 14
+    "bytes": 110568,
+    "sha256": "ee94530741cb2b75c9fa7e47c5643e19d63161dd1c051894f03362171dfd7c83",
+    "pages": 16
   },
   "figures": [
     {
@@ -39,29 +39,29 @@
   "supporting_documents": [
     {
       "path": "public/documents/rldcoin-overview.md",
-      "bytes": 2758,
-      "sha256": "23284e17c0a1c9de8f2c418810052d17542cdf93d22388f42879e96eb2f53d51"
+      "bytes": 2990,
+      "sha256": "d5b94c5e6b596c291b8bcc2a8167ef2128b1f4bc4204a1d0cc7c7d399d4e86cc"
     },
     {
       "path": "public/documents/rldcoin-overview.pdf",
-      "bytes": 23944,
-      "sha256": "44a3e819af1a5c14682917dacf89a9e384a933057f496f5e717a2a0e1c71fcee",
+      "bytes": 24107,
+      "sha256": "fff1afd07d476273c2512b1d6b4e1b56981917b951c68f2282f4fc831c910301",
       "pages": 1
     },
     {
       "path": "public/documents/rldcoin-implementation-status.md",
-      "bytes": 11634,
-      "sha256": "bd8fe9ebcbfcef9d077c6e973b7b9e3fd9b090d0c2fc5df80671c56e15fee907"
+      "bytes": 14287,
+      "sha256": "ecdfaf2eed6331a73a150ed01c4f9ea8f5aee22b972e9fec299d9cacb06f443c"
     }
   ],
   "predecessor": {
-    "receipt": "archive/whitepaper-history/2026-12-30-mine-and-mint/documents/rldcoin-whitepaper-release-open-pow.json",
-    "sha256": "f1b08b2205b9e318a1d75f3ade6dbe63a87478e1990125a21e281d69d0240234",
-    "canonical_markdown_sha256": "ed0f5faae8978bead318377cbee7ac732f96f4e5911829d060810819efcfaca3",
-    "pdf_sha256": "5ddcd71ce2ef1942491b302fcf0f47ad80c013d725d3c3255d7d48e61fd0d52c",
+    "receipt": "archive/whitepaper-history/2026-12-30-design-goals/documents/rldcoin-whitepaper-release-open-pow.json",
+    "sha256": "722e80f029253873c8d92d6a49542ccb06ef2a1072fedd7f3d74644231ad5ac3",
+    "canonical_markdown_sha256": "6c28cec446654c6c1a0bc3a90a1190c172ef9f6397f37fc9713624b2793f68c6",
+    "pdf_sha256": "8c59797a915ab775ce7a1d60579904c436abef1d6e38e0f7ae42d258cdc21c16",
     "protocol_markdown_path": "spec/OPEN_POW.md"
   },
-  "scope": "A peer-to-peer currency for interstellar payments. The paper sets out eight design goals and describes the research protocol for open mining, bounded issuance, signed transfers, independent verification and recovery from one complete archive. The downloadable client predates the new archive and verifier features.",
+  "scope": "A peer-to-peer currency for interstellar payments. The paper describes a small base protocol and eight design goals. Sections 13 and 14 explore five future payment modes, delay-tolerant relays, evidence of source locks, one-time credits, delegated spending and reconciliation across independent networks. The downloadable client predates the new archive and verifier features.",
   "limitations": "Interstellar settlement is a long-term goal. The research client supports transfers within one network only. Recovery covers the history retained in a readable archive. The reported tests ran on single hosts. No mainnet, independent audit or completed migration between signature algorithms is claimed.",
   "downloadable_client": {
     "commit": "e9510af1ce155a34cb9f7ba550cf5bd3bd2a76f8",

@@ -1,8 +1,12 @@
-# Homepage planetary footage and photographs
+# Website imagery
 
-The homepage uses actual spacecraft, space-station, and rover images. The clips are muted, cropped or resized for the layout, and compressed for web playback. The ISS aurora clip is a time lapse assembled from photographs. These images do not depict a Rldcoin transaction.
+The hero image at `public/images/rings.webp` is an AI-generated illustration of a fictional ringed planet. The voyage map illustrates a proposed payment flow. Its Earth marker and the social preview use images from NASA’s [Earth Views from the International Space Station](https://commons.wikimedia.org/wiki/File:Earth_Views_from_the_International_Space_Station.webm).
 
-| Website media                                       | Original record                                                                                                                                                                   | What appears on the site                                                                                                                                    |
+## Earlier website assets
+
+The records below document the spacecraft, space-station and rover imagery used in the earlier video layout. The ISS aurora clip is a time lapse assembled from photographs.
+
+| Website media                                       | Original record                                                                                                                                                                   | Use in the earlier site                                                                                                                                     |
 | --------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `earth-iss-day.mp4`, its poster, and social preview | [Earth Views from the International Space Station](https://commons.wikimedia.org/wiki/File:Earth_Views_from_the_International_Space_Station.webm), NASA HDEV camera               | Continuous footage, approximately 00:13–00:25 of the source. Used in the hero and Earth section.                                                            |
 | `earth-iss-clouds.mp4` and poster                   | [Earth Views from the International Space Station](https://commons.wikimedia.org/wiki/File:Earth_Views_from_the_International_Space_Station.webm), NASA HDEV camera               | Continuous footage, approximately 00:58–01:10 of the source. Used in the mission section.                                                                   |

@@ -348,6 +348,54 @@
       "archive_path": "archive/whitepaper-history/2026-12-30-mine-and-mint/documents/rldcoin-whitepaper.pdf",
       "bytes": 99410,
       "sha256": "5ddcd71ce2ef1942491b302fcf0f47ad80c013d725d3c3255d7d48e61fd0d52c"
+    },
+    {
+      "previous_public_path": "/diagrams/branch-selection.svg",
+      "archive_path": "archive/whitepaper-history/2026-12-30-design-goals/diagrams/branch-selection.svg",
+      "bytes": 4813,
+      "sha256": "e3f954a0173d03b5f8049eb32f2acd5bf3c484cab1a657fbf4d0a95f81975770"
+    },
+    {
+      "previous_public_path": "/diagrams/slot-schedule.svg",
+      "archive_path": "archive/whitepaper-history/2026-12-30-design-goals/diagrams/slot-schedule.svg",
+      "bytes": 4926,
+      "sha256": "8493d2fdb3d783ef1e4586d4dfe267b418552b01334d9379810df50fc2568025"
+    },
+    {
+      "previous_public_path": "/documents/rldcoin-implementation-status.md",
+      "archive_path": "archive/whitepaper-history/2026-12-30-design-goals/documents/rldcoin-implementation-status.md",
+      "bytes": 11634,
+      "sha256": "bd8fe9ebcbfcef9d077c6e973b7b9e3fd9b090d0c2fc5df80671c56e15fee907"
+    },
+    {
+      "previous_public_path": "/documents/rldcoin-overview.md",
+      "archive_path": "archive/whitepaper-history/2026-12-30-design-goals/documents/rldcoin-overview.md",
+      "bytes": 2758,
+      "sha256": "23284e17c0a1c9de8f2c418810052d17542cdf93d22388f42879e96eb2f53d51"
+    },
+    {
+      "previous_public_path": "/documents/rldcoin-overview.pdf",
+      "archive_path": "archive/whitepaper-history/2026-12-30-design-goals/documents/rldcoin-overview.pdf",
+      "bytes": 23944,
+      "sha256": "44a3e819af1a5c14682917dacf89a9e384a933057f496f5e717a2a0e1c71fcee"
+    },
+    {
+      "previous_public_path": "/documents/rldcoin-whitepaper-release-open-pow.json",
+      "archive_path": "archive/whitepaper-history/2026-12-30-design-goals/documents/rldcoin-whitepaper-release-open-pow.json",
+      "bytes": 3433,
+      "sha256": "722e80f029253873c8d92d6a49542ccb06ef2a1072fedd7f3d74644231ad5ac3"
+    },
+    {
+      "previous_public_path": "/documents/rldcoin-whitepaper.md",
+      "archive_path": "archive/whitepaper-history/2026-12-30-design-goals/documents/rldcoin-whitepaper.md",
+      "bytes": 28611,
+      "sha256": "6c28cec446654c6c1a0bc3a90a1190c172ef9f6397f37fc9713624b2793f68c6"
+    },
+    {
+      "previous_public_path": "/documents/rldcoin-whitepaper.pdf",
+      "archive_path": "archive/whitepaper-history/2026-12-30-design-goals/documents/rldcoin-whitepaper.pdf",
+      "bytes": 103507,
+      "sha256": "8c59797a915ab775ce7a1d60579904c436abef1d6e38e0f7ae42d258cdc21c16"
     }
   ]
 }

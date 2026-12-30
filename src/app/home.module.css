@@ -1,0 +1,581 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  background: #010101;
+  overflow: hidden;
+}
+.sky {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 57% 50%;
+  user-select: none;
+}
+.hero:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(0deg, #090a0c 0%, #090a0c99 9%, transparent 30%),
+    linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.38),
+      rgba(0, 0, 0, 0.12) 50%,
+      transparent 70%
+    );
+}
+.heroInner {
+  min-height: clamp(735px, 99svh, 1020px);
+  display: grid;
+  grid-template-rows: 1fr auto;
+  padding-top: 84px;
+}
+.pitch {
+  align-self: center;
+  padding-block: 78px 90px;
+}
+.caps,
+.serial,
+.goalList li > span {
+  font: 500 11px/1.45 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.135em;
+  color: var(--gold);
+}
+.caps {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+.beacon {
+  width: 6px;
+  height: 6px;
+  background: var(--gold);
+  border-radius: 50%;
+  box-shadow:
+    0 0 8px #edb360,
+    0 0 0 5px #f7ba6615;
+  margin-left: 5px;
+}
+.pitch h1,
+.forum h1 {
+  font-size: clamp(62px, 5.83vw, 96px);
+  font-weight: 500;
+  letter-spacing: -0.055em;
+  word-spacing: 0.032em;
+  line-height: 1.035;
+  margin-block: 29px 25px;
+  text-wrap: initial;
+}
+.pitch em,
+.split em,
+.community em {
+  font-family: var(--serif);
+  font-weight: 400;
+  letter-spacing: -0.055em;
+  color: var(--gold);
+  line-height: 1.03;
+}
+.pitch em {
+  font-size: 1.035em;
+  text-shadow: 0 2px 40px #000;
+}
+.lead {
+  color: #cecece;
+  font-size: clamp(16px, 1.23vw, 19px);
+  line-height: 1.65;
+  max-width: 47ch;
+  text-wrap: pretty;
+}
+.actions,
+.horizon,
+.horizon a,
+.actions a,
+.inline,
+.row,
+.facts span,
+.shelf a {
+  display: flex;
+  align-items: center;
+}
+.actions {
+  gap: 16px;
+  margin-top: 36px;
+}
+.actions a {
+  height: 52px;
+  border-radius: 32px;
+  font-size: 14px;
+  gap: 11px;
+  padding: 0 24px;
+  letter-spacing: -0.015em;
+  font-weight: 600;
+}
+.primary {
+  background: var(--gold);
+  color: #1c150d;
+}
+.primary:hover {
+  background: #ffe0b7;
+  transform: translateY(-2px);
+}
+.secondary {
+  border: 1px solid #ffffff4a;
+  background: #0b0b0b65;
+}
+.secondary:hover {
+  background: var(--ink);
+  color: var(--bg);
+}
+.horizon {
+  justify-content: space-between;
+  gap: 18px;
+  border-top: 1px solid #ffffff32;
+  padding-block: 23px 30px;
+  font-size: 13px;
+  color: #b4b4b4;
+}
+.horizon a {
+  gap: 12px;
+  color: var(--ink);
+  font-size: 14px;
+  white-space: nowrap;
+}
+.horizon a:hover,
+.inline:hover,
+.shelf a:hover {
+  color: var(--gold);
+}
+.horizon a svg:first-child {
+  color: var(--gold);
+}
+.goals,
+.future,
+.core,
+.community,
+.forum {
+  padding-block: clamp(88px, 9.5vw, 160px);
+}
+.goals {
+  display: grid;
+  grid-template-columns: 0.75fr 1.05fr;
+  gap: 7vw;
+  align-items: start;
+}
+.intro {
+  position: sticky;
+  top: 70px;
+}
+.intro h2,
+.split h2,
+.community h2 {
+  font-size: clamp(44px, 5vw, 82px);
+  line-height: 1.07;
+  letter-spacing: -0.062em;
+  font-weight: 500;
+}
+.intro h2,
+.community h2 {
+  margin-top: 25px;
+}
+.intro h2 {
+  max-width: 9ch;
+}
+.intro > p:not(:first-child),
+.split > p,
+.forum > p:not(:first-child) {
+  font-size: clamp(16px, 1.2vw, 19px);
+  line-height: 1.72;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+.intro > p:not(:first-child) {
+  max-width: 36ch;
+  margin-block: 25px 30px;
+}
+.inline {
+  width: fit-content;
+  gap: 9px;
+  border-bottom: 1px solid #85817c;
+  padding-bottom: 3px;
+  font-size: 14px;
+  font-weight: 550;
+}
+.goalList {
+  padding: 0;
+  list-style: none;
+}
+.goalList li {
+  border-top: 1px solid var(--line);
+  padding: 24px 0 28px;
+  display: flex;
+  gap: clamp(18px, 3vw, 48px);
+}
+.goalList li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.goalList li > span,
+.serial {
+  font-size: 12px;
+  letter-spacing: 0.035em;
+  line-height: 2.3;
+}
+.goalList h3,
+.modeList h3,
+.shelf h3,
+.forum .shelf h2 {
+  font-size: clamp(21px, 1.7vw, 28px);
+  letter-spacing: -0.036em;
+  line-height: 1.25;
+}
+.goalList p,
+.modeList p,
+.facts p,
+.shelf p {
+  font-size: 16px;
+  line-height: 1.62;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+.goalList p {
+  margin-top: 8px;
+  max-width: 53ch;
+}
+.core {
+  background: #f4f1eb;
+  color: #171816;
+  --gold: #875823;
+  --muted: #545553;
+  --line: #c8c4bb;
+}
+.split {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 7vw;
+  margin-top: 25px;
+  align-items: center;
+}
+.split em {
+  display: block;
+}
+.facts,
+.shelf {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(24px, 4vw, 70px);
+  margin-top: 64px;
+}
+.facts a,
+.shelf > div {
+  border-top: 1px solid var(--line);
+  padding-block: 24px 12px;
+}
+.facts a:hover {
+  border-color: var(--gold);
+}
+.facts span {
+  font-size: 14px;
+  justify-content: space-between;
+  font-weight: 550;
+}
+.facts strong {
+  display: block;
+  font-size: clamp(23px, 2.32vw, 37px);
+  font-weight: 500;
+  margin-block: 22px 10px;
+  line-height: 1.2;
+  font-family: var(--display);
+  letter-spacing: -0.05em;
+}
+.facts svg {
+  color: var(--gold);
+}
+.row {
+  gap: 24px 34px;
+  flex-wrap: wrap;
+  margin-top: 42px;
+}
+.modeList article {
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 0.92fr 1fr 1fr;
+  gap: 4vw;
+  padding-block: 32px;
+}
+.modeList article:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.modeList article > div {
+  display: flex;
+  gap: 20px;
+}
+.modeList strong {
+  display: block;
+  color: var(--gold);
+  font-size: 15px;
+  margin-bottom: 4px;
+  font-weight: 550;
+}
+.community {
+  border-top: 1px solid var(--line);
+  background:
+    radial-gradient(ellipse at 88% 126%, #412915, transparent 54%), #101012;
+}
+.shelf > div > svg {
+  height: 26px;
+  width: 26px;
+  stroke-width: 1.5;
+  color: var(--gold);
+  margin-bottom: 18px;
+}
+.shelf p {
+  margin-block: 14px 23px;
+}
+.shelf a {
+  display: inline-flex;
+  font-weight: 550;
+  font-size: 14px;
+  gap: 6px;
+  margin: 0 18px 10px 0;
+}
+.shelf a svg {
+  color: var(--gold);
+}
+.forum {
+  max-width: 1080px;
+}
+.forum .shelf {
+  grid-template-columns: 1fr 1fr;
+}
+.forum > p {
+  max-width: 59ch;
+}
+.forum > p:last-child {
+  font-size: 14px;
+  color: var(--muted);
+  margin-top: 52px;
+}
+@media (max-width: 1050px) {
+  .pitch h1 {
+    font-size: clamp(54px, 6.4vw, 68px);
+  }
+  .lead {
+    max-width: 40ch;
+  }
+  .sky {
+    object-position: 51% 50%;
+  }
+  .goals,
+  .split {
+    gap: 5vw;
+  }
+  .modeList article {
+    grid-template-columns: 0.75fr 1fr 1fr;
+    gap: 26px;
+  }
+  .modeList article > div {
+    gap: 12px;
+  }
+  .goalList p,
+  .modeList p,
+  .facts p,
+  .shelf p {
+    font-size: 15px;
+  }
+  .facts strong {
+    font-size: clamp(21px, 2.3vw, 28px);
+  }
+}
+@media (max-width: 760px) {
+  .heroInner {
+    min-height: max(748px, 96svh);
+    padding-top: 70px;
+  }
+  .sky {
+    height: 72%;
+    width: 100%;
+    object-position: 84% top;
+  }
+  .hero:after {
+    background:
+      linear-gradient(
+        0deg,
+        #090a0c 0%,
+        #040405 31%,
+        #030303d9 43%,
+        #0005 68%,
+        #0002 83%,
+        #0008 100%
+      ),
+      linear-gradient(85deg, #0009, transparent 75%);
+  }
+  .pitch {
+    align-self: end;
+    padding: 230px 0 48px;
+  }
+  .pitch h1 {
+    font-size: clamp(41px, 9.2vw, 62px);
+    margin-block: 21px 18px;
+    letter-spacing: -0.048em;
+  }
+  .pitch em {
+    font-size: 0.985em;
+  }
+  .caps {
+    font-size: 10px;
+  }
+  .lead {
+    font-size: 16px;
+    max-width: 44ch;
+  }
+  .actions {
+    margin-top: 25px;
+    gap: 12px;
+  }
+  .actions a {
+    height: 47px;
+    gap: 8px;
+    padding: 0 18px;
+    font-size: 13px;
+  }
+  .horizon {
+    padding-block: 18px 16px;
+    font-size: 12px;
+  }
+  .horizon a {
+    font-size: 13px;
+  }
+  .goals,
+  .split,
+  .facts,
+  .shelf,
+  .modeList article,
+  .forum .shelf {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+  .goals,
+  .future,
+  .core,
+  .community,
+  .forum {
+    padding-block: 78px;
+  }
+  .intro {
+    position: static;
+  }
+  .intro h2,
+  .split h2,
+  .community h2 {
+    font-size: clamp(39px, 9vw, 56px);
+    max-width: none;
+    text-wrap: pretty;
+  }
+  .intro > p:not(:first-child) {
+    margin-block: 18px 20px;
+  }
+  .goalList {
+    margin-top: 18px;
+  }
+  .goalList li {
+    padding-block: 20px;
+  }
+  .goalList li > span,
+  .serial {
+    line-height: 2;
+  }
+  .facts,
+  .shelf {
+    margin-top: 38px;
+    gap: 15px;
+  }
+  .facts strong {
+    font-size: 30px;
+    margin-block: 13px 8px;
+  }
+  .modeList article {
+    gap: 12px;
+    padding-block: 25px;
+  }
+  .modeList strong {
+    margin: 0;
+  }
+  .row {
+    margin-top: 30px;
+    gap: 18px 22px;
+  }
+  .community h2 {
+    margin-top: 20px;
+  }
+}
+@media (max-width: 520px) {
+  .sky {
+    height: 58%;
+    object-position: 80% top;
+  }
+  .hero:after {
+    background: linear-gradient(
+      0deg,
+      #090a0c 0%,
+      #050506 35%,
+      #030303fa 42%,
+      #0006 62%,
+      transparent 81%,
+      #0009 100%
+    );
+  }
+  .heroInner {
+    min-height: max(760px, 96svh);
+  }
+  .pitch {
+    padding: 216px 0 40px;
+  }
+  .pitch h1 {
+    font-size: clamp(33px, 10.28vw, 52px);
+    line-height: 1.08;
+  }
+  .pitch em {
+    font-size: 0.976em;
+    letter-spacing: -0.061em;
+  }
+  .actions a {
+    padding: 0 15px;
+  }
+  .horizon {
+    align-items: flex-start;
+    flex-direction: column-reverse;
+    gap: 15px;
+  }
+  .horizon p {
+    max-width: 35ch;
+  }
+  .lead {
+    font-size: 15px;
+  }
+}
+@media (max-width: 385px) {
+  .pitch {
+    padding-top: 190px;
+  }
+  .actions {
+    gap: 8px;
+  }
+  .actions a {
+    font-size: 12px;
+    padding-inline: 12px;
+    gap: 5px;
+  }
+  .actions a:first-child svg {
+    display: none;
+  }
+  .heroInner {
+    min-height: 685px;
+  }
+  .pitch h1 {
+    font-size: 10vw;
+  }
+}

@@ -48,7 +48,7 @@ const links = new Set();
 const titles = new Set();
 const archive = "/whitepaper/2026-10-20";
 const retired =
-  /21,000,000 RLD|21 million RLD|0\.005126953125|EARTH_FRESH_TESTNET|api\.rldcoin\.com|forum\.rldcoin\.com|v54 · ORDINARY CYCLE|certified Mint|admitted committee|committee handoff|30 payments|01d3da4ed868b327ae468978a5e3dbf23baeb3d5/i;
+  /21,000,000 RLD|21 million RLD|0\.005126953125|EARTH_FRESH_TESTNET|api\.rldcoin\.com|v54 · ORDINARY CYCLE|certified Mint|admitted committee|committee handoff|30 payments|01d3da4ed868b327ae468978a5e3dbf23baeb3d5/i;
 assert(
   !urls.some((url) => url.pathname === archive),
   "archive in main sitemap",
@@ -61,6 +61,7 @@ for (const expected of [
   "/faq",
   "/developers",
   "/download",
+  "/forum",
 ]) {
   assert(
     urls.some((url) => url.pathname === expected),
@@ -84,12 +85,16 @@ for (const url of pages) {
     failures.push(url.pathname + ": retired version label");
   if (
     url.pathname === "/whitepaper" &&
-    ((visible.match(/<h2 id="\d+-/g) || []).length !== 12 ||
-      (visible.match(/<table\b/g) || []).length !== 8 ||
+    ((visible.match(/<h2 id="\d+-/g) || []).length !== 14 ||
+      (visible.match(/<table\b/g) || []).length !== 10 ||
       !visible.includes(
         '<h2 id="eight-design-goals">Eight design goals</h2>',
       ) ||
       !visible.includes('href="#eight-design-goals"') ||
+      !visible.includes('id="13-five-payment-modes"') ||
+      !visible.includes('id="14-interstellar-payment-technology"') ||
+      !visible.includes("Delay-tolerant networking") ||
+      !visible.includes("Source locks and finality") ||
       !visible.includes("749999999999999999999983") ||
       !visible.includes("10²⁴") ||
       !visible.includes("Argon2id") ||
@@ -128,6 +133,19 @@ for (const url of pages) {
       failures.push(
         "Network: missing the reviewed source, trial amount or run",
       );
+    const mast =
+      visible.match(/<header\b[^>]*>([\s\S]*?)<\/header>/)?.[1] ?? "";
+    for (const entry of ["/#goals", "/whitepaper", "/forum"])
+      if (!mast.includes('href="' + entry + '"'))
+        failures.push(url.pathname + ": missing main navigation to " + entry);
+    if (["/", "/forum"].includes(url.pathname)) {
+      for (const entry of [
+        "https://forum.rldcoin.com/",
+        "https://github.com/RunlaiDeng/rldcoin/issues",
+      ])
+        if (!visible.includes('href="' + entry + '"'))
+          failures.push(url.pathname + ": missing community link " + entry);
+    }
     if (url.pathname === "/") {
       const mission = "A peer-to-peer currency for interstellar payments";
       const headline = visible
@@ -172,10 +190,30 @@ for (const url of pages) {
         failures.push(
           "Homepage: missing a design goal or the link to the goals",
         );
+      const proposal =
+        visible.split('id="interstellar"')[1]?.split('id="community"')[0] ?? "";
+      const modes = [
+        "Local payments",
+        "Direct interstellar transfers",
+        "Preauthorized payments",
+        "AI agent payments",
+        "Travel funds",
+      ];
+      if (
+        !proposal.includes("five proposed payment modes") ||
+        !proposal.includes("Delay-tolerant networking") ||
+        !proposal.includes(
+          'href="/whitepaper#14-interstellar-payment-technology"',
+        ) ||
+        modes.some((mode) => !proposal.includes("<h3>" + mode + "</h3>"))
+      )
+        failures.push(
+          "Homepage: check the proposed payment modes and technologies",
+        );
       if (
         !visible.includes("within a single research network") ||
-        !visible.includes("Miner receives") ||
-        !visible.includes("Future payment systems")
+        !visible.includes("Lifetime issuance limit") ||
+        !visible.includes("Voyage simulation")
       )
         failures.push(
           "Homepage: missing research, issuance or application scope",
@@ -252,6 +290,7 @@ for (const link of links) {
 }
 // Compare the served bytes with the reviewed checkout, including all current publications.
 const publicPaths = [
+  "images/rings.webp",
   "documents/rldcoin-overview.md",
   "documents/rldcoin-implementation-status.md",
   "documents/rldcoin-overview.pdf",
