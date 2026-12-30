@@ -1,137 +1,116 @@
-"""Current canonical figures shared by the PDF and website. Historical generators live outside the active publishing path."""
+"""Draw the same monochrome publication figures in PDF and standalone SVG."""
 
 from pathlib import Path
 
 from reportlab.graphics import renderSVG
-from reportlab.graphics.shapes import Drawing, Group, Line, Polygon, Rect, String
+from reportlab.graphics.shapes import Circle, Drawing, Line, Polygon, Rect, String
 from reportlab.lib import colors
 
-
-INK = colors.black
-ACCENT = colors.black
-GOLD = colors.black
-MUTED = colors.black
-BORDER = colors.black
-PALE = colors.white
-PALE_GOLD = colors.white
+WIDTH = 470
+HEIGHT = 172
+BLACK, WHITE = colors.black, colors.white
 
 
-def label(drawing, x, y, text, size=9, color=INK, bold=False):
-    drawing.add(String(x, y, text, fontName="Helvetica-Bold" if bold else "Helvetica", fontSize=size, fillColor=color, textAnchor="middle"))
+def label(drawing, x, y, text, size=10, bold=False, align="middle"):
+    drawing.add(String(x, y, text, textAnchor=align, fillColor=BLACK,
+                       fontName="Helvetica-Bold" if bold else "Helvetica", fontSize=size))
 
 
-def box(drawing, x, y, width, height, title, lines=(), warm=False, dashed=False):
-    drawing.add(Rect(x, y, width, height, fillColor=PALE_GOLD if warm else PALE,
-                     strokeColor=GOLD if warm else BORDER, strokeWidth=1.1 if warm else .8, rx=4, ry=4,
-                     strokeDashArray=[3, 2] if dashed else None))
-    if title:
-        label(drawing, x + width / 2, y + height - 17, title, 8.4, INK, True)
-    for i, line in enumerate(lines):
-        line_y = y + height - 32 - i * 12 if title else y + height / 2 - 2 - i * 12
-        label(drawing, x + width / 2, line_y, line, 7.2, MUTED)
+def rule(drawing, left, right, y, dashed=False):
+    drawing.add(Line(left, y, right, y, strokeColor=BLACK, strokeWidth=0.8,
+                     strokeDashArray=[3, 3] if dashed else None))
 
 
-def arrow(drawing, x1, y, x2, caption=None):
-    drawing.add(Line(x1, y, x2 - 7, y, strokeColor=ACCENT, strokeWidth=.9))
-    drawing.add(Polygon([x2 - 5, y - 2.5, x2, y, x2 - 5, y + 2.5], fillColor=ACCENT, strokeColor=ACCENT))
-    if caption:
-        label(drawing, (x1 + x2) / 2, y + 10, caption, 7, GOLD)
+def frame(title, note):
+    drawing = Drawing(WIDTH, HEIGHT)
+    drawing.add(Rect(0, 0, WIDTH, HEIGHT, fillColor=WHITE, strokeColor=None))
+    label(drawing, 8, 155, title, 10, bold=True, align="start")
+    label(drawing, WIDTH - 8, 155, note, 9.5, align="end")
+    rule(drawing, 8, WIDTH - 8, 144)
+    return drawing
 
 
-def path(drawing, points, dashed=False, arrowhead=True):
-    """Draw a routed connection with its arrowhead at the final point."""
-    for (x1, y1), (x2, y2) in zip(points, points[1:]):
-        drawing.add(Line(x1, y1, x2, y2, strokeColor=ACCENT, strokeWidth=.9,
-                         strokeDashArray=[3, 2] if dashed else None))
-    if arrowhead:
-        x1, y1 = points[-2]
-        x2, y2 = points[-1]
-        if x1 == x2:
-            step = 7 if y2 > y1 else -7
-            tip = [x2 - 4, y2 - step, x2, y2, x2 + 4, y2 - step]
-        else:
-            step = 7 if x2 > x1 else -7
-            tip = [x2 - step, y2 - 4, x2, y2, x2 - step, y2 + 4]
-        drawing.add(Polygon(tip, fillColor=ACCENT, strokeColor=ACCENT))
+def timeline(drawing, points, gap=None):
+    y = 104
+    if gap:
+        left, right = gap
+        rule(drawing, 9, left, y)
+        rule(drawing, left, right, y, dashed=True)
+        rule(drawing, right, 457, y)
+    else:
+        rule(drawing, 9, 457, y)
+    drawing.add(Polygon([455, y - 3, 462, y, 455, y + 3],
+                        fillColor=BLACK, strokeColor=None))
+    for x, value in points:
+        drawing.add(Circle(x, y, 3, strokeColor=BLACK, fillColor=BLACK))
+        label(drawing, x, 119, value, 11, bold=True)
 
 
-def authority_transfer():
-    d = Drawing(470, 376)
-    label(d, 235, 359, "LOCAL PREPARATION; ONE RELEASE OR CANCELLATION", 8.1, bold=True)
-    box(d, 35, 298, 400, 44, "ADVANCE SOURCE-BOUND CAPABILITY",
-        ["future inputs unspecified; finite cover, fee and custody obligations"])
-    box(d, 8, 206, 100, 68, "PREPARE AT A", ["exact local escrow", "native ledger continues"])
-    box(d, 126, 206, 100, 68, "CONTROLLER", ["independent proof / QC", "one terminal decision"])
-    box(d, 244, 206, 100, 68, "EXPORTED", ["proof-ready capsule", "no timeout refund"])
-    box(d, 362, 206, 100, 68, "DESTINATION B", ["verify proof and covers", "retain current data"])
-    for x1,x2 in ((108,126),(226,244),(344,362)):
-        arrow(d,x1,240,x2)
-    box(d, 126, 116, 100, 58, "CANCELED", ["permanent no-release", "original quorum"])
-    box(d, 8, 116, 100, 58, "LOCAL RETURN", ["redeem cancel once", "coupon closes"])
-    box(d, 362, 116, 100, 58, "IMPORTED", ["principal + RLD fees", "onward local spending"])
-    path(d, [(176,206),(176,174)])
-    path(d, [(126,145),(108,145)], dashed=True)
-    path(d, [(412,206),(412,174)])
-    box(d, 244, 26, 100, 58, "REJECTED", ["permanent no-import", "certified decision"])
-    box(d, 8, 26, 100, 58, "RECOVERY AT A", ["verify rejection", "redeem once"])
-    path(d, [(388,206),(388,190),(294,190),(294,84)])
-    path(d, [(244,55),(108,55)], dashed=True)
-    label(d,235,8,"After release, silence never refunds; cancellation and rejection are distinct",7.1,bold=True)
-    return d
+def slot_schedule():
+    drawing = frame("GLOBAL SLOT SCHEDULE", "t0 = issuance start")
+    points = [(55, "t0 + 0 s"), (151, "t0 + 1 s"),
+              (319, "t0 + 4,095 s"), (415, "t0 + 4,096 s")]
+    timeline(drawing, points, gap=(177, 293))
+    label(drawing, 235, 112, "4,093 slots omitted", 9)
+    for (x, _), root, slot in zip(points, ("0", "1", "4,095", "0"), (0, 0, 0, 1)):
+        label(drawing, x, 82, f"Root {root}", bold=True)
+        label(drawing, x, 67, f"Slot {slot}")
+    rule(drawing, 8, WIDTH - 8, 52)
+    label(drawing, WIDTH / 2, 31, "One slot opens each second across all roots.", 10, bold=True)
+    label(drawing, WIDTH / 2, 15, "An open slot holds no balance. A certified Mint consumes it once and issues 1 RLD.")
+    return drawing
 
 
-def issuance_strands():
-    d = Drawing(470, 266)
-    label(d, 235, 248, "ONE LIFETIME BUDGET: 21,000,000 RLD", 8.4, bold=True)
-    box(d, 30, 178, 410, 50, "GENESIS: ZERO SPENDABLE RLD",
-        ["4,096 budget roots x 1,000,000 unique slots",
-         "each finalized Mint pays 0.005126953125 RLD"])
-    box(d, 30, 113, 410, 45, "PUBLIC CLAIM: DETACH AN UNCONSUMED RANGE",
-        ["stable grant; up to 256 slots; preserve unrelated work"])
-    path(d, [(235, 178), (235, 158)])
-    for x, title, lines in (
-        (8, "SOURCE REMAINDER", ["SAME placement grant", "existing frontier unchanged"]),
-        (168, "CARRIED RANGE", ["only selected slots leave", "new grant on install / return"]),
-        (328, "PREPARED HOME", ["install exact detached slots", "local Mint during isolation"]),
-    ):
-        box(d, x, 35, 134, 58, title, lines)
-    path(d, [(75, 113), (75, 93)])
-    path(d, [(235, 113), (235, 93)])
-    arrow(d, 302, 64, 328)
-    label(d, 235, 13, "Issued + active unissued + in-flight unissued = cap", 7.5, bold=True)
-    return d
+def committee_handoff():
+    drawing = frame("FIRST COMMITTEE HANDOFF", "Example at the last available signing position")
+    points = [(76, "Height 65,535"), (235, "Height 65,536"), (394, "Height 65,537")]
+    timeline(drawing, points)
+    steps = [
+        ("Ordinary batch", "Outgoing committee signs"),
+        ("Handoff batch", "Both quorums approve"),
+        ("Next ordinary batch", "Incoming committee signs"),
+    ]
+    for (x, _), (title, detail) in zip(points, steps):
+        label(drawing, x, 82, title, bold=True)
+        label(drawing, x, 67, detail, 9.5)
+    label(drawing, 235, 54, "Outgoing committee commits", 9.5)
+    rule(drawing, 8, WIDTH - 8, 42)
+    label(drawing, WIDTH / 2, 19, "Ledger height continues. The incoming committee starts at signing position 0.")
+    return drawing
 
 
 FIGURES = {
-    "authority-transfer": authority_transfer,
-    "issuance-strands": issuance_strands,
+    "slot-schedule": (
+        slot_schedule,
+        "Global slot schedule",
+        "Root 0 opens slot 0 at the start and slot 1 after 4,096 seconds. "
+        "A certified Mint consumes an open slot and issues 1 RLD.",
+    ),
+    "committee-handoff": (
+        committee_handoff,
+        "First committee handoff",
+        "In this example both quorums approve the handoff at height 65,536. "
+        "The outgoing committee commits it. The incoming committee signs at height 65,537.",
+    ),
 }
 
-DESCRIPTIONS = {
-    "issuance-strands": "Twenty-one million RLD is conserved across disjoint slot intervals from 4096 budget roots. Stable-grant claims preserve disjoint source work. Only selected slots leave the grant; installation or return gives those slots a new grant.",
-    "authority-transfer": "Independent local controllers release or cancel prepared escrow without stopping native settlement. After release, only certified destination rejection permits recovery.",
-}
 
-
-def diagram_for(name: str):
-    content = FIGURES[name]()
-    d = Drawing(content.width, content.height + 28)
-    d.add(Rect(0, 0, d.width, d.height, rx=6, ry=6,
-               fillColor=colors.white, strokeColor=BORDER, strokeWidth=.6))
-    group = Group(*content.contents)
-    group.translate(0, 14)
-    d.add(group)
-    return d
+def diagram_for(name: str) -> Drawing:
+    return FIGURES[name][0]()
 
 
 def export_svgs(root: Path):
-    target = root / "public/diagrams"
-    target.mkdir(parents=True, exist_ok=True)
-    for name in FIGURES:
-        output = target / f"{name}.svg"
-        renderSVG.drawToFile(diagram_for(name), str(output))
-        text = output.read_text()
-        # RenderSVG placeholders are not useful labels for standalone graphics.
-        text = text.replace("<title>...</title>", f"<title>Rldcoin: {name.replace('-', ' ')}</title>")
-        text = text.replace("<desc>...</desc>", f"<desc>{DESCRIPTIONS[name]}</desc>")
-        output.write_text(text)
+    directory = root / "public" / "diagrams"
+    directory.mkdir(parents=True, exist_ok=True)
+    for name, (_, title, description) in FIGURES.items():
+        svg = renderSVG.drawToString(diagram_for(name))
+        svg = svg.replace("<title>...</title>", f"<title>{title}</title>")
+        svg = svg.replace("<desc>...</desc>", f"<desc>{description}</desc>")
+        # Standalone SVG viewers may have only a system sans-serif font.
+        svg = svg.replace("font-family: Helvetica-Bold;", "font-family: Helvetica; font-weight: bold;")
+        svg = svg.replace("font-family: Helvetica;", "font-family: Helvetica, Arial, sans-serif;")
+        (directory / f"{name}.svg").write_text(svg, encoding="utf-8")
+
+
+if __name__ == "__main__":
+    export_svgs(Path(__file__).resolve().parents[1])

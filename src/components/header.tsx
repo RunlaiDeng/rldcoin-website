@@ -75,6 +75,12 @@ export function Header() {
               if ((e.target as HTMLElement).closest("a")) closeNavigation();
             }}
           >
+            <Link
+              href="/whitepaper"
+              aria-current={path === "/whitepaper" ? "page" : undefined}
+            >
+              White paper
+            </Link>
             {navigation.map((group) => (
               <details
                 className="nav-dropdown"
@@ -103,7 +109,7 @@ export function Header() {
               href="/network"
               aria-current={path === "/network" ? "page" : undefined}
             >
-              V5 status
+              Network
             </Link>
             <Link
               href="/developers"

@@ -11,7 +11,7 @@ import { HeroVideo } from "@/components/hero-video";
 import {
   BUDGET,
   INTRO,
-  OVERVIEW_PDF,
+  WHITEPAPER_PDF,
   pageMetadata,
   SITE,
   sources,
@@ -46,7 +46,7 @@ export default function Home() {
         <HeroVideo />
         <div className="cinematic-shade" aria-hidden="true" />
         <div className="container cinematic-hero-content">
-          <p className="cinematic-kicker">Rldcoin / V5 research build</p>
+          <p className="cinematic-kicker">Rldcoin / Payment research</p>
           <h1 id="home-mission-title">
             Interstellar payments
             <br />
@@ -58,11 +58,11 @@ export default function Home() {
             its own ledger.
           </p>
           <div className="cinematic-actions">
-            <Link className="cinematic-button" href="/how-it-works">
-              Follow a payment <ArrowUpRight size={18} aria-hidden="true" />
+            <Link className="cinematic-button" href="/whitepaper">
+              Read the white paper <ArrowUpRight size={18} aria-hidden="true" />
             </Link>
-            <Link className="cinematic-text-link" href="/whitepaper">
-              Read the V5 overview <ArrowRight size={17} aria-hidden="true" />
+            <Link className="cinematic-text-link" href="/how-it-works">
+              Follow a payment <ArrowRight size={17} aria-hidden="true" />
             </Link>
           </div>
           <p className="home-reality">
@@ -79,7 +79,7 @@ export default function Home() {
         <div className="container">
           <div className="section-heading">
             <div>
-              <Eyebrow>Inside the V5 lab</Eyebrow>
+              <Eyebrow>Inside the lab</Eyebrow>
               <h2 id="home-introduction-title">
                 One reward.
                 <br />
@@ -87,9 +87,9 @@ export default function Home() {
               </h2>
             </div>
             <p>
-              In the V5 research exercise, three people share one ledger. Follow
-              the same funds from a miner to a supplier and then to a courier.
-              Each payment leaves a record another node can check.
+              The lab began with an empty ledger. Follow the first reward
+              through two payments between three wallets. Imagine a miner buying
+              supplies and the supplier paying a courier.
             </p>
           </div>
           <div className="home-basics">
@@ -129,9 +129,9 @@ export default function Home() {
             <Eyebrow light>RLD issuance</Eyebrow>
             <h2>{BUDGET}</h2>
             <p>
-              The lifetime budget in V5 comes from 4,096 groups of one million
-              slots. All communities share the same schedule. Unused slots can
-              wait until a miner claims them.
+              The lifetime budget comes from 4,096 groups of one million slots.
+              All communities share the same schedule. Unused slots can wait
+              until a miner claims them.
             </p>
             <Button href="/rld" light>
               Explore the schedule
@@ -162,12 +162,12 @@ export default function Home() {
           <div className="section-heading">
             <div>
               <Eyebrow>Open development</Eyebrow>
-              <h2>What can V5 verify?</h2>
+              <h2>What can a node verify?</h2>
             </div>
             <p>
-              The native software verifies local ledger history in segments.
-              Transferring a balance to a different ledger remains a separate
-              research problem.
+              The same ledger went on to record 30 payments in total and two
+              changes of validators. Five processes on one machine agreed on all
+              three wallet balances after a restart.
             </p>
           </div>
           <div className="progress-grid">
@@ -177,7 +177,7 @@ export default function Home() {
                 See how the ledger keeps its history when validators change and
                 how an offline verifier checks each handoff.
               </p>
-              <TextLink href="/network">Check V5 status</TextLink>
+              <TextLink href="/network">Review the lab results</TextLink>
             </article>
             <article>
               <h3>Between communities</h3>
@@ -200,10 +200,10 @@ export default function Home() {
       </section>
       <section className="home-further-reading soft-section">
         <div className="container">
-          <p>Rldcoin V5 technical overview</p>
+          <p>Rldcoin white paper</p>
           <div>
             <TextLink href="/whitepaper">Read online</TextLink>
-            <TextLink href={OVERVIEW_PDF}>Download PDF</TextLink>
+            <TextLink href={WHITEPAPER_PDF}>Download PDF</TextLink>
           </div>
         </div>
       </section>

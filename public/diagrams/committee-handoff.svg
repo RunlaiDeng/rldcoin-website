@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="470" height="172" preserveAspectRatio="xMinYMin meet" viewBox="0 0 470 172" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>First committee handoff</title>
+	<desc>In this example both quorums approve the handoff at height 65,536. The outgoing committee commits it. The incoming committee signs at height 65,537.</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="470" height="172"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-172)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="470" height="172" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="8" y="155" style="font-family: Helvetica, Arial, sans-serif; font-weight: bold; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,310) scale(1,-1)">FIRST COMMITTEE HANDOFF</text>
+			<text x="272.969" y="155" style="font-family: Helvetica, Arial, sans-serif; font-size: 9.5px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,310) scale(1,-1)">Example at the last available signing position</text>
+			<path d="M 8,144 L 462,144 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<path d="M 9,104 L 457,104 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<polygon points="455 101, 462 104, 455 107" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,0%,0%); fill-rule: evenodd;"/>
+			<circle cx="76" cy="104" r="3" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,0%,0%); fill-rule: evenodd;"/>
+			<text x="40.5415" y="119" style="font-family: Helvetica, Arial, sans-serif; font-weight: bold; font-size: 11px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,238) scale(1,-1)">Height 65,535</text>
+			<circle cx="235" cy="104" r="3" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,0%,0%); fill-rule: evenodd;"/>
+			<text x="199.54149999999998" y="119" style="font-family: Helvetica, Arial, sans-serif; font-weight: bold; font-size: 11px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,238) scale(1,-1)">Height 65,536</text>
+			<circle cx="394" cy="104" r="3" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,0%,0%); fill-rule: evenodd;"/>
+			<text x="358.5415" y="119" style="font-family: Helvetica, Arial, sans-serif; font-weight: bold; font-size: 11px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,238) scale(1,-1)">Height 65,537</text>
+			<text x="40.434999999999995" y="82" style="font-family: Helvetica, Arial, sans-serif; font-weight: bold; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,164) scale(1,-1)">Ordinary batch</text>
+			<text x="21.089999999999996" y="67" style="font-family: Helvetica, Arial, sans-serif; font-size: 9.5px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,134) scale(1,-1)">Outgoing committee signs</text>
+			<text x="201.39" y="82" style="font-family: Helvetica, Arial, sans-serif; font-weight: bold; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,164) scale(1,-1)">Handoff batch</text>
+			<text x="186.949" y="67" style="font-family: Helvetica, Arial, sans-serif; font-size: 9.5px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,134) scale(1,-1)">Both quorums approve</text>
+			<text x="347.045" y="82" style="font-family: Helvetica, Arial, sans-serif; font-weight: bold; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,164) scale(1,-1)">Next ordinary batch</text>
+			<text x="339.09475" y="67" style="font-family: Helvetica, Arial, sans-serif; font-size: 9.5px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,134) scale(1,-1)">Incoming committee signs</text>
+			<text x="173.497" y="54" style="font-family: Helvetica, Arial, sans-serif; font-size: 9.5px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,108) scale(1,-1)">Outgoing committee commits</text>
+			<path d="M 8,42 L 462,42 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<text x="63.81" y="19" style="font-family: Helvetica, Arial, sans-serif; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,38) scale(1,-1)">Ledger height continues. The incoming committee starts at signing position 0.</text>
+		</g>
+	</g>
+</svg>

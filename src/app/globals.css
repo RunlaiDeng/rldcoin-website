@@ -3750,7 +3750,7 @@ summary:focus-visible {
   outline-color: #000;
 }
 .whitepaper-hero {
-  padding: 92px 0 66px;
+  padding: 76px 0 25px;
   background: #fff;
   color: #000;
 }
@@ -3758,6 +3758,7 @@ summary:focus-visible {
   color: #000;
 }
 .whitepaper-hero h1 {
+  text-wrap: balance;
   max-width: 850px;
   margin: 18px 0 18px;
   font-size: clamp(42px, 5.3vw, 70px);
@@ -3770,7 +3771,7 @@ summary:focus-visible {
 }
 .whitepaper-byline a,
 .whitepaper-context a,
-.whitepaper-actions > a:last-child {
+.whitepaper-actions > a:not(.button) {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
@@ -3837,16 +3838,17 @@ summary:focus-visible {
   min-width: 0;
   color: #000;
 }
-.whitepaper-paper h2 {
+.whitepaper-paper > h2 {
   margin: 38px 0 15px;
   font-size: clamp(24px, 2.2vw, 32px);
   letter-spacing: -0.7px;
   scroll-margin-top: 28px;
 }
-.whitepaper-paper h2:first-child {
-  margin-top: 0;
+.whitepaper-paper > h3 {
+  margin: 30px 0 12px;
+  font-size: 19px;
 }
-.whitepaper-paper p {
+.whitepaper-paper > p {
   color: #000;
   font-size: 16px;
   line-height: 1.83;
@@ -3865,6 +3867,54 @@ summary:focus-visible {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+.whitepaper-figure-title {
+  display: block;
+  margin-top: 7px;
+  font-family: var(--font-display), Arial, sans-serif;
+  font-size: clamp(19px, 3vw, 23px);
+  line-height: 1.2;
+}
+.whitepaper-table {
+  margin: 20px 0 28px;
+  overflow-x: auto;
+}
+.whitepaper-table table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+.whitepaper-table :is(th, td) {
+  padding: 10px 12px;
+  vertical-align: top;
+  border-bottom: 1px solid #ccc;
+}
+.whitepaper-table thead th {
+  border-block: 1px solid #000;
+}
+.whitepaper-table th[scope="row"] {
+  font-weight: 550;
+}
+.whitepaper-table .mobile-column {
+  display: none;
+}
+.whitepaper-table .numeric {
+  text-align: right;
+  white-space: nowrap;
+}
+.whitepaper-table:focus-visible,
+.whitepaper-code:focus-visible {
+  outline: 2px solid #000;
+  outline-offset: 3px;
+}
+.whitepaper-history {
+  margin-top: 48px;
+  padding-top: 20px;
+  border-top: 1px solid #000;
+  font-size: 14px;
+}
 .whitepaper-code {
   margin: 18px 0 28px;
   padding: 19px 22px;
@@ -3877,7 +3927,7 @@ summary:focus-visible {
 }
 @media (max-width: 900px) {
   .whitepaper-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 35px;
   }
   .whitepaper-contents {
@@ -3905,10 +3955,15 @@ summary:focus-visible {
 }
 @media (max-width: 620px) {
   .whitepaper-hero {
-    padding: 70px 0 55px;
+    padding: 48px 0 16px;
   }
   .whitepaper-hero h1 {
+    font-size: clamp(34px, 8vw, 42px);
     letter-spacing: -1.5px;
+  }
+  .whitepaper-actions {
+    gap: 16px;
+    font-size: 14px;
   }
   .whitepaper-layout {
     padding-top: 42px;
@@ -3917,8 +3972,53 @@ summary:focus-visible {
   .whitepaper-paper > p:first-child {
     padding: 20px;
   }
-  .whitepaper-paper p {
+  .whitepaper-paper > p {
     font-size: 15px;
+  }
+  .whitepaper-paper figure > button > span {
+    position: static;
+    margin: 4px 0 0 auto;
+  }
+  .whitepaper-table :is(th, td) {
+    padding: 8px;
+    font-size: 13px;
+  }
+  /* Keep every atomic digit visible on narrow screens. */
+  .whitepaper-table table:has(.numeric) thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .whitepaper-table table:has(.numeric) tbody tr {
+    display: grid;
+    border-top: 1px solid #000;
+    padding-bottom: 10px;
+  }
+  .whitepaper-table table:has(.numeric) th[scope="row"] {
+    border-bottom: 0;
+    font-weight: 700;
+    background: #f5f5f5;
+  }
+  .whitepaper-table td.numeric {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px;
+    border-bottom: 0;
+    padding-block: 5px;
+  }
+  .whitepaper-table .mobile-column {
+    display: inline;
+  }
+  .whitepaper-table td .mobile-column {
+    color: #444;
+    text-align: left;
+  }
+  .whitepaper-code {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
   }
 }
 @media (prefers-reduced-motion: reduce) {

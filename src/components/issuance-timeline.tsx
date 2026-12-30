@@ -17,7 +17,7 @@ export function IssuanceTimeline() {
   return (
     <section className={styles.panel} aria-labelledby={id}>
       <div>
-        <span className={styles.kicker}>V5 research model</span>
+        <span className={styles.kicker}>Issuance schedule</span>
         <h2 id={id}>When do slots open?</h2>
         <p>
           One slot opens every second across the entire network. Each certified

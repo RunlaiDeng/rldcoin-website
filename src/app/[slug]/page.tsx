@@ -8,6 +8,8 @@ import {
   CONTENT_REVIEW_DATE,
   BUDGET,
   OVERVIEW_PDF,
+  WHITEPAPER_PDF,
+  WHITEPAPER_RELEASE,
   sources,
   pages,
   pageMetadata,
@@ -93,7 +95,7 @@ function About() {
           </p>
           <h2>What the research build covers</h2>
           <p>
-            Native V5 runs on a local research ledger. It lets developers study
+            Rldcoin runs on a local research ledger. It lets developers study
             issuance, signed payments and the history a second node needs to
             verify them. Separate experiments test transfers between two
             domains. There is no operational interstellar payment route.
@@ -101,7 +103,7 @@ function About() {
           <div className="guide-next-links">
             <Button href="/how-it-works">Follow a payment</Button>
             <Button href="/network" secondary>
-              See V5 status
+              See network status
             </Button>
           </div>
         </div>
@@ -116,7 +118,7 @@ function Money() {
       <PageHero
         eyebrow="RLD & issuance"
         title={`A lifetime budget of ${BUDGET}`}
-        description="V5 starts with zero allocation. RLD is the only unit for payments and fees in the research ledger. Each RLD divides into 10²⁴ atomic units."
+        description="The ledger starts with zero allocation. RLD is the only unit for payments and fees in the research ledger. Each RLD divides into 10²⁴ atomic units."
       />
       <section className="section guide-section">
         <div className="container" id="issuance">
@@ -127,7 +129,7 @@ function Money() {
         <div className="container narrow prose">
           <h2>Where the limit comes from</h2>
           <p>
-            V5 divides the budget into 4,096 groups called roots. Each root
+            Rldcoin divides the budget into 4,096 groups called roots. Each root
             contains one million unique slots. All roots share a single clock
             and each slot can be used only once. The design sets aside no RLD
             for founders, investors, validators or a treasury.
@@ -173,15 +175,15 @@ function HowItWorks() {
       <PageHero
         eyebrow="How payments work"
         title="Follow 1 RLD through a local ledger"
-        description="The V5 lab uses one Mint and two payments to show what another node must check before it can confirm a balance."
+        description="The first three checkpoints of a lab run show how a node verifies a mining reward and two local payments."
       />
       <section className="section" id="local-payments">
         <div className="container narrow prose">
           <h2>Three checkpoints in one domain</h2>
           <p>
-            Start with an empty research ledger. Alice, Bob and Carol use fresh
-            keys. The amounts below come from the default lab exercise. Fees are
-            charged separately.
+            The trial began with zero allocation. Alice, Bob and Carol represent
+            the three research wallets. The amounts below are the recorded
+            payments, with fees charged separately.
           </p>
           <div className="step-list">
             {[
@@ -212,10 +214,27 @@ function HowItWorks() {
             The verifier starts from the signed initial record and public
             inventory. It replays the history from each endpoint and compares
             the three checkpoints. Missing records leave the result unconfirmed.
-            This exercise defines what to check in a lab run.
+            In this run, the validator and observer agreed on all three
+            checkpoints.
+          </p>
+          <p>
+            Each payment included one atomic unit for service, one for the
+            original miner and one for archiving. Alice received both miner
+            shares. The three wallet balances plus four atomic units for
+            services and archiving add up to the original 1 RLD.
           </p>
           <TextLink href={sources.settlement}>
             Read the verification procedure
+          </TextLink>
+          <h2>What happened to the same 1 RLD?</h2>
+          <p>
+            Alice and Carol each paid Bob 0.001 RLD in 14 rounds. Those 28
+            additional payments brought the total to 30. After two validator
+            handoffs and a restart, five processes on one host agreed on the
+            balances. Total issuance stayed at 1 RLD.
+          </p>
+          <TextLink href="/network#payments">
+            See the trial results and interruptions
           </TextLink>
         </div>
       </section>
@@ -230,14 +249,14 @@ function HowItWorks() {
               The destination would first reserve capacity for a payment.
               Explore how a sender could give up local spending rights and how
               the destination could accept or reject the transfer. This path
-              remains outside the native V5 ledger.
+              remains outside the native ledger.
             </p>
           </div>
           <TransferExplorer />
           <div className="guide-next-links">
             <Button href="/node-network">Explore the relay map</Button>
-            <Button href={sources.trials} secondary>
-              Inspect two-domain experiments
+            <Button href={sources.scope} secondary>
+              Check the scope of the trials
             </Button>
           </div>
         </div>
@@ -251,17 +270,17 @@ function Safety() {
     <>
       <PageHero
         eyebrow="Safety & limits"
-        title="What to know before testing V5"
-        description="V5 works with isolated research ledgers. There is no mainnet, token sale or exchange on this site. All test balances have zero monetary value."
+        title="What to know before testing Rldcoin"
+        description="Rldcoin runs in isolated research domains. There is no mainnet, token sale or exchange on this site. All test balances have zero monetary value."
       />
       <section className="section">
         <div className="container narrow prose">
           <h2>Start with fresh keys</h2>
           <p>
-            Use a separate data directory for each experiment. V5 cannot import
-            V4 wallets, receipts, checkpoints or balances. Keep old files
-            separate. Never share a wallet file, password, private key or backup
-            in a support request.
+            Use a separate data directory for each experiment. The client cannot
+            import wallets, receipts, checkpoints or balances from the previous
+            protocol. Keep old files separate. Never share a wallet file,
+            password, private key or backup in a support request.
           </p>
           <h2>Know what the wallet has checked</h2>
           <p>
@@ -273,8 +292,8 @@ function Safety() {
           </p>
           <h2>Keep the full history</h2>
           <p>
-            V5 needs all earlier ledger segments and the public key inventory
-            for each group of validators. The desktop package does not
+            The verifier needs all earlier ledger segments and the public key
+            inventory for each group of validators. The desktop package does not
             synchronize these files. If a balance cannot be confirmed, restore
             the matching records before checking again. The amount remains
             unknown until verification succeeds.
@@ -309,7 +328,7 @@ function Developers() {
     <>
       <PageHero
         eyebrow="Developers"
-        title="Build and verify native V5"
+        title="Build and verify Rldcoin"
         description="Run the Rust protocol, node and command-line tools in an isolated domain. Use new keys and a new data directory for every research network."
       >
         <div className="hero-actions">
@@ -356,8 +375,16 @@ function Developers() {
             both committees’ approvals and prepare the next public inventory.
             Run <code>verify_ledger</code> in a clean directory with the
             complete history, committee inventories and independently retained
-            identifiers. Compare the result with the{" "}
-            <a href={sources.cold}>offline replay record</a>.
+            identifiers. Compare the output with the checkpoint you retained
+            from the same ledger at the same height.
+          </p>
+          <h2>Repeat the payment and recovery trials</h2>
+          <p>
+            The <a href={sources.writes}>concurrent payment exercise</a> follows
+            two senders through 14 rounds. Compare each new payment with its
+            original signed request, then check all three wallets after the
+            handoffs. For a separate test of a validator rejoining the group,
+            follow the <a href={sources.quorum}>catch-up procedure</a>.
           </p>
           <h2>Trying the desktop client</h2>
           <p>
@@ -390,8 +417,8 @@ function Network() {
   return (
     <>
       <PageHero
-        eyebrow="V5 status"
-        title="Native V5 runs in research domains"
+        eyebrow="Network status"
+        title="Rldcoin runs in research domains"
         description="No mainnet has launched. The software verifies local payments in isolated domains. Test balances have no monetary value and cannot migrate to a future mainnet."
       />
       <section className="section guide-section">
@@ -407,8 +434,8 @@ function Network() {
             issuance, local payments, committee changes and selected service
             operations. It replays every segment from the initial state using
             each committee’s public inventory. The latest segment alone cannot
-            establish a balance. The V5 workspace and distribution no longer
-            depend on RISC Zero.
+            establish a balance. The default build performs these checks locally
+            without an external prover.
           </p>
           <h2 id="handoffs">How the ledger continues after a handoff</h2>
           <p>
@@ -419,27 +446,69 @@ function Network() {
             ordinary positions run out.
           </p>
           <p>
-            For example, if the first handoff occurs at height 65,536, the next
-            committee begins at 65,537 with fresh keys. Balances and history
-            carry forward. A separate offline verifier can replay the ledger
-            from the start.
+            A <a href={sources.boundary}>boundary test</a> started with a
+            simulated ledger at height 65,535. The outgoing committee signed a
+            handoff at 65,536 and its successor signed the next one at 65,537. A
+            separate run started from zero and completed 17 handoffs with one
+            validator per committee. Its offline verifier had to read the
+            archived first 16 blocks to confirm block 17.
           </p>
           <TextLink href={sources.epochs}>Read the handoff procedure</TextLink>
-          <h2 id="recovery">What the recovery test measured</h2>
+          <h2 id="payments">One mining reward and 30 payments</h2>
           <p>
-            Four validators and one observer ran on a single Linux host. After
-            two early handoffs, the team made 9,000 status requests. It verified
-            8,925 responses and recorded 75 busy responses (HTTP 503). After all
-            five processes restarted, they agreed on the checkpoint again in
-            4.898 seconds.
+            A miner earned 1 research RLD through CPU work on a ledger with no
+            initial allocation. Two payments moved 0.6 and 0.4 RLD in turn. Two
+            senders then made another 28 payments in 14 rounds. The ledger
+            reached height 18. The next two blocks recorded handoffs at heights
+            19 and 20.
           </p>
           <p>
-            The ledger stayed at height 2 throughout the read test. No
-            transactions were submitted. Write capacity and recovery across
-            separate machines remain unmeasured by this trial.
+            The write trial stopped twice. The cause of the first alert remains
+            unknown. In the second case a replica reported a vote before it had
+            the full proposal. The pending payments cleared after restart
+            without resubmission. The interruptions prevent a sustained
+            throughput estimate.
           </p>
-          <TextLink href={sources.recovery}>
-            Inspect the recovery results
+          <p>
+            After the handoffs and recovery, four validators and one observer
+            agreed on all three wallet balances. The wallets held 61 spendable
+            outputs. Their combined balances plus 30 atomic units in service
+            fees and 30 reserved for archiving accounted for the full 1 RLD.
+          </p>
+          <TextLink href={sources.writes}>
+            Inspect the payment and balance checks
+          </TextLink>
+          <h2 id="recovery">What the recovery tests measured</h2>
+          <p>
+            The tests used five processes on one Linux host. Across three
+            trials, 21,193 of 21,600 status requests returned verified results.
+            The remaining 407 returned a busy response (HTTP 503).
+          </p>
+          <ul>
+            <li>
+              <strong>Height 2, separate ledger.</strong> After two handoffs on
+              an empty ledger, 8,925 of 9,000 reads succeeded. All five
+              processes resynchronized in 4.898 seconds after a restart.
+            </li>
+            <li>
+              <strong>Height 3.</strong> After the mining reward and first two
+              payments, 3,585 of 3,600 reads succeeded. Recovery took 2.936
+              seconds.
+            </li>
+            <li>
+              <strong>Height 20.</strong> After all 30 payments and two
+              handoffs, 8,683 of 9,000 reads succeeded. Recovery took 7.238
+              seconds.
+            </li>
+          </ul>
+          <p>
+            All three trials kept the ledger height fixed during reads and left
+            the operating system and disks running. Each recovery time measures
+            how long it took all five processes to agree on the expected
+            checkpoint after restarting together.
+          </p>
+          <TextLink href={sources.evidence}>
+            Find the published trial records
           </TextLink>
           <h2>Post-quantum signatures and peer connections</h2>
           <p>
@@ -454,9 +523,9 @@ function Network() {
             The recipient still needs the underlying histories to verify
             signatures, work and execution. A separate trial with four
             validators on each side uses full replay. Neither trial enables
-            transfers between native V5 ledgers.
+            transfers between native ledgers.
           </p>
-          <TextLink href={sources.trials}>See the experiment records</TextLink>
+          <TextLink href={sources.scope}>Review the protocol scope</TextLink>
           <h2 id="next-steps">What remains before mainnet</h2>
           <ul>
             <li>
@@ -468,13 +537,12 @@ function Network() {
               integrate cross-domain settlement.
             </li>
             <li>
-              Demonstrate mining, spending and balance checks under load,
-              including recovery across independent operators.
+              Measure sustained write capacity and verify recovery across
+              multiple machines and regions.
             </li>
             <li>
-              Complete the{" "}
-              <a href={sources.audit}>independent security review</a> and
-              separately authorize a fresh genesis with zero initial issuance.
+              Complete an independent security audit and separately authorize a
+              fresh genesis with zero initial issuance.
             </li>
           </ul>
           <div className="guide-next-links">
@@ -495,18 +563,33 @@ function Resources() {
       title: "Start here",
       items: [
         [
-          "V5 technical overview",
-          "Read the current research scope and follow links to the reviewed code.",
+          "White paper",
+          "Read how Rldcoin issues funds, verifies payments and transfers authority between committees.",
           "/whitepaper",
         ],
         [
-          "Download the V5 PDF",
-          "A one-page introduction to issuance, local payments and verification.",
+          "White paper PDF",
+          "Download the complete paper with figures and references.",
+          WHITEPAPER_PDF,
+        ],
+        [
+          "White paper in Markdown",
+          "Read the source text for the web and PDF editions.",
+          "/documents/rldcoin-whitepaper.md",
+        ],
+        [
+          "Publication record",
+          "Check the publication date and file hashes.",
+          WHITEPAPER_RELEASE,
+        ],
+        [
+          "One-page overview",
+          "Download a short introduction to issuance, local payments and verification.",
           OVERVIEW_PDF,
         ],
         [
-          "V5 overview in Markdown",
-          "The source text for the web and PDF editions.",
+          "Overview in Markdown",
+          "Read the short introduction as plain text.",
           "/documents/rldcoin-overview.md",
         ],
         [
@@ -545,7 +628,7 @@ function Resources() {
       title: "Reproduce the research",
       items: [
         [
-          "Build native V5",
+          "Build Rldcoin",
           "Toolchain, locked dependencies and verification commands.",
           sources.build,
         ],
@@ -570,14 +653,24 @@ function Resources() {
           sources.epochs,
         ],
         [
+          "Concurrent payments",
+          "Follow the two-sender trial and check wallet balances after a restart. In Chinese.",
+          sources.writes,
+        ],
+        [
+          "Validator catch-up",
+          "Inspect a handoff with one validator offline. In Chinese.",
+          sources.quorum,
+        ],
+        [
           "Recovery trial",
           "Read the results of a five-process test on one host, including busy responses. In Chinese.",
           sources.recovery,
         ],
         [
-          "Two-domain experiments",
-          "Read about the fixed examples and the history required for verification. In Chinese.",
-          sources.trials,
+          "Protocol scope",
+          "See which operations the native ledger supports and find the separate two-domain experiments.",
+          sources.scope,
         ],
         [
           "Website source",
@@ -591,15 +684,15 @@ function Resources() {
     <>
       <PageHero
         eyebrow="Resources"
-        title="V5 documents and source code"
-        description="Start with the technical overview or go straight to the lab instructions and verification tools."
+        title="Documents and source code"
+        description="Read the white paper, download the one-page overview or follow the lab instructions to check a result."
       />
       <section className="section">
         <div className="container">
           {groups.map((group) => (
             <section className="resource-section" key={group.title}>
               <div>
-                <Eyebrow>RLDCOIN / V5</Eyebrow>
+                <Eyebrow>RLDCOIN</Eyebrow>
                 <h2>{group.title}</h2>
               </div>
               <div className="resource-list">
@@ -644,7 +737,7 @@ function FAQ() {
           </div>
           <div className="guide-next-links">
             <Button href="/whitepaper" secondary>
-              Read the V5 overview
+              Read the white paper
             </Button>
             <Button href="/you-need-to-know" secondary>
               Safety &amp; limits
@@ -677,8 +770,8 @@ function Privacy() {
           </p>
           <h2>Public ledger privacy is a separate question</h2>
           <p>
-            V5 test ledgers expose records that can link participants, payments
-            and timing. Use new research identities and avoid putting personal
+            Test ledgers expose records that can link participants, payments and
+            timing. Use new research identities and avoid putting personal
             information into test data. Read about{" "}
             <Link href="/you-need-to-know">wallet and ledger safety</Link>.
           </p>

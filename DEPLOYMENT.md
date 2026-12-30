@@ -43,38 +43,31 @@ then repeat the rendered audit against `https://rldcoin.com`. Compare the served
 white paper Markdown and PDF with the approved hashes in the publication receipt.
 A build or deployment status alone does not prove that the production alias
 serves the intended content. Check the complete public document/figure inventory,
-including direct URLs outside navigation. The V5 overview uses its own PDF. The dated paper, its files and its
-two figures retain their published URLs or dated reader and send `noindex`.
-All other retired publication and diagram URLs must return 404. Historical files and their byte inventory remain outside the
-served tree in `archive/whitepaper-history/`.
+including direct URLs outside navigation. Only the archive page carries
+`noindex`. The earlier overview PDF redirects to the current one-page summary.
+Retired diagrams and receipts remain outside the served tree.
 
 ## Publication revisions and history
 
-The white paper has no numbered publication label. A body revision requires an
-explicit owner decision. The V5 overview is separate from the dated publication.
-Earlier artifact bytes and immutable receipts remain recoverable from Git
-history and the byte-preserved `archive/whitepaper-history/` directory, outside
-the public tree. Never rewrite that history. The [successor record](public/documents/rldcoin-whitepaper-release-2026-10-20-prefix.json)
-must distinguish candidate, review and publication status and bind the exact
-new source, PDF, predecessor and applicable audit commit. A pending model or
-publication review blocks release.
+The white paper has no numbered publication label. Keep the reader and PDF
+synchronized with the canonical Markdown. Store superseded documents, diagrams
+and receipts in `archive/whitepaper-history/` before changing the public files.
+Record their paths, lengths and digests in the inventory. Keep old receipts
+unchanged and link the [new record](public/documents/rldcoin-whitepaper-release-2026-12-30.json)
+to its predecessor. Distinguish the measured executable commit from the source
+revision publishing its evidence.
 
-Generate a proposed PDF into a separate path with `scripts/build-whitepaper.py`
-using `--source`, `--output` and `--skip-svg-export`. The builder requires
-ReportLab and takes its date from the canonical header. This command is tooling,
-not permission to regenerate an old frozen artifact. Verify all canonical text,
-page geometry and rendered pages before selecting the new PDF. Preserve formal
-SVGs unless a separately authorized diagram correction requires new artifacts.
-
-The dated reader uses the canonical Markdown. Future progress and defects belong
-in separate implementation/risk records. A body correction requires an explicit
-owner decision. Neither website maintenance nor an editorial separation may
-lower the paper's normative acceptance requirements.
+Build the PDF with `scripts/build-whitepaper.py`. Pass `--source`, `--output`
+and `--skip-svg-export` to test a separate candidate without replacing public
+figures. The two current figures use the same drawings in the reader and PDF.
+Check text extraction, tables, links, geometry and rendered pages before release.
+Verify the Markdown and publication record against the protocol repository.
+Changing the paper must preserve the executable identity of recorded trials.
 
 ## Public claims
 
 Use published genesis records and versioned protocol releases as sources. Keep
-native V5 verification and separate two-domain trials distinct. Retain
+native verification and separate two-domain trials distinct. Retain
 failed scopes and the limits of custody, independent operation, cryptographic
 horizons, real adapters and physical routes. The paper's long-term continuity
 objective is not a verified security lifetime.
@@ -92,7 +85,7 @@ General diagrams use near-white surfaces and muted blue lines; white paper
 figures use white backgrounds, black text and lines, and solid/dashed series.
 
 The website has no mainnet feed or `/api/network` handler. The network page links
-to the reviewed V5 source and has no telemetry feed. English
+to the reviewed source and has no telemetry feed. English
 is the only implemented language. No account, wallet connection, transactions,
 analytics or tracking cookies are implemented; fonts are bundled locally.
 

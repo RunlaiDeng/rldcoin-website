@@ -51,6 +51,22 @@ for (const expected of ["/", "/rld", "/whitepaper", "/network", "/faq"]) {
 }
 for (const url of [...urls, new URL(archive, canonicalOrigin)]) {
   const page = await read(url.pathname);
+  const visible = page.text.replace(
+    /<(script|svg|style)\b[^>]*>[\s\S]*?<\/\1>/gi,
+    "",
+  );
+  if (/\bv5\b/i.test(visible))
+    failures.push(url.pathname + ": retired version label");
+  if (
+    url.pathname === "/whitepaper" &&
+    ((visible.match(/<h2 id="\d+-/g) || []).length !== 12 ||
+      (visible.match(/<table\b/g) || []).length !== 6 ||
+      !visible.includes("385999999999999999999985") ||
+      !visible.includes("10²⁴") ||
+      !visible.includes("21,193") ||
+      page.indexing?.includes("noindex"))
+  )
+    failures.push("White paper is incomplete or hidden from search");
   if (url.pathname === archive) {
     if (
       page.indexing !== "noindex" ||
@@ -64,7 +80,7 @@ for (const url of [...urls, new URL(archive, canonicalOrigin)]) {
       ["/", "/rld", "/whitepaper", "/faq"].includes(url.pathname) &&
       !page.text.includes("4,096,000,000 RLD")
     )
-      failures.push(`${url.pathname}: missing V5 budget`);
+      failures.push(`${url.pathname}: missing issuance budget`);
     if (
       url.pathname === "/network" &&
       (!page.text.includes("8,925") ||
@@ -114,16 +130,16 @@ for (const link of links) {
       failures.push(`${link}: missing anchor`);
   }
 }
-// Compare the served bytes with the reviewed checkout, including the original paper.
+// Compare the served bytes with the reviewed checkout, including all current publications.
 const publicPaths = [
   "documents/rldcoin-overview.md",
   "documents/rldcoin-implementation-status.md",
-  "documents/rldcoin-v5-overview.pdf",
+  "documents/rldcoin-overview.pdf",
   "documents/rldcoin-whitepaper.md",
   "documents/rldcoin-whitepaper.pdf",
-  "documents/rldcoin-whitepaper-release-2026-10-20-prefix.json",
-  "diagrams/authority-transfer.svg",
-  "diagrams/issuance-strands.svg",
+  "documents/rldcoin-whitepaper-release-2026-12-30.json",
+  "diagrams/committee-handoff.svg",
+  "diagrams/slot-schedule.svg",
 ];
 for (const path of publicPaths) {
   const file = await read("/" + path);
@@ -132,9 +148,7 @@ for (const path of publicPaths) {
     .digest("hex");
   if (file.status !== 200 || file.digest !== expected)
     failures.push(`${path}: unexpected file`);
-  const historical =
-    path.includes("whitepaper") || path.startsWith("diagrams/");
-  if (historical !== !!file.indexing?.includes("noindex"))
+  if (file.indexing?.includes("noindex"))
     failures.push(`${path}: wrong indexing`);
 }
 const missing = await read("/__missing_review_page__");

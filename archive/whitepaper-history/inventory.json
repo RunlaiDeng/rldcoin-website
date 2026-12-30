@@ -174,6 +174,36 @@
       "archive_path": "archive/whitepaper-history/documents/rldcoin-whitepaper-release-2026-10-19-controllers.json",
       "bytes": 10077,
       "sha256": "c07f65b87ad8a1869775fba24db2d1aa32e5dac74863b580214d9954e6fa75bb"
+    },
+    {
+      "previous_public_path": "/documents/rldcoin-whitepaper.md",
+      "archive_path": "archive/whitepaper-history/documents/rldcoin-whitepaper-2026-10-20.md",
+      "bytes": 83163,
+      "sha256": "30ad8bfeca1a5da98ebd92f5f1acda56348f6d9686508d3da6180c873d4487e8"
+    },
+    {
+      "previous_public_path": "/documents/rldcoin-whitepaper.pdf",
+      "archive_path": "archive/whitepaper-history/documents/rldcoin-whitepaper-2026-10-20.pdf",
+      "bytes": 80370,
+      "sha256": "257d57fce20795fbdca7aec56906eafb54ccd616ef3afe50aad4d8038e0e5236"
+    },
+    {
+      "previous_public_path": "/documents/rldcoin-whitepaper-release-2026-10-20-prefix.json",
+      "archive_path": "archive/whitepaper-history/documents/rldcoin-whitepaper-release-2026-10-20-prefix.json",
+      "bytes": 4225,
+      "sha256": "7fb0f2d38edcd032bda28f31413970fd944c6887f84a3d455bb5bca83b9ed111"
+    },
+    {
+      "previous_public_path": "/diagrams/authority-transfer.svg",
+      "archive_path": "archive/whitepaper-history/diagrams/authority-transfer-2026-10-20.svg",
+      "bytes": 11101,
+      "sha256": "e728e296442ae468fb5d3021fd9da1a083a64b07fa449f31add05fef35584bc8"
+    },
+    {
+      "previous_public_path": "/diagrams/issuance-strands.svg",
+      "archive_path": "archive/whitepaper-history/diagrams/issuance-strands-2026-10-20.svg",
+      "bytes": 6257,
+      "sha256": "4e793fff4ee622282ad0ece014d51dc65831ff616f597d01750c5d990da4ca27"
     }
   ]
 }

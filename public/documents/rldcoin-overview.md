@@ -1,25 +1,25 @@
-# Rldcoin V5 technical overview
+# Rldcoin technical overview
 
-30 December 2026 · [Protocol revision a792cbf](https://github.com/RunlaiDeng/rldcoin/tree/a792cbf6094b4c629df56ed8e09244d0ec43688a)
+30 December 2026 · [Reviewed source 01d3da4](https://github.com/RunlaiDeng/rldcoin/tree/01d3da4ed868b327ae468978a5e3dbf23baeb3d5)
 
-Rldcoin explores how people on a spacecraft could pay each other while out of contact with Earth. V5 tests local payments in isolated networks called research domains. No mainnet has launched and test balances have no monetary value.
+How can a crew pay the ship’s workshop while Earth is out of reach? In a Rldcoin research domain, owners sign payments and local validators record them. No mainnet has launched. Test balances have no monetary value.
 
 ## How RLD enters circulation
 
-RLD is the sole currency for payments and fees. The [issuance schedule](https://github.com/RunlaiDeng/rldcoin/blob/a792cbf6094b4c629df56ed8e09244d0ec43688a/tools/economics/ISSUANCE.zh-CN.md) starts with zero allocation and a lifetime budget of 4,096,000,000 RLD. Each of 4,096 roots holds 1,000,000 unique slots. One slot opens each second across the network until all are open. A miner submits Argon2id work. Only a certified Mint consumes a slot and credits 1 RLD. Unused slots carry no balance.
+The [issuance schedule](https://github.com/RunlaiDeng/rldcoin/blob/01d3da4ed868b327ae468978a5e3dbf23baeb3d5/tools/economics/ISSUANCE.zh-CN.md) starts with zero allocation. Each of 4,096 roots holds 1,000,000 slots, giving a lifetime budget of 4,096,000,000 RLD. One slot opens each second across all roots until the last opens. A miner submits Argon2id work. Only a certified Mint consumes a slot and issues 1 RLD. The ledger records RLD to 24 decimal places.
 
-## Following a local payment
+## Following one RLD through 30 payments
 
-The [settlement exercise](https://github.com/RunlaiDeng/rldcoin/blob/a792cbf6094b4c629df56ed8e09244d0ec43688a/tools/settlement/README.zh-CN.md) traces a 1 RLD reward. Alice pays Bob 0.6 RLD. Bob spends that output to pay Carol 0.4 RLD. Fees apply separately. The verifier checks both payments, the change, the fees and the removal of spent outputs at three consecutive checkpoints.
+In the [payment trial](https://github.com/RunlaiDeng/rldcoin/blob/01d3da4ed868b327ae468978a5e3dbf23baeb3d5/tools/soak/WRITES.zh-CN.md), A mined 1 RLD and paid B 0.6 RLD. B paid C 0.4 RLD. In each of 14 rounds, A sent B 0.001 RLD and C did the same. The three wallets held all but 60 atomic units. Service outputs held 30 and archive reserves held 30. A’s balance included all 30 work-author fees.
 
-## How nodes verify history
+## How the ledger survives a change of validators
 
-Each committee of one or four validators has 65,536 signing positions. The last is reserved for [handoff](https://github.com/RunlaiDeng/rldcoin/blob/a792cbf6094b4c629df56ed8e09244d0ec43688a/docs/operations/EPOCHS.zh-CN.md), which can happen earlier. The next committee uses fresh keys and the ledger height keeps advancing. Offline verification replays the full history from genesis using every committee’s public key inventory. Each history segment holds up to 16 steps.
+A committee of one or four validators has 65,536 signing positions. The last is reserved for [handoff](https://github.com/RunlaiDeng/rldcoin/blob/01d3da4ed868b327ae468978a5e3dbf23baeb3d5/docs/operations/EPOCHS.zh-CN.md). A quorum of each committee must approve the change, which can happen earlier. The successor signs at the next height. Verifiers replay the history from genesis in segments of up to 16 steps using each committee’s public key inventory.
 
 ## Signatures and wallet setup
 
-V5 uses ML-DSA-65 post-quantum signatures for wallets, admission, consensus and node messages. Peers require TLS 1.3, X25519MLKEM768 hybrid key exchange and a pinned ML-DSA-65 certificate. The [desktop client](https://github.com/RunlaiDeng/rldcoin/blob/a792cbf6094b4c629df56ed8e09244d0ec43688a/desktop/README.md) defaults to an offline preview. Start a new research domain with fresh keys. V4 wallets and balances cannot migrate.
+Wallets and validators sign with ML-DSA-65. Peer connections require TLS 1.3, X25519MLKEM768 hybrid key exchange and a pinned ML-DSA-65 certificate. The [desktop app](https://github.com/RunlaiDeng/rldcoin/blob/01d3da4ed868b327ae468978a5e3dbf23baeb3d5/desktop/README.md) defaults to an offline preview. A new research domain requires fresh keys.
 
-## What remains experimental
+## What the trial established
 
-A [single-host trial](https://github.com/RunlaiDeng/rldcoin/blob/a792cbf6094b4c629df56ed8e09244d0ec43688a/tools/soak/RECOVERY.zh-CN.md) tested five processes after two handoffs. All five recovered the same checkpoint after a restart. On an idle ledger, 8,925 of 9,000 reads succeeded and 75 returned HTTP 503. [Two-domain trials](https://github.com/RunlaiDeng/rldcoin/blob/a792cbf6094b4c629df56ed8e09244d0ec43688a/tools/v5/V5-ROOTS.zh-CN.md) run separately. Live cross-domain settlement, general compact ledger proofs, testing across independent operators and an external security audit remain open.
+After two handoffs and a [restart](https://github.com/RunlaiDeng/rldcoin/blob/01d3da4ed868b327ae468978a5e3dbf23baeb3d5/tools/soak/RECOVERY.zh-CN.md), four validators and one observer on a single host confirmed the same checkpoint at height 20. Two interruptions left gaps in write timings. Sustained payment throughput remains unmeasured. Cross-domain settlement and an independent security assessment remain open.

@@ -1,24 +1,22 @@
-"""Render the one-page V5 overview from its public Markdown source.
+"""Render the one-page technical overview from its public Markdown source.
 
 Run after npm ci with Python 3.12, reportlab==4.4.10, fonttools==4.61.1
 and brotli==1.2.1. The website's own font files supply all typefaces.
 """
 
 import argparse
+from datetime import datetime
 from html import escape
-from io import BytesIO
 from pathlib import Path
 import re
 
-from fontTools.ttLib import TTFont as WebFont
-from fontTools.varLib.instancer import instantiateVariableFont
 from reportlab.lib.colors import HexColor
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle
-from reportlab.pdfbase import pdfmetrics
-from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen.canvas import Canvas
 from reportlab.platypus import Paragraph
+
+from paper_fonts import register_font
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -27,17 +25,6 @@ INK, GOLD, TEXT = "#102d3b", "#99642f", "#314b59"
 WIDTH, HEIGHT = A4
 LEFT, RIGHT = 46, WIDTH - 46
 LINK = re.compile(r"\[([^\]]+)\]\((https://[^)]+)\)")
-
-
-def register_font(name, family, weight):
-    files = ROOT / "node_modules/@fontsource-variable" / family / "files"
-    font = WebFont(files / f"{family}-latin-wght-normal.woff2", recalcTimestamp=False)
-    instantiateVariableFont(font, {"wght": weight}, inplace=True)
-    font.flavor = None
-    buffer = BytesIO()
-    font.save(buffer)
-    buffer.seek(0)
-    pdfmetrics.registerFont(TTFont(name, buffer))
 
 
 def paragraph(pdf, value, x, y, size, leading, color, font="Body"):
@@ -59,6 +46,9 @@ def render(source, output):
         raise ValueError("Expected a title, date, summary and pairs of headings and paragraphs")
     title = title[2:]
     pdf = Canvas(str(output), pagesize=A4, invariant=True, lang="en")
+    published = datetime.strptime(edition.split(" · ")[0], "%d %B %Y")
+    pdf.setDateFormatter(lambda *_: published.strftime("D:%Y%m%d000000Z"))
+    pdf.setCreator("Rldcoin")
     pdf.setAuthor("Rldcoin")
     pdf.setTitle(title)
     pdf.setFillColor(HexColor(INK))
@@ -87,12 +77,12 @@ def render(source, output):
     pdf.setFillColor(HexColor(INK))
     pdf.drawString(LEFT, 33, "rldcoin.com")
     pdf.linkURL("https://rldcoin.com/", (LEFT, 30, LEFT + 54, 44))
-    pdf.drawRightString(RIGHT, 33, "V5   /   RESEARCH BUILD")
+    pdf.drawRightString(RIGHT, 33, "RESEARCH BUILD")
     pdf.save()
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, default=DOCS / "rldcoin-v5-overview.pdf")
+    parser.add_argument("--output", type=Path, default=DOCS / "rldcoin-overview.pdf")
     arguments = parser.parse_args()
     render((DOCS / "rldcoin-overview.md").read_text(encoding="utf-8"), arguments.output)

@@ -3,15 +3,10 @@ import { CONTENT_REVIEW_DATE, PROTOCOL_REVISION, sources } from "@/lib/site";
 
 export function NetworkStatusPanel() {
   return (
-    <section
-      className="live-panel"
-      aria-label="Native V5 research configuration"
-    >
+    <section className="live-panel" aria-label="Research ledger configuration">
       <div className="live-panel-top">
         <div>
-          <span className="eyebrow plain">
-            Native V5 / Ledger configuration
-          </span>
+          <span className="eyebrow plain">Rldcoin / Ledger configuration</span>
           <h2>One local ledger, replayed in full</h2>
         </div>
         <div className="live-badge is-pending">Research only</div>
@@ -43,7 +38,7 @@ export function NetworkStatusPanel() {
           Configuration reviewed {CONTENT_REVIEW_DATE}. This page does not poll
           live nodes.
         </p>
-        <a href={sources.native}>
+        <a href={sources.build}>
           Revision {PROTOCOL_REVISION.slice(0, 7)}{" "}
           <ArrowUpRight size={14} aria-hidden="true" />
         </a>

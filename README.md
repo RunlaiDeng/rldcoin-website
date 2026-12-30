@@ -5,12 +5,12 @@ The English public information website for [rldcoin.com](https://rldcoin.com).
 ## What is this repository?
 
 This repository contains the website, concise design explanations, interactive relay and
-transfer illustrations, and the [V5 technical overview](https://rldcoin.com/whitepaper).
+transfer illustrations, and the [Rldcoin white paper](https://rldcoin.com/whitepaper).
 Rldcoin is being developed as a peer-to-peer payment system across delayed
 regions. The [protocol and node code](https://github.com/RunlaiDeng/rldcoin)
 is maintained in a separate repository.
 
-No mainnet has launched. V5 runs in isolated research domains. Test balances
+No mainnet has launched. The software runs in isolated research domains. Test balances
 have no monetary value. Two-domain trials run separately from the native ledger. The website implements no wallet connection or transactions.
 
 ## Development
@@ -47,7 +47,7 @@ consolidated pages.
 
 Unit tests cover amount formatting, issuance timing and document consistency.
 The rendered-site audit checks sitemap pages, headings, titles, canonical URLs,
-local links, anchors, V5 content, publication files and a missing-page response. For page changes, also check desktop and mobile
+local links, anchors, publication scope, document hashes and a missing-page response. For page changes, also check desktop and mobile
 navigation, keyboard operation, reduced motion and browser errors.
 
 ## Repository layout
@@ -63,19 +63,28 @@ navigation, keyboard operation, reduced motion and browser errors.
 
 ## Content maintenance
 
-The [reviewed revision](https://github.com/RunlaiDeng/rldcoin/tree/a792cbf6094b4c629df56ed8e09244d0ec43688a)
-is pinned in [site.ts](src/lib/site.ts). The [V5 overview](public/documents/rldcoin-overview.md)
-feeds the online reader and [one-page PDF](public/documents/rldcoin-v5-overview.pdf).
-Rebuild it with `python3 scripts/build-v5-overview.py` after installing the
-dependencies listed in that script. Update the [status record](public/documents/rldcoin-implementation-status.md)
-and related tests when reviewing a new build.
+The [reviewed source](https://github.com/RunlaiDeng/rldcoin/tree/01d3da4ed868b327ae468978a5e3dbf23baeb3d5)
+is pinned in [site.ts](src/lib/site.ts). The [canonical Markdown](public/documents/rldcoin-whitepaper.md)
+feeds the reader and the [full PDF](public/documents/rldcoin-whitepaper.pdf).
+The [technical overview](public/documents/rldcoin-overview.md) has a separate
+[one-page PDF](public/documents/rldcoin-overview.pdf). The [status record](public/documents/rldcoin-implementation-status.md)
+identifies the tested scope and the work still open.
 
-The [original research paper](https://rldcoin.com/whitepaper/2026-10-20)
-uses an earlier issuance schedule and proof design. It is separate from the V5
-technical overview. Its [publication receipt](public/documents/rldcoin-whitepaper-release-2026-10-20-prefix.json)
-still binds the original Markdown, PDF and figures. Body revisions require
-an explicit owner decision. Earlier materials are preserved in the
-[non-served history](archive/whitepaper-history/README.md) and Git.
+After installing the website dependencies, Python packages listed in the builders
+and DejaVu Sans for superscript digits, rebuild the current documents with
+
+```sh
+python3 scripts/build-whitepaper.py
+python3 scripts/build-overview.py
+npm test
+```
+
+The [publication record](public/documents/rldcoin-whitepaper-release-2026-12-30.json)
+binds the paper, both figures and the accompanying documents to their hashes.
+Keep the paper and receipt byte-identical to their copies in the protocol repository.
+The [historical reader](https://rldcoin.com/whitepaper/2026-10-20) links to the
+October publication at its original commit. Original bytes are preserved in
+[the archive](archive/whitepaper-history/README.md) and Git.
 
 The network page summarizes the reviewed revision and does not poll nodes.
 Keep operational results tied to their exact source and preserve the scope

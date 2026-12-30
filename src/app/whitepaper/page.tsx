@@ -1,85 +1,185 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { Button, Note, PageHero } from "@/components/ui";
-import { OVERVIEW_PDF, pageMetadata } from "@/lib/site";
+import { Download } from "lucide-react";
+import { TechnicalFigure } from "@/components/technical-figure";
+import { pageMetadata, WHITEPAPER_PDF, WHITEPAPER_RELEASE } from "@/lib/site";
 
 export const metadata = pageMetadata(
-  "V5 technical overview",
-  "Read the V5 research overview or download the one-page PDF. See how Rldcoin verifies local payments and where two-domain experiments remain separate.",
+  "White paper",
+  "Follow one RLD through 30 payments, two validator handoffs and a restart. Read the research results, review the source and download the paper.",
   "/whitepaper",
 );
 
-// The PDF builder and reader share this limited Markdown format.
-const [heading, edition, lead, ...body] = readFileSync(
-  join(process.cwd(), "public/documents/rldcoin-overview.md"),
+// The PDF and this reader share a single, limited Markdown source.
+const markdown = "/documents/rldcoin-whitepaper.md";
+const [heading, author, contact, publicationDate, ...blocks] = readFileSync(
+  join(process.cwd(), "public", markdown),
   "utf8",
 )
   .trim()
+  .replaceAll("\r\n", "\n")
   .split(/\n\s*\n/);
+const [email, website] = contact.split(" · ");
+const sections = blocks
+  .filter((block) => block.startsWith("## "))
+  .map((block) => block.slice(3).trim());
 
-function linkedText(value: string) {
-  return value.split(/(\[[^\]]+\]\(https:\/\/[^)]+\))/g).map((part, index) => {
-    const link = part.match(/^\[([^\]]+)\]\((https:\/\/[^)]+)\)$/);
-    return link ? (
-      <a key={index} href={link[2]}>
-        {link[1]}
-      </a>
-    ) : (
-      part
-    );
-  });
+function idFor(title: string) {
+  return title
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
 }
 
-export default function TechnicalOverview() {
+function Contents() {
+  return sections.map((title) => (
+    <a href={`#${idFor(title)}`} key={title}>
+      {title}
+    </a>
+  ));
+}
+
+function inline(text: string) {
+  return text
+    .split(/(\*\*[^*]+\*\*|\[[^\]]+\]\(https:\/\/[^)]+\))/g)
+    .map((part, index) => {
+      if (part.startsWith("**"))
+        return <strong key={index}>{part.slice(2, -2)}</strong>;
+      const link = part.match(/^\[([^\]]+)\]\((https:\/\/[^)]+)\)$/);
+      return link ? (
+        <a key={index} href={link[2]}>
+          {link[1]}
+        </a>
+      ) : (
+        part
+      );
+    });
+}
+
+function PaperTable({ block }: { block: string }) {
+  const [columns, alignment, ...rows] = block.split("\n").map((line) =>
+    line
+      .slice(1, -1)
+      .split("|")
+      .map((cell) => cell.trim()),
+  );
+  const numeric = (i: number) =>
+    alignment[i].endsWith(":") ? "numeric" : undefined;
+
+  const hasNumbers = alignment.some((value) => value.endsWith(":"));
+  const mobileLabel = (i: number) =>
+    hasNumbers && (
+      <span className="mobile-column" aria-hidden="true">
+        {columns[i]}{" "}
+      </span>
+    );
   return (
-    <>
-      <PageHero
-        eyebrow="Technical overview"
-        title={heading.slice(2)}
-        description={lead}
-      >
-        <div className="hero-actions">
-          <Button href={OVERVIEW_PDF}>Download V5 PDF</Button>
-          <Button href="/documents/rldcoin-overview.md" secondary>
-            Read Markdown
-          </Button>
-        </div>
-      </PageHero>
-      <section className="section guide-section">
-        <article className="container narrow prose">
-          <p className="updated-label">{linkedText(edition)}</p>
-          {body.map((block, index) =>
-            block.startsWith("## ") ? (
-              <h2
-                key={index}
-                id={block
-                  .slice(3)
-                  .toLowerCase()
-                  .replace(/[^a-z0-9]+/g, "-")}
-              >
-                {block.slice(3)}
-              </h2>
-            ) : (
-              <p key={index}>{linkedText(block)}</p>
-            ),
-          )}
-          <div className="guide-next-links">
-            <Button href="/network">See V5 status</Button>
-            <Button href="/developers" secondary>
-              Developer guide
-            </Button>
+    <div
+      className="whitepaper-table"
+      role="region"
+      aria-label={columns.join(", ")}
+      tabIndex={0}
+    >
+      <table>
+        <thead>
+          <tr>
+            {columns.map((column, i) => (
+              <th key={column} scope="col" className={numeric(i)}>
+                {inline(column)}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map(([label, ...values]) => (
+            <tr key={label}>
+              <th scope="row">
+                {mobileLabel(0)}
+                {inline(label)}
+              </th>
+              {values.map((value, i) => (
+                <td key={columns[i + 1]} className={numeric(i + 1)}>
+                  {mobileLabel(i + 1)}
+                  {inline(value)}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+function PaperBlock({ block }: { block: string }) {
+  if (block.startsWith("## ")) {
+    const title = block.slice(3).trim();
+    return <h2 id={idFor(title)}>{title}</h2>;
+  }
+  if (block.startsWith("### ")) return <h3>{block.slice(4)}</h3>;
+  if (block.startsWith("|")) return <PaperTable block={block} />;
+  if (block.startsWith("![")) {
+    const match = block.match(
+      /^!\[(.*?)\]\((?:https:\/\/rldcoin\.com)?\/diagrams\/([a-z-]+)\.svg\)$/,
+    );
+    if (!match) throw new Error(`Unsupported white paper figure: ${block}`);
+    return <TechnicalFigure name={match[2]} caption={match[1]} />;
+  }
+  if (block.startsWith("```text\n") && block.endsWith("\n```")) {
+    return (
+      <pre className="whitepaper-code" tabIndex={0}>
+        <code>{block.slice(8, -4)}</code>
+      </pre>
+    );
+  }
+  return <p>{inline(block.replaceAll("\n", " "))}</p>;
+}
+
+export default function Whitepaper() {
+  return (
+    <div className="whitepaper-document">
+      <section className="whitepaper-hero">
+        <div className="container narrow">
+          <p className="eyebrow plain">WHITE PAPER · {publicationDate}</p>
+          <h1>{heading.slice(2)}</h1>
+          <p className="whitepaper-byline">
+            {author} · <a href={`mailto:${email}`}>{email}</a> · {website}
+          </p>
+          <div className="whitepaper-actions">
+            <a className="button" href={WHITEPAPER_PDF} download>
+              <Download size={17} aria-hidden="true" /> Download PDF
+            </a>
+            <a href={markdown} download>
+              Markdown
+            </a>
+            <a href={WHITEPAPER_RELEASE} download>
+              Publication record (JSON)
+            </a>
           </div>
-          <Note title="Publication archive">
-            The{" "}
-            <a href="/whitepaper/2026-10-20">
-              original white paper of 20 October 2026
-            </a>{" "}
-            describes an earlier issuance schedule and proof design. This
-            overview documents the V5 research code and leaves that publication
-            unchanged.
-          </Note>
-        </article>
+        </div>
       </section>
-    </>
+      <div className="container whitepaper-layout">
+        <nav className="whitepaper-contents" aria-label="Paper contents">
+          <span>CONTENTS</span>
+          <Contents />
+        </nav>
+        <details className="whitepaper-mobile-contents">
+          <summary>Contents · {sections.length} sections</summary>
+          <nav aria-label="Paper contents on mobile">
+            <Contents />
+          </nav>
+        </details>
+        <article className="whitepaper-paper">
+          {blocks.map((block, index) => (
+            <PaperBlock key={index} block={block} />
+          ))}
+          <aside className="whitepaper-history">
+            <a href="/whitepaper/2026-10-20">
+              Earlier publication · 20 October 2026
+            </a>
+          </aside>
+        </article>
+      </div>
+    </div>
   );
 }

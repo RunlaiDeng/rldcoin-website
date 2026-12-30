@@ -5,26 +5,28 @@ export const SITE = "https://rldcoin.com";
 export const REPOSITORY = "https://github.com/RunlaiDeng/rldcoin";
 export const WEBSITE_REPOSITORY =
   "https://github.com/RunlaiDeng/rldcoin-website";
-export const PROTOCOL_REVISION = "a792cbf6094b4c629df56ed8e09244d0ec43688a";
+export const PROTOCOL_REVISION = "01d3da4ed868b327ae468978a5e3dbf23baeb3d5";
 const source = `${REPOSITORY}/blob/${PROTOCOL_REVISION}`;
 export const sources = {
   build: `${source}/README.md`,
   profile: `${source}/spec/EXECUTABLE_PROFILE.json`,
-  native: `${source}/docs/operations/NATIVE_V5.zh-CN.md`,
+  evidence: `${source}/README.md#build-and-verify`,
   desktop: `${source}/desktop/README.md`,
   lab: `${source}/tools/research-vm/README.zh-CN.md`,
   settlement: `${source}/tools/settlement/README.zh-CN.md`,
-  trials: `${source}/tools/v5/V5-ROOTS.zh-CN.md`,
+  scope: `${source}/README.md#scope`,
   issuance: `${source}/tools/economics/ISSUANCE.zh-CN.md`,
   replay: `${source}/crates/protocol/src/replay.rs`,
   epochs: `${source}/docs/operations/EPOCHS.zh-CN.md`,
   recovery: `${source}/tools/soak/RECOVERY.zh-CN.md`,
-  audit: `${source}/docs/operations/V5_AUDIT_SCOPE.zh-CN.md`,
-  cold: `${source}/docs/roadmap/evidence/v5-epochs/four-cold.json`,
+  writes: `${source}/tools/soak/WRITES.zh-CN.md`,
+  quorum: `${source}/tools/soak/QUORUM.zh-CN.md`,
+  boundary: `${source}/crates/protocol/tests/epoch_replay.rs`,
 } as const;
-export const OVERVIEW_PDF = "/documents/rldcoin-v5-overview.pdf";
+export const WHITEPAPER_PDF = "/documents/rldcoin-whitepaper.pdf";
+export const OVERVIEW_PDF = "/documents/rldcoin-overview.pdf";
 export const WHITEPAPER_RELEASE =
-  "/documents/rldcoin-whitepaper-release-2026-10-20-prefix.json";
+  "/documents/rldcoin-whitepaper-release-2026-12-30.json";
 export const REVIEWED = "2026-12-30";
 export const CONTENT_REVIEW_DATE = new Date(REVIEWED).toLocaleDateString(
   "en-GB",
@@ -37,7 +39,7 @@ export const CONTENT_REVIEW_DATE = new Date(REVIEWED).toLocaleDateString(
 );
 export const BUDGET = `${SUPPLY_CAP.toLocaleString("en-US")} RLD`;
 export const INTRO =
-  "Rldcoin explores interstellar peer-to-peer payments. Follow a local transfer, explore RLD issuance and see what the V5 research build can verify.";
+  "Rldcoin explores interstellar peer-to-peer payments. Follow a local transfer, explore RLD issuance and see how the software verifies a local ledger.";
 
 export const navigation = [
   {
@@ -53,7 +55,6 @@ export const navigation = [
   {
     name: "Resources",
     links: [
-      ["V5 technical overview", "/whitepaper"],
       ["Documents & source", "/resources"],
       ["FAQ", "/faq"],
     ],
@@ -93,11 +94,11 @@ export function pageMetadata(
 export const pages = {
   about: [
     "About Rldcoin",
-    "How communities could use one currency when they cannot stay in contact, and what Rldcoin V5 can test today.",
+    "How communities could use one currency when they cannot stay in contact, and what Rldcoin has tested on Earth.",
   ],
   rld: [
     "RLD & issuance",
-    `Explore the V5 research budget of ${BUDGET}, zero initial allocation and the difference between open slots and certified Mint rewards.`,
+    `Explore the issuance budget of ${BUDGET}, zero initial allocation and the difference between open slots and certified Mint rewards.`,
   ],
   "how-it-works": [
     "How payments work",
@@ -105,23 +106,23 @@ export const pages = {
   ],
   "you-need-to-know": [
     "Safety & limits",
-    "Understand what V5 verifies, what to keep when testing a wallet, and why missing history leaves a balance unconfirmed.",
+    "Understand what the software verifies, what to keep when testing a wallet, and why missing history leaves a balance unconfirmed.",
   ],
   developers: [
     "Develop Rldcoin",
-    "Build native V5, set up an isolated research domain and verify local payments against recorded checkpoints.",
+    "Build Rldcoin, set up an isolated research domain and verify local payments against recorded checkpoints.",
   ],
   network: [
-    "V5 network status",
-    "Explore the native V5 research build, validator handoffs, the single-host recovery trial and remaining work before mainnet.",
+    "Network status",
+    "See how one local ledger recorded 30 payments and two validator handoffs. Review the scope and limits of single-host recovery tests.",
   ],
   resources: [
     "Documents & source",
-    "Read the V5 technical overview and find the source code, research client, lab instructions and settlement checks.",
+    "Read the white paper and find the source code, research client, lab instructions and settlement checks.",
   ],
   faq: [
     "Frequently asked questions",
-    "Answers about the V5 research build, RLD issuance, wallets, payments and communication delays.",
+    "Answers about the research network, RLD issuance, wallets, payments and communication delays.",
   ],
   privacy: [
     "Privacy",
@@ -140,10 +141,10 @@ export const faqs = [
   ],
   [
     "Is there a mainnet or token sale?",
-    "No. V5 runs in isolated research domains. Test balances have no monetary value and will never convert into mainnet funds. This site offers no sale, exchange or wallet connection.",
+    "No. Rldcoin runs in isolated research domains. Test balances have no monetary value and will never convert into mainnet funds. This site offers no sale, exchange or wallet connection.",
   ],
   [
-    "What is the V5 issuance budget?",
+    "How much RLD can be issued?",
     `The lifetime budget is ${BUDGET}. Each RLD contains 10²⁴ atomic units. The ledger starts at zero, with no founder, investor, treasury or validator allocation.`,
   ],
   [
@@ -156,22 +157,22 @@ export const faqs = [
   ],
   [
     "Why can a balance be unconfirmed?",
-    "V5 needs the public key inventory for each committee and all earlier ledger segments to verify a balance. If those records are missing, the balance is unknown. Keep the data and restore the matching history before checking again.",
+    "The verifier needs the public key inventory for each committee and all earlier ledger segments to verify a balance. If those records are missing, the balance is unknown. Keep the data and restore the matching history before checking again.",
   ],
   [
     "Can I import an earlier wallet?",
-    "V5 needs a fresh research domain and new keys. It cannot import V4 wallets, balances, signed transactions or checkpoints. Keep older files in a separate directory.",
+    "Start a fresh research domain with new keys. The software cannot import wallets, balances, signed transactions or checkpoints from the previous protocol. Keep older files in a separate directory.",
   ],
   [
     "Does the ledger stop at 65,536 steps?",
     "A committee has 65,536 signing positions. The final position is reserved for a handoff, which can happen earlier. Once the outgoing and incoming committees approve the change and the old committee records it, the ledger continues at the next height. A missing handoff pauses progress.",
   ],
   [
-    "Can V5 verify the ledger from a single short proof?",
+    "Can a single short proof establish a balance?",
     "No. A verifier replays the history in segments of up to 16 steps. Compact proofs for selected two-domain examples remain a separate experiment.",
   ],
   [
-    "Where does V5 use post-quantum signatures?",
+    "Where does Rldcoin use post-quantum signatures?",
     "Wallets, admission records, consensus votes and node messages use ML-DSA-65. Connections combine TLS 1.3, hybrid key exchange and a pinned certificate. The complete system still needs independent review.",
   ],
   [
@@ -180,10 +181,14 @@ export const faqs = [
   ],
   [
     "Can a payment cross between domains today?",
-    "The project has tested fixed examples separately. The native V5 ledger handles local payments only. No operational interstellar route exists.",
+    "The project has tested fixed examples separately. The native ledger handles payments within one domain. No operational interstellar route exists.",
+  ],
+  [
+    "How far did the payment trial go?",
+    "A miner earned 1 research RLD from an empty ledger. Three wallets then made 30 payments in total. After two changes of validators and a restart, four validators and one observer agreed on the balances. All five processes ran on one machine.",
   ],
   [
     "Where can I check a result?",
-    "The network page links to the reviewed protocol revision. The developer guide distinguishes connection checks, synthetic payment tests and the evidence required to verify a mined reward and two payments.",
+    "The network page summarizes the lab results and links to the reviewed source. The developer guide explains how to check a mined reward, follow payments and replay the ledger across a change of validators.",
   ],
 ] as const;

@@ -2,21 +2,19 @@
 
 import Image from "next/image";
 import { useId, useRef, useState } from "react";
-import { Expand, X, ZoomIn, ZoomOut } from "lucide-react";
+import { Maximize2, X, ZoomIn, ZoomOut } from "lucide-react";
 import styles from "./diagrams.module.css";
 
 const titles: Record<string, string> = {
-  "authority-transfer": "Transfer of spend authority",
-  "issuance-strands": "A conserved issuance budget",
+  "slot-schedule": "Issuance across roots",
+  "committee-handoff": "Validator committee handoff",
 };
 
 export function TechnicalFigure({
   name,
-  height,
   caption,
 }: {
   name: string;
-  height: number;
   caption: string;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -25,6 +23,7 @@ export function TechnicalFigure({
     number = caption.match(/^Figure (\d+)\./)?.[1] ?? "";
   const title = titles[name],
     src = `/diagrams/${name}.svg`;
+  if (!title) throw new Error(`Unknown white paper figure: ${name}`);
   return (
     <figure className={styles.technicalFrame}>
       <div className={styles.technicalHeader}>
@@ -40,15 +39,9 @@ export function TechnicalFigure({
           dialog.current?.showModal();
         }}
       >
-        <Image
-          src={src}
-          alt={caption}
-          width={470}
-          height={height}
-          unoptimized
-        />
+        <Image src={src} alt={caption} width={470} height={172} unoptimized />
         <span className={styles.expandMark}>
-          <Expand size={15} aria-hidden="true" />
+          <Maximize2 size={15} aria-hidden="true" />
         </span>
       </button>
       <figcaption>
@@ -70,7 +63,9 @@ export function TechnicalFigure({
             <span className={styles.overline}>
               FIGURE {number.padStart(2, "0")} / SVG
             </span>
-            <h2 id={`${id}-title`}>{title}</h2>
+            <strong id={`${id}-title`} className="whitepaper-figure-title">
+              {title}
+            </strong>
           </div>
           <div className={styles.zoomControls}>
             <button
@@ -104,8 +99,12 @@ export function TechnicalFigure({
             src={src}
             alt={caption}
             width={470}
-            height={height}
-            style={{ width: `${zoom * 100}%`, height: "auto" }}
+            height={172}
+            style={{
+              width: `${zoom * 100}%`,
+              minWidth: `${660 * zoom}px`,
+              height: "auto",
+            }}
             unoptimized
           />
         </div>

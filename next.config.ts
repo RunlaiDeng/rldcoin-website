@@ -23,18 +23,19 @@ const config: NextConfig = {
       { source: "/applications", destination: "/about", permanent: true },
       { source: "/roadmap", destination: "/network", permanent: true },
       { source: "/research", destination: "/resources", permanent: true },
+      {
+        source: "/documents/rldcoin-v5-overview.pdf",
+        destination: "/documents/rldcoin-overview.pdf",
+        permanent: true,
+      },
     ];
   },
   async headers() {
     return [
-      ...[
-        "/whitepaper/2026-10-20",
-        "/documents/rldcoin-whitepaper(.*)",
-        "/diagrams/(.*)",
-      ].map((source) => ({
-        source,
+      {
+        source: "/whitepaper/2026-10-20",
         headers: [{ key: "X-Robots-Tag", value: "noindex" }],
-      })),
+      },
       {
         source: "/(.*)",
         headers: [

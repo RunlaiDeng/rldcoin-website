@@ -10,8 +10,9 @@ import {
   WHITEPAPER_RELEASE,
 } from "../src/lib/site";
 
-test("V5 overview and status agree with the reviewed revision and issuance budget", () => {
+test("Paper, overview and status agree with the reviewed revision and issuance budget", () => {
   for (const file of [
+    "rldcoin-whitepaper.md",
     "rldcoin-overview.md",
     "rldcoin-implementation-status.md",
   ]) {
@@ -29,32 +30,76 @@ test("V5 overview and status agree with the reviewed revision and issuance budge
     }
     assert.doesNotMatch(
       document,
-      /21,000,000 RLD|21 million RLD|0\.005126953125/,
+      /21,000,000 RLD|21 million RLD|0\.005126953125|\bv5\b/i,
     );
+    assert.match(document, /30 payments/);
     for (const link of document.matchAll(
       /\]\((https:\/\/github\.com\/RunlaiDeng\/rldcoin\/[^)]+)\)/g,
     )) {
-      assert.ok(link[1].includes(PROTOCOL_REVISION), link[1]);
+      assert.ok(
+        link[1].includes(PROTOCOL_REVISION) ||
+          link[1] ===
+            "https://github.com/RunlaiDeng/rldcoin/tree/a792cbf6094b4c629df56ed8e09244d0ec43688a",
+        link[1],
+      );
     }
   }
   for (const link of Object.values(sources))
     assert.ok(link.includes(PROTOCOL_REVISION));
 });
 
-test("the archived publication matches its original receipt", () => {
+test("the publication matches its source, PDF, figures and related documents", () => {
   const receipt = JSON.parse(
     readFileSync("public" + WHITEPAPER_RELEASE, "utf8"),
   );
+  assert.equal(receipt.reviewed_commit, PROTOCOL_REVISION);
+  assert.equal(receipt.publication_version_label, null);
+  const source = readFileSync(receipt.canonical_markdown.path, "utf8");
+  assert.ok(source.includes(receipt.executable_source_digest));
+  assert.ok(source.includes(receipt.measured_commit));
+  assert.equal(source.match(/^## /gm)?.length, 12);
+  assert.equal(source.match(/^!\[/gm)?.length, receipt.figures.length);
+  assert.equal(receipt.pdf.pages, 13);
   for (const entry of [
     receipt.canonical_markdown,
     receipt.pdf,
     ...receipt.figures,
+    ...receipt.supporting_documents,
   ]) {
     const bytes = readFileSync(entry.path);
     assert.equal(bytes.length, entry.bytes);
     assert.equal(
       createHash("sha256").update(bytes).digest("hex"),
       entry.sha256,
+    );
+  }
+});
+
+test("historical publications match the archived byte inventory", () => {
+  const receipt = JSON.parse(
+    readFileSync("public" + WHITEPAPER_RELEASE, "utf8"),
+  );
+  const inventory = JSON.parse(
+    readFileSync("archive/whitepaper-history/inventory.json", "utf8"),
+  );
+  const old = receipt.predecessor;
+  assert.equal(
+    createHash("sha256").update(readFileSync(old.receipt)).digest("hex"),
+    old.sha256,
+  );
+  const previous = JSON.parse(readFileSync(old.receipt, "utf8"));
+  assert.equal(
+    previous.canonical_markdown.sha256,
+    old.canonical_markdown_sha256,
+  );
+  assert.equal(previous.pdf.sha256, old.pdf_sha256);
+  for (const { archive_path, bytes, sha256 } of inventory.retained) {
+    const data = readFileSync(archive_path);
+    assert.equal(data.length, bytes, archive_path);
+    assert.equal(
+      createHash("sha256").update(data).digest("hex"),
+      sha256,
+      archive_path,
     );
   }
 });

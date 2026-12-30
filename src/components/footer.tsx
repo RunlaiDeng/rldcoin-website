@@ -3,7 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import { Logo } from "./ui";
 import {
   REPOSITORY,
-  OVERVIEW_PDF,
+  WHITEPAPER_PDF,
   WEBSITE_REPOSITORY,
   CONTENT_REVIEW_DATE,
 } from "@/lib/site";
@@ -23,10 +23,10 @@ const columns = [
   [
     "Read",
     [
-      ["V5 technical overview", "/whitepaper"],
-      ["Download V5 PDF", OVERVIEW_PDF],
+      ["White paper", "/whitepaper"],
+      ["White paper PDF", WHITEPAPER_PDF],
       ["Documents & source", "/resources"],
-      ["V5 status", "/network"],
+      ["Network status", "/network"],
     ],
   ],
   [
@@ -72,7 +72,7 @@ export function Footer() {
           </div>
         </div>
         <div className="footer-stage">
-          <p>V5 research only · No mainnet · Reviewed {CONTENT_REVIEW_DATE}.</p>
+          <p>Research only · No mainnet · Reviewed {CONTENT_REVIEW_DATE}.</p>
           <Link href="/network">
             Research limits <ArrowUpRight size={14} aria-hidden="true" />
           </Link>

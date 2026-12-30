@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { openedSlots, SUPPLY_CAP } from "../src/lib/issuance";
 
-test("slot openings match the V5 schedule before each anniversary", () => {
+test("slot openings match the issuance schedule before each anniversary", () => {
   assert.equal(SUPPLY_CAP, 4_096_000_000);
   assert.equal(openedSlots(0), 0);
   assert.equal(openedSlots(1), 31_536_000);
