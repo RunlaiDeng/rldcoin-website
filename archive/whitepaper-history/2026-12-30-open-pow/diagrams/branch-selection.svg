@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="470" height="172" preserveAspectRatio="xMinYMin meet" viewBox="0 0 470 172" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>Choosing a branch by cumulative work</title>
+	<desc>Two branches share one parent. Branch A adds eight units of work. Branch B adds twelve, so the node selects B3.</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="470" height="172"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-172)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="470" height="172" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="8" y="155" style="font-family: Helvetica, Arial, sans-serif; font-weight: bold; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,310) scale(1,-1)">COMPETING HISTORIES</text>
+			<text x="341.084" y="155" style="font-family: Helvetica, Arial, sans-serif; font-size: 9.5px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,310) scale(1,-1)">Equal difficulty of 4 per block</text>
+			<path d="M 8,144 L 462,144 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<path d="M 82,80 L 130,107 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1; stroke-dasharray: 3, 3;"/>
+			<path d="M 130,107 L 213,107 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 0.8; stroke-dasharray: 3, 3;"/>
+			<circle cx="130" cy="107" r="13" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="123.61" y="103.5" style="font-family: Helvetica, Arial, sans-serif; font-weight: bold; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,207) scale(1,-1)">A1</text>
+			<circle cx="213" cy="107" r="13" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="206.61" y="103.5" style="font-family: Helvetica, Arial, sans-serif; font-weight: bold; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,207) scale(1,-1)">A2</text>
+			<path d="M 82,80 L 130,54 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 130,54 L 296,54 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<circle cx="130" cy="54" r="13" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="123.61" y="50.5" style="font-family: Helvetica, Arial, sans-serif; font-weight: bold; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,101) scale(1,-1)">B1</text>
+			<circle cx="213" cy="54" r="13" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="206.61" y="50.5" style="font-family: Helvetica, Arial, sans-serif; font-weight: bold; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,101) scale(1,-1)">B2</text>
+			<circle cx="296" cy="54" r="13" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="289.61" y="50.5" style="font-family: Helvetica, Arial, sans-serif; font-weight: bold; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,101) scale(1,-1)">B3</text>
+			<rect x="10" y="66" width="72" height="28" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="30.439999999999998" y="77" style="font-family: Helvetica, Arial, sans-serif; font-weight: bold; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,154) scale(1,-1)">Parent</text>
+			<text x="350" y="104" style="font-family: Helvetica, Arial, sans-serif; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,208) scale(1,-1)">+ 8 work</text>
+			<text x="350" y="51" style="font-family: Helvetica, Arial, sans-serif; font-weight: bold; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,102) scale(1,-1)">+ 12 work</text>
+			<path d="M 8,30 L 462,30 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<text x="70.51500000000001" y="11" style="font-family: Helvetica, Arial, sans-serif; font-weight: bold; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,22) scale(1,-1)">The node selects B3. A payment found only in A2 loses confirmation.</text>
+		</g>
+	</g>
+</svg>

@@ -13,7 +13,7 @@ const columns = [
     "Learn",
     [
       ["About Rldcoin", "/about"],
-      ["How it works", "/how-it-works"],
+      ["On-chain transfers", "/how-it-works"],
       ["RLD & issuance", "/rld"],
       ["Nodes & relays", "/node-network"],
       ["Safety & limits", "/you-need-to-know"],
@@ -51,9 +51,9 @@ export function Footer() {
               <Logo />
             </Link>
             <p>
-              Open proof of work.
+              A digital mine and mint.
               <br />
-              Interstellar payment research.
+              Open to independent verification.
             </p>
           </div>
           <div className="footer-columns">

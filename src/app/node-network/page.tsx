@@ -7,7 +7,7 @@ import { pageMetadata, sources } from "@/lib/site";
 
 export const metadata = pageMetadata(
   "Nodes & relays",
-  "See how open proof-of-work nodes find peers, verify an offline history and compare branches. Explore a possible future route between distant networks.",
+  "Compare proof-of-work branches, learn what one complete archive can restore and see why relaying a history cannot move RLD between networks.",
   "/node-network",
 );
 
@@ -16,13 +16,13 @@ export default function NodeNetwork() {
     <>
       <PageHero
         eyebrow="Nodes & relays"
-        title="How a node catches up"
-        description="A node can ask peers for missing blocks or replay a file carried across a gap in connectivity. Either way, it checks the history itself and selects the valid branch with the most cumulative work."
+        title="How nodes verify a history"
+        description="A node can ask peers for missing blocks or replay a file offline. It checks the work, issuance and transfers in each block, then selects the valid branch with the most cumulative work."
       >
         <div className="guide-next-links">
           <Button href="#offline-history">Compare two histories</Button>
-          <Button href="#relay-atlas" secondary>
-            Explore future relays
+          <Button href="#full-archive" secondary>
+            Recover from one archive
           </Button>
         </div>
       </PageHero>
@@ -50,7 +50,7 @@ export default function NodeNetwork() {
           <TextLink href={sources.peer}>Read the peer implementation</TextLink>
           <h2>Carrying history offline</h2>
           <p>
-            With the local node stopped, an operator can export its selected
+            With an unpruned node stopped, an operator can export its selected
             branch. The <code>rld-open-pow-branch-v1</code> archive starts with
             the format, network ID, height and tip ID. Each following line holds
             one block, beginning at height 1.
@@ -64,16 +64,41 @@ export default function NodeNetwork() {
           <TextLink href={sources.archive}>
             Inspect archive verification
           </TextLink>
+          <h2 id="full-archive">Recovery from a single archive</h2>
+          <p>
+            The newer <a href={sources.build}>source build</a> can back up every
+            branch that an unpruned node has stored. Even with no peers left, a
+            new node can replay all stored blocks from that database or its
+            portable backup. It checks the work, recalculates balances and
+            selects the winning branch again. This feature is separate from the
+            single-branch export in the downloadable client.
+          </p>
+          <p>
+            Compact storage preserves the original transaction signatures. With
+            intact headers, checksums and parity, the client can repair one
+            damaged logical page per stripe of data. Missing records or more
+            extensive damage can prevent recovery. Keep a separate backup on
+            another device.
+          </p>
+          <p>
+            An archive cannot supply blocks it never received or prove it was up
+            to date when it lost contact. Wallet secrets and pending transfers
+            are outside the backup.
+          </p>
+          <TextLink href="/developers#full-recovery">
+            Practice offline recovery
+          </TextLink>
         </div>
       </section>
       <section className="section" id="relay-atlas">
         <div className="container">
           <NodeMeshExplorer />
-          <Note title="What remains open">
-            Today an archive can move history between nodes on the same network.
-            A payment between independent ledgers would also need rules to
-            prevent the same funds from being spent on both sides. Rldcoin has
-            no operational cross-domain payment route.
+          <Note title="Future application research">
+            A relay could carry a message between distant communities. Rldcoin
+            currently accepts histories only from the same network. A separate
+            interstellar payment system would need verifiable rules preventing
+            the same funds from being spent on both ledgers, even after a branch
+            changes. No such route is operating today.
           </Note>
           <div className="guide-next-links">
             <Button href="/how-it-works#payment-states">

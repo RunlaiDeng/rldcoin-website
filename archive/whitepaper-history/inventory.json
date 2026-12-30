@@ -252,6 +252,54 @@
       "archive_path": "archive/whitepaper-history/diagrams/slot-schedule-2026-12-30-committee.svg",
       "bytes": 5728,
       "sha256": "aad60c34f621d8e0ce4183bbda093dfb030e2fc14e3cc9d5dc35dca0e008c7e4"
+    },
+    {
+      "previous_public_path": "/diagrams/branch-selection.svg",
+      "archive_path": "archive/whitepaper-history/2026-12-30-open-pow/diagrams/branch-selection.svg",
+      "bytes": 4813,
+      "sha256": "e3f954a0173d03b5f8049eb32f2acd5bf3c484cab1a657fbf4d0a95f81975770"
+    },
+    {
+      "previous_public_path": "/diagrams/slot-schedule.svg",
+      "archive_path": "archive/whitepaper-history/2026-12-30-open-pow/diagrams/slot-schedule.svg",
+      "bytes": 4926,
+      "sha256": "8493d2fdb3d783ef1e4586d4dfe267b418552b01334d9379810df50fc2568025"
+    },
+    {
+      "previous_public_path": "/documents/rldcoin-implementation-status.md",
+      "archive_path": "archive/whitepaper-history/2026-12-30-open-pow/documents/rldcoin-implementation-status.md",
+      "bytes": 6225,
+      "sha256": "2551a2243cef44c82d3520d9bf17cddcb150846b849cbe61a0027484f7fe55ce"
+    },
+    {
+      "previous_public_path": "/documents/rldcoin-overview.md",
+      "archive_path": "archive/whitepaper-history/2026-12-30-open-pow/documents/rldcoin-overview.md",
+      "bytes": 1994,
+      "sha256": "0baa648646f201b06972f6b45d5a5423c5a71c81084a20528110ed025c0e0eb3"
+    },
+    {
+      "previous_public_path": "/documents/rldcoin-overview.pdf",
+      "archive_path": "archive/whitepaper-history/2026-12-30-open-pow/documents/rldcoin-overview.pdf",
+      "bytes": 22319,
+      "sha256": "13aafd7687452cc0c46c9764d94fbc818a211d4a7c75c85bd6123cbacbab08b1"
+    },
+    {
+      "previous_public_path": "/documents/rldcoin-whitepaper-release-open-pow.json",
+      "archive_path": "archive/whitepaper-history/2026-12-30-open-pow/documents/rldcoin-whitepaper-release-open-pow.json",
+      "bytes": 3058,
+      "sha256": "def3fd3e7ec897fd5dede60102dbc77be7ae3a8427fdec56e8c5a7d4093e899a"
+    },
+    {
+      "previous_public_path": "/documents/rldcoin-whitepaper.md",
+      "archive_path": "archive/whitepaper-history/2026-12-30-open-pow/documents/rldcoin-whitepaper.md",
+      "bytes": 24017,
+      "sha256": "e463721ea4668d2f045ae6087520911e8896538a5b651624dba8c7ee460836d8"
+    },
+    {
+      "previous_public_path": "/documents/rldcoin-whitepaper.pdf",
+      "archive_path": "archive/whitepaper-history/2026-12-30-open-pow/documents/rldcoin-whitepaper.pdf",
+      "bytes": 95235,
+      "sha256": "5f20513152a8246334a10de0007b72d13a00b0918334106267f118a291ec1bcd"
     }
   ]
 }

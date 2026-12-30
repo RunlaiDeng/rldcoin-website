@@ -11,7 +11,7 @@ import {
 
 export const metadata = pageMetadata(
   "White paper",
-  "Read how Rldcoin nodes verify proof of work, issue rewards, resolve competing histories and check a signed payment. Download the full paper and figures.",
+  "Read the Rldcoin white paper on open mining, limited issuance, signed transfers, recovery from one archive and the scope of future payment applications.",
   "/whitepaper",
 );
 
@@ -179,6 +179,12 @@ export default function Whitepaper() {
             <PaperBlock key={index} block={block} />
           ))}
           <aside className="whitepaper-history">
+            <a
+              href={`${WEBSITE_REPOSITORY}/blob/a4004d85ff77dde46189c830e103b4953b83d671/public/documents/rldcoin-whitepaper.pdf`}
+            >
+              Earlier paper · Open Proof-of-Work Payments
+            </a>
+            <br />
             <a
               href={`${WEBSITE_REPOSITORY}/blob/a7d7c32a23fa3e3084de58d6d75db5eefc5a0702/public/documents/rldcoin-whitepaper.pdf`}
             >

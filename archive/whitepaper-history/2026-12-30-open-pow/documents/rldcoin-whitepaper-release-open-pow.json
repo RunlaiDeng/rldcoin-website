@@ -1,0 +1,66 @@
+{
+  "format": "RLDCOIN-WHITEPAPER-RESEARCH-REVISION-RECORD",
+  "status": "RESEARCH_PUBLICATION",
+  "document_date": "2026-12-30",
+  "publication_version_label": null,
+  "title": "Rldcoin: Open Proof-of-Work Payments",
+  "author": "Runlai Deng",
+  "reader": "https://rldcoin.com/whitepaper",
+  "artifact_repository": "https://github.com/RunlaiDeng/rldcoin-website",
+  "protocol_repository": "https://github.com/RunlaiDeng/rldcoin",
+  "protocol_markdown_path": "spec/OPEN_POW.md",
+  "reviewed_commit": "e9510af1ce155a34cb9f7ba550cf5bd3bd2a76f8",
+  "measured_commit": "e9510af1ce155a34cb9f7ba550cf5bd3bd2a76f8",
+  "ci_run": "https://github.com/RunlaiDeng/rldcoin/actions/runs/52808498258",
+  "network_id": "85faf483a864762b553692f2d6ab8f08dcbddbb9eb6f23d882552945d0f3e0eb",
+  "canonical_markdown": {
+    "path": "public/documents/rldcoin-whitepaper.md",
+    "bytes": 24017,
+    "sha256": "e463721ea4668d2f045ae6087520911e8896538a5b651624dba8c7ee460836d8"
+  },
+  "pdf": {
+    "path": "public/documents/rldcoin-whitepaper.pdf",
+    "bytes": 95235,
+    "sha256": "5f20513152a8246334a10de0007b72d13a00b0918334106267f118a291ec1bcd",
+    "pages": 13
+  },
+  "figures": [
+    {
+      "path": "public/diagrams/slot-schedule.svg",
+      "bytes": 4926,
+      "sha256": "8493d2fdb3d783ef1e4586d4dfe267b418552b01334d9379810df50fc2568025"
+    },
+    {
+      "path": "public/diagrams/branch-selection.svg",
+      "bytes": 4813,
+      "sha256": "e3f954a0173d03b5f8049eb32f2acd5bf3c484cab1a657fbf4d0a95f81975770"
+    }
+  ],
+  "supporting_documents": [
+    {
+      "path": "public/documents/rldcoin-overview.md",
+      "bytes": 1994,
+      "sha256": "0baa648646f201b06972f6b45d5a5423c5a71c81084a20528110ed025c0e0eb3"
+    },
+    {
+      "path": "public/documents/rldcoin-overview.pdf",
+      "bytes": 22319,
+      "sha256": "13aafd7687452cc0c46c9764d94fbc818a211d4a7c75c85bd6123cbacbab08b1",
+      "pages": 1
+    },
+    {
+      "path": "public/documents/rldcoin-implementation-status.md",
+      "bytes": 6225,
+      "sha256": "2551a2243cef44c82d3520d9bf17cddcb150846b849cbe61a0027484f7fe55ce"
+    }
+  ],
+  "predecessor": {
+    "receipt": "archive/whitepaper-history/documents/rldcoin-whitepaper-release-2026-12-30.json",
+    "sha256": "dd3bf41dcaa5ab6116807d4b2ed05bfd857d86e7c66f617b5710d1bdf26323d2",
+    "canonical_markdown_sha256": "8cc388b20aeccd38be98d0828aa8421759064bfee8229054e5d7531df9a72b8f",
+    "pdf_sha256": "a47e46d7272cc90f20dd1dffc007d3d7ad0c444d7c5e1621027db861df65f515",
+    "protocol_markdown_path": "legacy/committee/spec/WHITEPAPER.md"
+  },
+  "scope": "This website publication describes the open proof-of-work research implementation. The protocol specification is a reference. The canonical Markdown, PDF and figures are maintained in the website repository. All three x64 jobs passed in the linked GitHub Actions run.",
+  "limitations": "The automated process trial used a separate development network with reduced work costs on each host. No independent audit, mainnet launch, cross-network settlement or guarantee of future participation is claimed."
+}

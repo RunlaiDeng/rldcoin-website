@@ -20,7 +20,7 @@ const dmSans = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   title: {
-    default: "Rldcoin — Open mining and peer-to-peer payments",
+    default: "Rldcoin — A digital mine and mint",
     template: "%s | Rldcoin",
   },
   description: INTRO,

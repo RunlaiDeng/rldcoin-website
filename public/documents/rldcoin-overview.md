@@ -1,25 +1,25 @@
 # Rldcoin technical overview
 
-30 December 2026 · Open proof-of-work research network
+30 December 2026 · A digital mine and mint
 
-Anyone can run a node, verify payments or mine to a public address. No mainnet has launched. The balances used in these experiments have no monetary value.
+Anyone can mine RLD. Every full node checks what each block may issue and who can spend it. No mainnet has launched. Test balances have no monetary value.
 
-## A ledger anyone can check
+## Open mining and limited issuance
 
-The network starts with empty accounts. Each node checks work, payment signatures and the resulting balances. It selects the valid branch with the most cumulative work. An equal total goes to the smaller tip identifier. A later branch can reverse an earlier confirmation.
+The ledger starts empty. A slot opens each second until all 4,096,000,000 slots are open. A block issues 1 RLD if a slot is available and zero otherwise. Unused slots carry forward. At ten seconds per block, reaching the 4,096,000,000 RLD cap would take about 1,298 years.
 
-## When new RLD enters circulation
+## Where the fees go
 
-One slot opens per second. Each block can use one available slot to issue 1 RLD. The limit is 4,096,000,000 RLD. At ten seconds per block it would take about 1,298 years to use them all. Fees go to the block miner and remain available as an incentive after issuance ends.
+Alice mines 1 RLD and signs a 0.25 RLD transfer to Bob using ML-DSA-65. In the [local trial](https://github.com/RunlaiDeng/rldcoin/blob/53ff90af889679ea5487ca0a2b9e775bc4eff420/tools/network_trial.py), the next miner collects her fee of 17 atoms plus 1 new RLD. Total issuance is exactly 2 RLD. A stronger valid branch can reverse these credits.
 
-## A payment from Alice to Bob
+## Independent verification and recovery
 
-Alice signs a transfer of 0.25 RLD with ML-DSA-65. In the [process trial](https://github.com/RunlaiDeng/rldcoin/blob/e9510af1ce155a34cb9f7ba550cf5bd3bd2a76f8/tools/network_trial.py), the miner collects a fee of 17 atoms. After a restart, three nodes agree on all three balances. A competing branch later displaces the payment in the development trial.
+The public work test uses Argon2id with 65,536 KiB of memory. Peers use TLS 1.3 with X25519MLKEM768. A wallet-free node can mine and verify transfers. One complete, readable [archive](https://github.com/RunlaiDeng/rldcoin/blob/53ff90af889679ea5487ca0a2b9e775bc4eff420/spec/ARCHIVE.md) can rebuild all stored branches offline. It cannot recover private keys or unseen blocks.
 
-## Exchanging history after an outage
+## What other programs can do
 
-The default work test uses Argon2id with 65,536 KiB of memory. Peers use TLS 1.3 with X25519MLKEM768 key exchange. A disconnected node can replay a file from its own network and compare the tip with a separate record. It cannot import funds from another network.
+An [independent verifier](https://github.com/RunlaiDeng/rldcoin/blob/53ff90af889679ea5487ca0a2b9e775bc4eff420/spec/OPEN_POW.md#independent-applications) can replay one branch without a database or peers. The result describes that history only. Retail checkout, digital cash, AI agents and interstellar payments are future applications. A file cannot transfer funds between networks.
 
-## Evidence and limits
+## Source and test evidence
 
-All three x64 jobs in [GitHub Actions run 52808498258](https://github.com/RunlaiDeng/rldcoin/actions/runs/52808498258) passed on Linux, Windows and Intel macOS. The trials used local processes on each host. See the [reviewed source](https://github.com/RunlaiDeng/rldcoin/tree/e9510af1ce155a34cb9f7ba550cf5bd3bd2a76f8) and [white paper](https://rldcoin.com/whitepaper) for the rules, exact balances and limits of the evidence.
+The [reviewed source 53ff90af](https://github.com/RunlaiDeng/rldcoin/tree/53ff90af889679ea5487ca0a2b9e775bc4eff420) has its own [test run 52852920966](https://github.com/RunlaiDeng/rldcoin/actions/runs/52852920966). The [downloadable ZIPs](https://rldcoin.com/download) come from [e9510af1](https://github.com/RunlaiDeng/rldcoin/tree/e9510af1ce155a34cb9f7ba550cf5bd3bd2a76f8) and [run 52808498258](https://github.com/RunlaiDeng/rldcoin/actions/runs/52808498258). Build the reviewed source for read-only branch verification and full archive recovery. See the [white paper](https://rldcoin.com/whitepaper) for the evidence and its limits.

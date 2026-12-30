@@ -1,4 +1,4 @@
-# Rldcoin: Open Proof-of-Work Payments
+# Rldcoin: A Digital Mine and Mint
 
 Runlai Deng
 
@@ -6,31 +6,37 @@ dengrunlai@gmail.com · rldcoin.com
 
 30 December 2026
 
-**Abstract.** A payment can appear in a valid block and disappear from the balances a node reports later. This matters on a spacecraft that can exchange records with Earth only at intervals. A receiving node needs to know which history it has checked, how that history earned its place and what could displace it.
+**Abstract.** Rldcoin is an open protocol for issuing and transferring a limited supply of RLD. Anyone can compete to mine a block. Each full node independently calculates the exact subsidy the rules allow. Together these two functions form a digital mine and mint.
 
-Rldcoin is a research implementation of an open proof-of-work ledger. Anyone can run a node, verify payments or mine a block. Each node starts with an empty ledger, checks the history it receives and selects the valid branch with the most cumulative work. The rules limit issuance to 4,096,000,000 RLD. A wallet signs a payment independently of the process that relays or mines it.
+The ledger starts empty. Each accepted block adds either zero or one RLD, up to a lifetime limit of 4,096,000,000 RLD. We follow a miner’s first reward through a signed transfer of 0.25 RLD. The 17 atoms paid in fees change hands without adding to supply. A competing branch shows why confirmations can change.
 
-We follow a transfer of 0.25 RLD through a process interruption, a restart and a competing branch. The transfer costs 17 atoms in the trial. Tracking those atoms shows how a node can distinguish a fee from new issuance. Replaying a branch from a file shows what a disconnected receiver can learn, and what it cannot know about activity elsewhere.
+A single complete archive can preserve the evidence needed to reconstruct balances offline. We describe what that copy proves, what it cannot recover and which decisions future payment applications must make for themselves.
 
-**Research scope.** No mainnet has launched. The test balances have no monetary value. An archive carries history within one network. Payment between independent networks remains an open research problem.
+**Research status.** No mainnet has launched. Test balances have no monetary value. Digital cash and interstellar payments are future applications outside the current protocol.
 
-## 1. A payment during a partition
+## 1. Who can issue RLD?
 
-A ship orders a spare pump from a workshop on its route. The workshop receives a signed payment and sees it included in a local block. During a communications outage, miners elsewhere extend a different branch. The workshop can inspect every record on board and still have no way to tell how much work the other branch has accumulated.
+Imagine two miners who find valid work at the same height. Both would like to collect a reward. A full node first checks each block against its own parent. It then chooses one history. Even when it keeps both blocks on disk, the node never adds the two branches’ rewards together.
 
-### Three different observations
+### The mine is open
 
-**Signed.** The owner authorized a transfer on a specified network. A signature alone says nothing about the current balance. An earlier payment may already have consumed the next spend number on the branch a receiver follows.
+Anyone can propose a block by doing the required computation. A miner selects transfers, names a public reward address and searches for a proof of work. There is no registration, stake or starting balance requirement. The miner’s spending key can remain on a separate machine.
 
-**Included.** A miner chose the payment, and a node checked the block and the state it produced. The receiver can now identify the precise history in which the workshop has a credit. A message saying that a peer accepted a payment for relay carries less information.
+### The mint is a rule
 
-**Still selected.** Subsequent blocks extend that history. As new records arrive, the node compares the cumulative work of valid alternatives. A better branch can change the workshop's balance even if its original records remain entirely valid.
+Each node calculates the number of issuance slots opened by the block timestamp and subtracts the number already used on the parent branch. If any slot remains, the subsidy is one RLD. If none remains, the subsidy is zero. The node verifies the resulting balances even when a miner has supplied valid work.
 
-### What the workshop can decide
+Suppose eleven slots have opened and one has been used. The next valid block must issue exactly one RLD. Nine slots remain unused. A miner cannot claim them all in that block. No founder, operator or software publisher holds an exception to the rule.
 
-The parties can agree to wait for additional work or another contact opportunity before shipping the pump. Each decision trades delay for exposure to a possible change of history. The software supplies the records for that decision. It cannot promise a universal waiting time.
+### The ledger records who can spend
 
-The [research implementation](https://github.com/RunlaiDeng/rldcoin/tree/e9510af1ce155a34cb9f7ba550cf5bd3bd2a76f8) makes the distinction observable in two ways. A node can reconnect to peers and evaluate their branches, or a disconnected operator can import a complete history from a file. Both routes use the same rules for deciding which branch to follow.
+A signed transfer changes account balances. Its fee moves to the miner. Only the subsidy increases the sum of balances on that branch. This gives a reader a direct test of the history, expressed here in atomic units.
+
+```text
+sum(balances after block) = prior issuance + block subsidy
+```
+
+The [mint module](https://github.com/RunlaiDeng/rldcoin/blob/53ff90af889679ea5487ca0a2b9e775bc4eff420/src/mint.rs) enforces this equality as it validates the chain. A shop can build a checkout application around these transfers. It cannot grant itself an extra issuance allowance or turn a copy of the ledger into a second supply of spendable RLD.
 
 ## 2. The network and its participants
 
@@ -45,25 +51,25 @@ The initial ledger has no balances. Its network identifier also serves as the pa
 
 ### One network identifier
 
-The [network definition](https://github.com/RunlaiDeng/rldcoin/blob/e9510af1ce155a34cb9f7ba550cf5bd3bd2a76f8/src/pow.rs) commits to a protocol tag, network name, development flag, start time, work parameters, timing rules, size limits, issuance ceiling and atom scale. A development network has a different identifier even if its name and start time match the public research settings.
+The [network definition](https://github.com/RunlaiDeng/rldcoin/blob/53ff90af889679ea5487ca0a2b9e775bc4eff420/src/pow.rs) commits to a protocol tag, network name, development flag, start time, work parameters, timing rules, size limits, issuance ceiling and atom scale. A development network has a different identifier even if its name and start time match the public research settings.
 
-The default research network starts at Unix second 1798588800. Its identifier is
+The default open-research profile counts issuance slots from Unix second 1798588800. This parameter sets the schedule. It does not establish a launch date. The network ID is
 
 ```text
 85faf483a864762b553692f2d6ab8f08dcbddbb9eb6f23d882552945d0f3e0eb
 ```
 
-A new build can implement the same rules on different hardware. The network identifier contains no compiler version, source digest or operator identity. Matching identifiers are only a starting point. Implementations also need to agree on every transition, including which inputs to reject.
+The reviewed source also offers the open-testnet-1 profile with the --testnet option. Its [genesis ID](https://github.com/RunlaiDeng/rldcoin/blob/53ff90af889679ea5487ca0a2b9e775bc4eff420/spec/OPEN_POW.md#public-profiles-and-upgrade-procedure) differs from open-research. Balances do not migrate between the two. Software for the same network must agree on every state transition, including which inputs to reject.
 
 ### Participation without a roster
 
 A node can verify the ledger without holding RLD or a wallet. A miner needs a public payout address. An operator needs a reachable contact to join an existing group of peers. With no contact, the operator can start in isolation and may later learn of a stronger branch.
 
-The current software gives no administrative account the power to select a history, allocate funds or compel an upgrade.
+Operators can build a [wallet-free node](https://github.com/RunlaiDeng/rldcoin/tree/53ff90af889679ea5487ca0a2b9e775bc4eff420#what-belongs-in-the-base) to mine, check blocks, relay signed transfers and recover records. The optional wallet adds local signing commands. Both builds apply identical issuance and transfer rules.
 
 ## 3. When a slot becomes a balance
 
-A slot is permission for one block to issue one RLD. The limit is **4,096,000,000 RLD**. The account ledger stores integer atoms, with 10²⁴ atoms per RLD. At genesis every balance is zero.
+Each slot allows one block to issue one RLD. An unused slot has no owner or balance. The limit is **4,096,000,000 RLD**. The account ledger stores integer atoms, with 10²⁴ atoms per RLD. At genesis every balance is zero.
 
 ### A schedule and a separate act of issuance
 
@@ -81,7 +87,7 @@ Before T, no slot is open. If previous issuance on this branch is below the open
 
 The last slot opens 4,095,999,999 seconds after the start, about 130 years. At a steady ten seconds per block, using all slots would take about 1,298 years. These estimates use 365.25 days per year. Actual issuance follows the timestamps and blocks of the selected branch.
 
-After the limit, miners can still collect fees. The [subsidy rule](https://github.com/RunlaiDeng/rldcoin/blob/e9510af1ce155a34cb9f7ba550cf5bd3bd2a76f8/src/pow.rs) makes no promise about demand for transactions or the income required to keep mining.
+After the limit, miners can still collect fees. The [subsidy rule](https://github.com/RunlaiDeng/rldcoin/blob/53ff90af889679ea5487ca0a2b9e775bc4eff420/src/mint.rs) makes no promise about demand for transactions or the income required to keep mining.
 
 ## 4. Proof of work and block validity
 
@@ -103,10 +109,10 @@ Difficulty starts at 64 and stays a power of two between 1 and 2^48. A block add
 | --- | --- |
 | Lineage | Match the network, direct parent and next height. Derive the required difficulty from the parent. |
 | Time | Require a timestamp at least as large as the parent's and at most 30 seconds ahead of the local clock at admission. |
-| Size | Allow up to 32 payments and a compact JSON encoding of at most 400 KiB. |
+| Size | Enforce both limits. Open-research allows 32 transfers and 400 KiB of compact JSON per block. Open-testnet-1 allows 64 transfers and 800 KiB. |
 | Execution | Verify the work and each authorized debit. Recompute the payout, issuance, account total and final state digest. |
 
-The [block verifier](https://github.com/RunlaiDeng/rldcoin/blob/e9510af1ce155a34cb9f7ba550cf5bd3bd2a76f8/src/pow.rs) derives the next difficulty only after these checks. A clock that is behind can delay admission of a block. Once admitted, the block timestamp drives its issuance calculation.
+The [block verifier](https://github.com/RunlaiDeng/rldcoin/blob/53ff90af889679ea5487ca0a2b9e775bc4eff420/src/pow.rs) derives the next difficulty only after these checks. A clock that is behind can delay admission of a block. Once admitted, the block timestamp drives its issuance calculation.
 
 ## 5. Which history counts
 
@@ -118,15 +124,15 @@ A node can hold several valid branches. It follows the tip with the greatest sum
 
 Each branch adjusts its own difficulty every 32 blocks. The reference span is 310 seconds across 31 intervals. If the elapsed time is below 232 seconds, the next difficulty doubles. Above 465 seconds it halves. Otherwise it stays unchanged. Both changes stop at the allowed bounds.
 
-As a result, fewer blocks at a higher difficulty can outweigh more blocks at a lower difficulty. A height alone cannot establish which account history a node should use.
+Fewer blocks at a higher difficulty can outweigh more blocks at a lower difficulty. A height alone cannot establish which history to use. Confirmation is probabilistic. Even after several confirmations, a node may discover a stronger branch that omits the transfer.
 
 ### What happens to a displaced payment
 
-The [branch manager](https://github.com/RunlaiDeng/rldcoin/blob/e9510af1ce155a34cb9f7ba550cf5bd3bd2a76f8/src/chain.rs) rolls back the losing account changes and applies the winning ones. It rechecks displaced payments and their dependencies before previously pending entries. A valid payment can return to the queue. A payment with no remaining funding cannot. Operators should retain signed copies because the queue holds at most 1,024 payments.
+The [branch manager](https://github.com/RunlaiDeng/rldcoin/blob/53ff90af889679ea5487ca0a2b9e775bc4eff420/src/chain.rs) rolls back the losing account changes and applies the winning ones. It rechecks displaced payments and their dependencies before previously pending entries. A valid payment can return to the queue. A payment with no remaining funding cannot. Operators should retain signed copies because the queue holds at most 1,024 payments.
 
-## 6. Signing and paying
+## 6. Ownership and signed transfers
 
-A wallet creates a local ML-DSA-65 key pair. Its address is a domain-separated SHA-256 commitment to the full verification key. The payment carries that public key and a signature. The recipient can check that the key matches the sender address and that the signature covers the exact instruction.
+A wallet creates a local ML-DSA-65 key pair for post-quantum signatures. Its address is a domain-separated SHA-256 commitment to the full verification key. The payment carries that public key and a signature. The recipient can check that the key matches the sender address and that the signature covers the exact instruction.
 
 ### The instruction the owner approves
 
@@ -136,17 +142,17 @@ A transfer needs a distinct recipient, a positive amount and a fee of at least o
 
 ### Keeping custody separate
 
-The [wallet implementation](https://github.com/RunlaiDeng/rldcoin/blob/e9510af1ce155a34cb9f7ba550cf5bd3bd2a76f8/src/wallet.rs) encrypts a fresh seed with XChaCha20-Poly1305. Argon2id derives the encryption key from the password and a random salt. A public address is sufficient to direct mining proceeds. The mining process has no need for the seed or password.
+The [wallet implementation](https://github.com/RunlaiDeng/rldcoin/blob/53ff90af889679ea5487ca0a2b9e775bc4eff420/src/wallet.rs) encrypts a fresh seed with XChaCha20-Poly1305. Argon2id derives the encryption key from the password and a random salt. A public address is sufficient to direct mining proceeds. The mining process has no need for the seed or password.
 
-The owner can sign on a disconnected machine and carry the signed instruction to a connected node. The network and spend number still matter when the recipient submits it. A change of branch can leave a previously prepared payment unfunded or out of sequence.
+An owner can sign offline and carry the instruction to a connected node. Another spend may already have used that sequence number. A change of branch can also remove the funds. A recipient needs evidence of inclusion on the selected branch before treating the amount as a confirmed balance. A signature alone cannot provide offline cash settlement.
 
 ### Recovery responsibilities
 
-Keep the encrypted wallet and its passphrase recoverable independently of the node's chain directory. A public history can reconstruct balances. It cannot recreate a spending secret. The [payment checks](https://github.com/RunlaiDeng/rldcoin/blob/e9510af1ce155a34cb9f7ba550cf5bd3bd2a76f8/src/payment.rs) contain no operator override or administrative password reset.
+Keep the encrypted wallet and its passphrase recoverable independently of the node's chain directory. A public history can reconstruct balances. It cannot recreate a spending secret. The [payment checks](https://github.com/RunlaiDeng/rldcoin/blob/53ff90af889679ea5487ca0a2b9e775bc4eff420/src/payment.rs) contain no operator override or administrative password reset.
 
 ## 7. Following a quarter of one RLD
 
-The [process trial](https://github.com/RunlaiDeng/rldcoin/blob/e9510af1ce155a34cb9f7ba550cf5bd3bd2a76f8/tools/network_trial.py) creates three disposable wallets. Alice receives the subsidy for the first block. She signs her first payment to Bob for 0.25 RLD, with a fee of 17 atoms. A third address receives the payout for the second block.
+The [process trial](https://github.com/RunlaiDeng/rldcoin/blob/53ff90af889679ea5487ca0a2b9e775bc4eff420/tools/network_trial.py) creates three disposable wallets. Alice receives the subsidy for the first block. She signs her first payment to Bob for 0.25 RLD, with a fee of 17 atoms. A third address receives the payout for the second block.
 
 ### Balances in atoms
 
@@ -169,71 +175,76 @@ All three nodes must agree on the second block's identifier and the balances abo
 
 In the development trial a fourth process supplies a competing history. The original funding disappears from the chosen branch. Bob's balance returns to zero, Alice's spend number resets and the unfunded payment stays out of the pending queue. Both the earlier and later balance reports describe the branches selected at the respective times.
 
-## 8. Finding peers and keeping records
+## 8. What a full node keeps
 
-A fresh node has no built-in list of operators. To find an existing network it needs at least one reachable address. An operator can supply several contacts obtained independently. Contacts introduce possible neighbors. Each new peer must still supply records that pass local verification.
+A new node needs a reachable contact to join existing peers. Contacts introduce possible neighbors. Each full node checks the blocks it receives. A peer cannot make its preferred history authoritative by sending a snapshot or announcing a high work total.
 
-### What a connection establishes
+### Network sessions and spending keys
 
-The [peer transport](https://github.com/RunlaiDeng/rldcoin/blob/e9510af1ce155a34cb9f7ba550cf5bd3bd2a76f8/src/peer/tls.rs) uses TLS 1.3 with X25519MLKEM768 key exchange. Both endpoints prove possession of ephemeral ML-DSA-65 keys. Those keys identify the current connection. They give neither endpoint a lasting reputation, voting weight or control over spending accounts.
+The [peer transport](https://github.com/RunlaiDeng/rldcoin/blob/53ff90af889679ea5487ca0a2b9e775bc4eff420/src/peer/tls.rs) uses TLS 1.3 with hybrid X25519MLKEM768 key exchange. Both endpoints prove possession of temporary ML-DSA-65 keys. Those keys authenticate the session. They give the peer no power to spend from a wallet or to approve a block on behalf of another node.
 
-Peers exchange contact hints, locators for finding common blocks and identifiers for pending payments. The [synchronization protocol](https://github.com/RunlaiDeng/rldcoin/blob/e9510af1ce155a34cb9f7ba550cf5bd3bd2a76f8/src/peer.rs) requests bounded pages. A node can follow a competing branch across several pages even while its current branch remains ahead.
+### Restart, audit and recovery
 
-### What survives a restart
+In the reviewed source, a [database transaction](https://github.com/RunlaiDeng/rldcoin/blob/53ff90af889679ea5487ca0a2b9e775bc4eff420/src/chain/disk.rs) commits a block body, branch information, account changes, the pending pool and the selected tip together. A node can resume without reading every old block on each start.
 
 | Condition | How the node responds |
 | --- | --- |
-| Cached contact exists | Try it as a way to reconnect. Check the records received over the new connection. |
-| Committed journal is intact | Recompute the journal digest and replay recorded blocks and payment events under local rules. |
-| An append was interrupted | Verify the committed prefix before discarding a recognizable uncommitted tail. |
-| Committed data are corrupt | Stop recovery. Preserve the damaged data and rebuild in a fresh directory using a separately checked history. |
+| Normal restart | Load the local snapshot. Check its network, tip, account commitment, total balances, pending signatures and last block. This assumes the local store is intact. |
+| Full audit | Replay the selected chain and competing branches from genesis. Compare the result with the snapshot. This requires unpruned history. |
+| Recovery | Use a readable, complete database or portable backup to reconstruct all retained branches in a new directory. Recompute the selected tip and balances. |
+| Pruning enabled | Retain work totals, indexes and reversible changes while discarding old signed block bodies. A deep reorganization remains possible. |
 
-The [journal](https://github.com/RunlaiDeng/rldcoin/blob/e9510af1ce155a34cb9f7ba550cf5bd3bd2a76f8/src/chain/journal.rs) provides a local record of events. An operator still needs independent copies of the history and separate wallet backups to recover from permanent storage loss.
+### Choosing what to keep
 
-## 9. A ledger in transit
+Pruning can reduce storage costs. It also removes the evidence needed for full replay and export. The remaining indexes continue to grow. Operators who need to reconstruct the entire ledger without peers must keep an unpruned archive, refresh a separate backup and test restoration while other copies still exist.
 
-Consider a ship that receives an archive during a short contact window. Its node has followed a local branch while disconnected. The incoming file may describe a stronger branch, a weaker one, or the same history. The crew needs to distinguish these outcomes before relying on the reported balance.
+## 9. Recovery from one surviving archive
 
-### Export one branch
+Suppose the last reachable node shuts down and its complete database survives. An operator can rebuild the history it accepted without asking a peer to choose the winning branch. Two different file formats serve different purposes.
 
-The exporting node writes a header with a format identifier, network identifier, height and tip identifier. It follows that header with one JSON record per block, beginning at height one. Each block refers to the previous identifier. The file omits unselected branches and pending transactions.
+### Back up every branch
 
-The receiver obtains the expected tip identifier separately. A match identifies the history the sender intended to deliver. That history could still be stale. The receiver needs other contacts to discover alternatives the sender never saw.
+With the archival node stopped, the backup command writes a portable RLDBAK01 file. It includes the network, selected tip, block count and protected blocks from all stored branches. The [recovery procedure](https://github.com/RunlaiDeng/rldcoin/blob/53ff90af889679ea5487ca0a2b9e775bc4eff420/spec/ARCHIVE.md) accepts this file or the stopped, unpruned database. It rechecks the work, original signatures and state transitions, then rebuilds balances and indexes in a fresh directory.
 
-### Verify before changing local state
+A tip recorded separately lets the operator compare the result with a prior observation. If only the stored tip survives, the client can check internal consistency. Neither check proves that this was the newest history anywhere. Even a matching tip identifies only the selected branch.
 
-The [archive importer](https://github.com/RunlaiDeng/rldcoin/blob/e9510af1ce155a34cb9f7ba550cf5bd3bd2a76f8/src/archive.rs) starts from the receiver's own genesis and an empty account map. It verifies every block and stages missing records. It checks the last identifier, declared height and end of the file before inserting the verified blocks into local storage.
+### Repair limited damage
 
-An invalid suffix leaves the local ledger untouched. If storage fails while inserting an already verified history, repeating the import can resume progress. Blocks already recorded do not create an extra credit.
+Compact blocks retain the original signatures and reuse repeated public keys within a block. The client groups logical data pages into stripes. With intact framing, digest and parity, it can repair one damaged data page per stripe. Missing records, an unreadable database catalog or wider damage can defeat recovery. A second copy on separate media still matters.
 
-### Decide which history to use
+Wallet secrets, pending transfers and blocks that never reached the node are outside this backup. Losing the spending key can leave a balance visible but unusable.
 
-The usual work comparison applies. A valid but weaker imported branch stays available for comparison. A stronger one can reverse a local payment. A file from a different network fails the network check, even when both networks use the same unit name.
+### Carry one branch to another node
 
-This mechanism moves records through an interruption. It cannot carry purchasing power between independent ledgers or tell a ship what happened on Earth after the archive was exported.
+A [branch export](https://github.com/RunlaiDeng/rldcoin/blob/53ff90af889679ea5487ca0a2b9e775bc4eff420/src/archive.rs) instead carries one selected history as a sequence of JSON records. The recipient checks the network and expected tip, verifies every block from genesis and compares the branch with local alternatives. A stronger history can displace earlier transfers. Copying the file twice cannot create a second credit.
+
+A separate application can check a branch with the [read-only verifier](https://github.com/RunlaiDeng/rldcoin/blob/53ff90af889679ea5487ca0a2b9e775bc4eff420/src/branch.rs) without importing it. A verified branch grants no right to issue, unlock or refund funds on another network.
 
 ## 10. What the tests establish
 
-The public source for this paper is [commit e9510af1](https://github.com/RunlaiDeng/rldcoin/tree/e9510af1ce155a34cb9f7ba550cf5bd3bd2a76f8). All three x64 jobs in [GitHub Actions run 52808498258](https://github.com/RunlaiDeng/rldcoin/actions/runs/52808498258) passed on Linux, Windows and Intel macOS. Each job built the same Rust implementation from locked dependencies and ran a local process trial.
+The reviewed [source 53ff90af](https://github.com/RunlaiDeng/rldcoin/tree/53ff90af889679ea5487ca0a2b9e775bc4eff420) passed all three x64 jobs in [GitHub Actions run 52852920966](https://github.com/RunlaiDeng/rldcoin/actions/runs/52852920966). The [workflow](https://github.com/RunlaiDeng/rldcoin/blob/53ff90af889679ea5487ca0a2b9e775bc4eff420/.github/workflows/build.yml) builds the same Rust implementation for Linux, Windows and Intel macOS. Each runner exercises local processes on its own host.
 
 | Trial | What a passing result means |
 | --- | --- |
-| Block and account tests | The tested cases preserve issuance and fee arithmetic, check difficulty and timing, and reject invalid state transitions. |
-| Development process trial | Three local nodes reconcile the payment and restart. A fourth supplies a stronger 12-block branch. Nodes switch histories and check the resulting balances. |
-| Offline transfer | The exported branch can be replayed into a new directory. The resulting state digest agrees with that of the exporter. |
-| Desktop console | A Linux-only graphical test starts a node, stops it and checks replay. The other jobs run the client unit tests. |
+| Issuance | [Block tests](https://github.com/RunlaiDeng/rldcoin/blob/53ff90af889679ea5487ca0a2b9e775bc4eff420/src/pow/tests.rs) reproduce slot boundaries and verify fees after subsidy exhaustion using a synthetic history at the cap. |
+| Base protocol | The [base trial](https://github.com/RunlaiDeng/rldcoin/blob/53ff90af889679ea5487ca0a2b9e775bc4eff420/tools/base_trial.py) mines 33 blocks, compares recovery from the database and a backup, and checks the same balances by read-only replay. |
+| Signed transfer | Three local nodes reconcile a 0.25 RLD transfer after a restart. A fourth supplies a stronger branch. The nodes remove the displaced credit. |
+| Single archive | [Storage tests](https://github.com/RunlaiDeng/rldcoin/blob/53ff90af889679ea5487ca0a2b9e775bc4eff420/tests/archive_storage.rs) rebuild a signed history and a losing fork, restore from a portable backup after loss of the database and reject an incomplete source. |
+| Reconnection | A [Linux trial](https://github.com/RunlaiDeng/rldcoin/blob/53ff90af889679ea5487ca0a2b9e775bc4eff420/tools/stability_trial.py) separates eight local nodes into two groups of four. They rejoin, replace a branch and verify the balance after a detached transfer is included again. |
 
-### How to repeat the exercise
+### Reproducing the archive check
 
-The [build instructions](https://github.com/RunlaiDeng/rldcoin/blob/e9510af1ce155a34cb9f7ba550cf5bd3bd2a76f8/README.md) list the toolchain and test commands. The automated process trial uses a reduced-cost development network. A separate invocation uses the default research work parameters and omits the extra fork scenario.
+Follow the [build instructions](https://github.com/RunlaiDeng/rldcoin/blob/53ff90af889679ea5487ca0a2b9e775bc4eff420/README.md#reproduce) in a checkout of the reviewed source. Run the following command from the repository root to exercise the single-archive cases with disposable data.
 
 ```text
-python3 -B tools/network_trial.py --full-cost
+cargo test --release --locked --test archive_storage
 ```
 
-### How to interpret the results
+### Sources and limits of the evidence
 
-Each process trial uses loopback connections on one machine. Three successful platform builds improve confidence in portability. They do not show how independently written nodes agree, how geographically separated operators behave or how much real traffic the network can carry. The [workflow](https://github.com/RunlaiDeng/rldcoin/blob/e9510af1ce155a34cb9f7ba550cf5bd3bd2a76f8/.github/workflows/build.yml) specifies which tests ran automatically.
+The [downloadable ZIPs](https://rldcoin.com/download) come from the earlier [source e9510af1](https://github.com/RunlaiDeng/rldcoin/tree/e9510af1ce155a34cb9f7ba550cf5bd3bd2a76f8) and [run 52808498258](https://github.com/RunlaiDeng/rldcoin/actions/runs/52808498258). They support the transfer example in section 7. Use the newer source for compact storage, all-branch recovery and the separate testnet profile.
+
+The automated network trials use reduced work costs and local connections. They do not measure sustained public throughput or demonstrate agreement between independently developed implementations.
 
 ## 11. Preserving the ability to verify
 
@@ -254,27 +265,35 @@ The current code uses big-endian fixed-width integers in commitments. Text field
 
 An independent verifier should reproduce these results from the public history, including points where two branches tie or a payment loses confirmation. It should also agree on which malformed records to reject. Matching the last balance alone can conceal different intermediate decisions.
 
-### A proposed maintenance practice
+### Checking a branch from an independent application
 
-Keep complete copies under independent custody, refresh storage media and periodically restore a node from an empty directory. Compare the restored state with a separately maintained record. A second implementation and repeated long-horizon restoration trials are goals for this project. The current [technical specification](https://github.com/RunlaiDeng/rldcoin/blob/e9510af1ce155a34cb9f7ba550cf5bd3bd2a76f8/spec/OPEN_POW.md) is a starting point for that work.
+The [verification interface](https://github.com/RunlaiDeng/rldcoin/blob/53ff90af889679ea5487ca0a2b9e775bc4eff420/spec/OPEN_POW.md#independent-applications) accepts a branch, its intended network, an independently obtained tip ID and the local time. A program can call rld::branch::verify without a wallet, database or peer session. For an open-research file the equivalent command is
 
-## 12. Research limits and next steps
+```text
+rld verify-branch --input history.jsonl --expected-tip "$TIP"
+```
 
-The workshop in the opening example has a precise question. If the payment for the pump disappears from the selected branch after the ship reconnects, who bears the loss? The software can explain the change in balances. The parties still need an agreement about delivery, delay and acceptable risk.
+The report lists the tip, state root, total work and issuance. An optional address adds its balance and spend number. A successful replay checks the entire file. It cannot establish freshness or finality.
 
-### Conditions for a longer experiment
+## 12. Where payment applications begin
 
-| Question | Evidence still needed |
+The base protocol defines how RLD enters circulation, how its holder authorizes a transfer and how a node reconstructs the resulting balance. Future payment programs can use these records while choosing their own interfaces, operating procedures and risk limits.
+
+### What separate programs would need to establish
+
+| Question | Responsibility of a future application |
 | --- | --- |
-| Can a node catch up after years away? | Measure archive growth, transfer time, peak memory, verification time and recovery from damaged media across independent sites. |
-| Will different implementations agree? | Reproduce reference histories with a second codebase on different hardware and compare each accepted and rejected transition. |
-| Who pays for continuity? | Measure mining and storage costs under light use and fee-only operation. Test whether voluntary operators keep enough history available. |
-| How can rules change safely? | Specify activation conditions, treatment of old records and a recovery plan for nodes that missed the change. Exercise these procedures before relying on them. |
+| Can a shop release goods? | Match an invoice to the correct network, address and amount. Distinguish a pending transfer from inclusion on a branch. Decide how to handle a later reversal. |
+| Can digital cash circulate offline? | Explain how a receiver can detect conflicting claims and who bears a loss. Two isolated devices cannot establish a unique spend from signatures alone. |
+| What may an AI agent spend? | Limit the funds and actions it controls. Define how the owner reviews spending and how a change of authority reaches a disconnected agent. |
+| Can another planet credit RLD? | Establish that the source funds are no longer spendable, verify the decision remotely and prevent duplicate credits or refunds despite delays and reorganizations. |
 
-### The boundary of the present system
+### A ship carries a copy of the ledger
 
-The node retains history and accounts in memory. Replaying a growing collection of branches consumes increasing resources. A compact proof of an arbitrary ledger, a binding cross-network settlement mechanism and a qualified deep-space communications link remain outside this implementation.
+A crew leaving Earth can take a verified history aboard. If the crew and Earth independently spend the same balance, ordinary branch selection may later undo one of those transfers. Keeping two copies preserves evidence. It cannot give both communities independent spending rights.
 
-Operators choose their software. A change to validity rules can split the network. There is no administrative signing key that forces adoption, and this paper does not activate a change. Long-term algorithm replacement and the handling of decades-old wallets require explicit future decisions.
+A future interstellar payment system would need a verifiable way to reserve or remove funds at the source, define when that decision is final and handle missing receipts. Waiting longer alone cannot establish that a recipient never received the funds. Enforcing these conditions may require a protocol upgrade adopted by node operators.
 
-**No mainnet has launched.** Research balances have no monetary value. The [implementation status](https://rldcoin.com/documents/rldcoin-implementation-status.md) records what was exercised and which questions remain open.
+### Current priorities
+
+The [implementation status](https://rldcoin.com/documents/rldcoin-implementation-status.md) tracks public observation, independent review and recovery at scale. No mainnet has launched. No application can convert research balances into monetary RLD.

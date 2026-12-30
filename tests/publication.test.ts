@@ -6,6 +6,10 @@ import {
   BUDGET,
   NETWORK_ID,
   PROTOCOL_REVISION,
+  CLIENT_REVISION,
+  PROTOCOL_RUN_ID,
+  RUN_ID,
+  REPOSITORY,
   CONTENT_REVIEW_DATE,
   sources,
   WHITEPAPER_RELEASE,
@@ -26,7 +30,12 @@ test("Paper, overview and status agree with the reviewed revision and issuance b
       "Argon2id",
       "17 atoms",
       "0.25 RLD",
-      "52808498258",
+      PROTOCOL_RUN_ID,
+      RUN_ID,
+      CLIENT_REVISION,
+      "digital mine and mint",
+      "interstellar",
+      "archive",
       "ML-DSA-65",
       "X25519MLKEM768",
       "No mainnet",
@@ -45,13 +54,26 @@ test("Paper, overview and status agree with the reviewed revision and issuance b
       /\]\((https:\/\/github\.com\/RunlaiDeng\/rldcoin\/[^)]+)\)/g,
     )) {
       assert.ok(
-        link[1].includes(PROTOCOL_REVISION) || link[1] === sources.evidence,
+        link[1].includes(PROTOCOL_REVISION) ||
+          link[1] === sources.protocolEvidence ||
+          link[1] === sources.evidence ||
+          link[1] === `${REPOSITORY}/tree/${CLIENT_REVISION}`,
         link[1],
       );
     }
   }
   for (const link of Object.values(sources))
-    assert.ok(link.includes(PROTOCOL_REVISION) || link === sources.evidence);
+    assert.ok(
+      link.includes(PROTOCOL_REVISION) ||
+        link === sources.protocolEvidence ||
+        link === sources.evidence,
+    );
+  assert.equal(
+    sources.protocolEvidence,
+    `${REPOSITORY}/actions/runs/${PROTOCOL_RUN_ID}`,
+  );
+  assert.ok(sources.issuance.endsWith("/src/mint.rs"));
+  assert.ok(sources.verifier.endsWith("/src/branch.rs"));
 });
 
 test("the publication matches its source, PDF, figures and related documents", () => {
@@ -62,7 +84,21 @@ test("the publication matches its source, PDF, figures and related documents", (
   assert.equal(receipt.publication_version_label, null);
   const source = readFileSync(receipt.canonical_markdown.path, "utf8");
   assert.equal(receipt.measured_commit, PROTOCOL_REVISION);
-  assert.equal(receipt.ci_run, sources.evidence);
+  assert.equal(receipt.ci_run, sources.protocolEvidence);
+  assert.equal(receipt.downloadable_client.commit, CLIENT_REVISION);
+  assert.equal(receipt.downloadable_client.ci_run, sources.evidence);
+  assert.equal(receipt.title, "Rldcoin: A Digital Mine and Mint");
+  assert.ok(source.startsWith(`# ${receipt.title}\n`));
+  for (const term of [
+    "verify-branch",
+    "wallet-free node",
+    "RLDBAK01",
+    "probabilistic",
+    "Digital cash",
+    "AI agent",
+  ]) {
+    assert.ok(source.includes(term), term);
+  }
   assert.equal(receipt.network_id, NETWORK_ID);
   assert.ok(source.includes(receipt.measured_commit));
   assert.equal(source.match(/^## /gm)?.length, 12);

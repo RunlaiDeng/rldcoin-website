@@ -1,8 +1,9 @@
 import { ArrowUpRight } from "lucide-react";
 import { CI_RESULTS } from "@/lib/network";
 import {
+  CLIENT_REVISION,
   CONTENT_REVIEW_DATE,
-  PROTOCOL_REVISION,
+  REPOSITORY,
   RUN_ID,
   sources,
 } from "@/lib/site";
@@ -16,7 +17,7 @@ export function NetworkStatusPanel() {
     >
       <div className="live-panel-top">
         <div>
-          <span className="eyebrow plain">Recorded test results / x64</span>
+          <span className="eyebrow plain">Downloadable build / x64</span>
           <h2>Linux, Windows and macOS passed</h2>
         </div>
         <div className="live-badge is-pending">Research only</div>
@@ -52,8 +53,8 @@ export function NetworkStatusPanel() {
           Reviewed {CONTENT_REVIEW_DATE}. This page does not poll live nodes.
         </p>
         <div>
-          <a href={sources.revision}>
-            {PROTOCOL_REVISION.slice(0, 8)}{" "}
+          <a href={`${REPOSITORY}/commit/${CLIENT_REVISION}`}>
+            {CLIENT_REVISION.slice(0, 8)}{" "}
             <ArrowUpRight size={14} aria-hidden="true" />
           </a>
           <a href={sources.evidence}>

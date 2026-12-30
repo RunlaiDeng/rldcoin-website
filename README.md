@@ -6,8 +6,10 @@ The English public information website for [rldcoin.com](https://rldcoin.com).
 
 This repository contains the website, concise design explanations, interactive relay and
 transfer illustrations, and the [Rldcoin white paper](https://rldcoin.com/whitepaper).
-Rldcoin is being developed as a peer-to-peer payment system across delayed
-regions. The [protocol and node code](https://github.com/RunlaiDeng/rldcoin)
+Rldcoin is a digital mine and mint. The base protocol governs open mining,
+limited issuance, signed transfers and independent ledger verification.
+Retail payments, digital cash, AI agents and interstellar payments are future
+applications to develop separately. The [protocol and node code](https://github.com/RunlaiDeng/rldcoin)
 is maintained in a separate repository.
 
 Anyone can start the [open research client](https://rldcoin.com/download),
@@ -66,8 +68,11 @@ navigation, keyboard operation, reduced motion and browser errors.
 
 ## Content maintenance
 
-The [reviewed source](https://github.com/RunlaiDeng/rldcoin/tree/e9510af1ce155a34cb9f7ba550cf5bd3bd2a76f8)
-is pinned in [site.ts](src/lib/site.ts). The [canonical Markdown](public/documents/rldcoin-whitepaper.md)
+The [reviewed source](https://github.com/RunlaiDeng/rldcoin/tree/53ff90af889679ea5487ca0a2b9e775bc4eff420)
+is pinned in [site.ts](src/lib/site.ts). The reviewed code and its
+[workflow](https://github.com/RunlaiDeng/rldcoin/actions/runs/52852920966)
+are independent of the downloadable ZIPs, which retain their own commit
+and build evidence. The [canonical Markdown](public/documents/rldcoin-whitepaper.md)
 feeds the reader and the [full PDF](public/documents/rldcoin-whitepaper.pdf).
 The [technical overview](public/documents/rldcoin-overview.md) has a separate
 [one-page PDF](public/documents/rldcoin-overview.pdf). The [status record](public/documents/rldcoin-implementation-status.md)
@@ -85,7 +90,7 @@ npm test
 The [publication record](public/documents/rldcoin-whitepaper-release-open-pow.json)
 binds the paper, both figures and the accompanying documents to their hashes.
 The current paper lives in this repository. Check its claims against
-[the protocol rules](https://github.com/RunlaiDeng/rldcoin/blob/e9510af1ce155a34cb9f7ba550cf5bd3bd2a76f8/spec/OPEN_POW.md)
+[the protocol rules](https://github.com/RunlaiDeng/rldcoin/blob/53ff90af889679ea5487ca0a2b9e775bc4eff420/spec/OPEN_POW.md)
 and the corresponding client code.
 The [historical reader](https://rldcoin.com/whitepaper/2026-10-20) links to the
 October publication at its original commit. Original bytes are preserved in
@@ -93,7 +98,7 @@ October publication at its original commit. Original bytes are preserved in
 
 ### Download provenance
 
-The [download page](src/app/download/page.tsx) serves the exact x64 client ZIPs
+The [download page](src/app/download/page.tsx) serves the exact x64 client ZIPs for `e9510af1`
 from [the main build](https://github.com/RunlaiDeng/rldcoin/actions/runs/52808498258).
 Preserve the ZIP bytes. Check the workflow source revision and artifact digests
 before updating [the download manifest](src/lib/downloads.ts), the files in

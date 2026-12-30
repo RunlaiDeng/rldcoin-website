@@ -2,7 +2,7 @@
   "name": "rldcoin-website",
   "version": "1.0.0",
   "private": true,
-  "description": "The official Rldcoin website — an interstellar peer-to-peer payment system for humanity's future.",
+  "description": "Rldcoin, a digital mine and mint for independently verifiable, limited issuance.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

@@ -1,6 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { atTarget, openedSlots, SUPPLY_CAP } from "../src/lib/issuance";
+import {
+  atTarget,
+  blockSubsidy,
+  openedSlots,
+  SUPPLY_CAP,
+} from "../src/lib/issuance";
 
 test("slot openings match the issuance schedule before each anniversary", () => {
   assert.equal(SUPPLY_CAP, 4_096_000_000);
@@ -28,4 +33,21 @@ test("a slot cannot create a balance without a block", () => {
   assert.equal(atTarget(1299), SUPPLY_CAP);
   assert.equal(atTarget(1300), SUPPLY_CAP);
   assert.throws(() => atTarget(-1), RangeError);
+});
+
+test("the mint uses a single available slot, never a batch or an extra slot", () => {
+  assert.equal(blockSubsidy(0, 0), 0);
+  assert.equal(blockSubsidy(1, 0), 1);
+  assert.equal(blockSubsidy(1, 1), 0);
+  assert.equal(blockSubsidy(11, 1), 1);
+  assert.equal(blockSubsidy(SUPPLY_CAP, SUPPLY_CAP - 1), 1);
+  assert.equal(blockSubsidy(SUPPLY_CAP, SUPPLY_CAP), 0);
+  for (const [open, issued] of [
+    [1, 2],
+    [SUPPLY_CAP + 1, 1],
+    [1, -1],
+    [1.5, 1],
+    [1, NaN],
+  ])
+    assert.throws(() => blockSubsidy(open, issued), RangeError);
 });

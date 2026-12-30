@@ -48,6 +48,15 @@
 .packages {
   padding-block: clamp(40px, 4vw, 68px);
 }
+.notice {
+  max-width: 76ch;
+  margin-bottom: 36px;
+}
+.notice a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .platforms {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

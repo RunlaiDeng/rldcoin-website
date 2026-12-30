@@ -12,6 +12,8 @@ import { downloads } from "@/lib/downloads";
 import {
   pageMetadata,
   PROTOCOL_REVISION,
+  CLIENT_REVISION,
+  REPOSITORY,
   CONTENT_REVIEW_DATE,
   sources,
 } from "@/lib/site";
@@ -42,11 +44,15 @@ export default function Downloads() {
             launched and research balances have no monetary value.
           </p>
           <div className={styles.meta}>
-            <a href={sources.revision}>
-              Source {PROTOCOL_REVISION.slice(0, 8)}{" "}
+            <a href={`${REPOSITORY}/commit/${CLIENT_REVISION}`}>
+              ZIP source {CLIENT_REVISION.slice(0, 8)}{" "}
               <ArrowUpRight size={14} aria-hidden />
             </a>
             <span>{CONTENT_REVIEW_DATE}</span>
+            <a href={sources.build}>
+              Newer source {PROTOCOL_REVISION.slice(0, 8)}{" "}
+              <ArrowUpRight size={14} aria-hidden />
+            </a>
           </div>
         </div>
       </section>
@@ -55,6 +61,13 @@ export default function Downloads() {
         aria-label="Research client packages"
       >
         <div className="container">
+          <p className={styles.notice}>
+            These ZIPs run the original open-research client. For the separate
+            testnet profile, read-only verification and single-node archive
+            recovery,
+            <a href={sources.build}> build the reviewed source</a>. Use separate
+            data directories for different builds and networks.
+          </p>
           <div className={styles.platforms}>
             {downloads.map(({ platform, label, arch, path, bytes, sha256 }) => {
               const Icon = icons[platform];
@@ -97,7 +110,9 @@ export default function Downloads() {
           <div className={styles.links}>
             <TextLink href="/downloads/SHA256SUMS">All checksums</TextLink>
             <TextLink href={sources.evidence}>Build and test logs</TextLink>
-            <TextLink href={sources.build}>Build from source</TextLink>
+            <TextLink href={sources.archiveSpec}>
+              Archive recovery guide
+            </TextLink>
           </div>
         </div>
       </section>
@@ -165,7 +180,11 @@ export default function Downloads() {
               Create a wallet and mine one block
             </TextLink>
             <p>
-              <TextLink href={sources.lab}>Operator manual · 中文</TextLink>
+              <TextLink
+                href={`${REPOSITORY}/blob/${CLIENT_REVISION}/docs/OPERATIONS.zh-CN.md`}
+              >
+                ZIP operator manual · 中文
+              </TextLink>
             </p>
           </div>
         </div>

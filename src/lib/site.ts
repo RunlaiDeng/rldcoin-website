@@ -5,7 +5,10 @@ export const SITE = "https://rldcoin.com";
 export const REPOSITORY = "https://github.com/RunlaiDeng/rldcoin";
 export const WEBSITE_REPOSITORY =
   "https://github.com/RunlaiDeng/rldcoin-website";
-export const PROTOCOL_REVISION = "e9510af1ce155a34cb9f7ba550cf5bd3bd2a76f8";
+export const PROTOCOL_REVISION = "53ff90af889679ea5487ca0a2b9e775bc4eff420";
+export const PROTOCOL_RUN_ID = "52852920966";
+// Published ZIPs keep the revision and evidence of their own build.
+export const CLIENT_REVISION = "e9510af1ce155a34cb9f7ba550cf5bd3bd2a76f8";
 export const NETWORK_ID =
   "85faf483a864762b553692f2d6ab8f08dcbddbb9eb6f23d882552945d0f3e0eb";
 export const RUN_ID = "52808498258";
@@ -14,19 +17,24 @@ export const sources = {
   build: `${source}/README.md`,
   profile: `${source}/spec/OPEN_POW.md`,
   evidence: `${REPOSITORY}/actions/runs/${RUN_ID}`,
+  protocolEvidence: `${REPOSITORY}/actions/runs/${PROTOCOL_RUN_ID}`,
   desktop: `${source}/clients/open_node.py`,
   lab: `${source}/docs/OPERATIONS.zh-CN.md`,
   trial: `${source}/tools/network_trial.py`,
   scope: `${source}/spec/OPEN_POW.md#evidence-and-scope`,
-  issuance: `${source}/src/pow.rs`,
+  issuance: `${source}/src/mint.rs`,
+  mining: `${source}/src/pow.rs`,
+  verifier: `${source}/src/branch.rs`,
+  applications: `${source}/spec/OPEN_POW.md#independent-applications`,
   replay: `${source}/src/chain.rs`,
-  recovery: `${source}/src/chain/journal.rs`,
+  recovery: `${source}/src/chain/disk.rs`,
+  archiveSpec: `${source}/spec/ARCHIVE.md`,
   archive: `${source}/src/archive.rs`,
   peer: `${source}/src/peer.rs`,
   wallet: `${source}/src/wallet.rs`,
   payment: `${source}/src/payment.rs`,
   revision: `${REPOSITORY}/commit/${PROTOCOL_REVISION}`,
-  verify: `${source}/README.md#verification`,
+  verify: `${source}/README.md#reproduce`,
 } as const;
 export const WHITEPAPER_PDF = "/documents/rldcoin-whitepaper.pdf";
 export const OVERVIEW_PDF = "/documents/rldcoin-overview.pdf";
@@ -44,14 +52,14 @@ export const CONTENT_REVIEW_DATE = new Date(REVIEWED).toLocaleDateString(
 );
 export const BUDGET = `${SUPPLY_CAP.toLocaleString("en-US")} RLD`;
 export const INTRO =
-  "Run a Rldcoin full node, mine research RLD with proof of work and verify payments independently. Explore the research behind interstellar payments.";
+  "Rldcoin is a digital mine and mint. Anyone can mine RLD, verify its limited supply and trace transfers on an open proof-of-work ledger. Research only.";
 
 export const navigation = [
   {
     name: "Learn",
     links: [
       ["About Rldcoin", "/about"],
-      ["How payments work", "/how-it-works"],
+      ["On-chain transfers", "/how-it-works"],
       ["RLD & issuance", "/rld"],
       ["Nodes & relays", "/node-network"],
       ["Safety & limits", "/you-need-to-know"],
@@ -100,14 +108,14 @@ export function pageMetadata(
 export const pages = {
   about: [
     "About Rldcoin",
-    "How open mining and independent verification work today, and what long communication delays mean for interstellar payments.",
+    "How miners propose blocks, how full nodes enforce the RLD supply limit and where future payment applications fit.",
   ],
   rld: [
     "RLD & issuance",
     `Explore the issuance budget of ${BUDGET}, zero initial allocation and how block rewards differ from the number of open slots.`,
   ],
   "how-it-works": [
-    "How payments work",
+    "On-chain transfers",
     "Follow a signed RLD payment from a local wallet to a mined block and see what happens when branches compete.",
   ],
   "you-need-to-know": [
@@ -116,7 +124,7 @@ export const pages = {
   ],
   developers: [
     "Run a Rldcoin node",
-    "Build or download Rldcoin, connect two nodes, enable mining and check a signed research payment.",
+    "Build or download Rldcoin, connect two nodes, enable mining and verify a signed transfer. Learn how to keep a complete archive.",
   ],
   network: [
     "Network status",
@@ -128,7 +136,7 @@ export const pages = {
   ],
   faq: [
     "Frequently asked questions",
-    "Answers about the research network, RLD issuance, wallets, payments and communication delays.",
+    "Answers about mining, the issuance limit, transfers, archive recovery and future payment applications.",
   ],
   privacy: [
     "Privacy",
@@ -142,8 +150,12 @@ export const pages = {
 
 export const faqs = [
   [
+    "Why call Rldcoin a digital mine and mint?",
+    "The mine is open to anyone willing to do the computational work of proposing a block. The mint is the issuance rule that every full node applies. No person or institution can authorize an extra reward.",
+  ],
+  [
     "What can I do with Rldcoin today?",
-    "Run a full node, create an encrypted wallet, mine research RLD and send signed payments to another account on the same network. Every full node checks the ledger independently. Interstellar settlement remains a research goal.",
+    "Run a full node, create an encrypted wallet, mine research RLD and transfer it to another address on the same network. You can check the issuance and balances yourself. The source also supports offline recovery from a complete archive.",
   ],
   [
     "Is there a mainnet or token sale?",
@@ -178,7 +190,7 @@ export const faqs = [
     "The miner of the block that includes the payment receives its entire fee. After the last reward, miners can continue earning fees. Running a full node without mining is voluntary. The protocol guarantees no future level of fee income.",
   ],
   [
-    "Can I reuse an earlier research wallet?",
+    "Can I reuse a wallet from the old committee prototype?",
     "Create new keys and use a fresh directory for this network. The account model, wallet format and starting state have changed. Keep old files separate for historical verification. There is no balance migration or password reset service.",
   ],
   [
@@ -190,11 +202,23 @@ export const faqs = [
     "Disconnected miners can build competing branches. When contact returns, nodes compare valid histories and may reverse payments on a losing branch. A branch can also travel as a file. A receiving node replays it from the beginning and applies the same rules.",
   ],
   [
-    "Can a payment cross between domains today?",
-    "No. An exported history belongs to one network. It cannot create spending rights on another network. A future payment between distant communities would still need a physical path for new information.",
+    "Can one surviving node recover the ledger?",
+    "Yes, if it has a complete, readable, unpruned archive. The recovery tool can rebuild balances and every accepted branch that the node stored, even without peers. It cannot recreate missing blocks or wallet keys, or tell you if someone else has a newer branch. Keep a separate backup and record the expected tip.",
+  ],
+  [
+    "Can another program check a balance without a wallet?",
+    "Yes. A program can verify an exported branch against the intended network and an independently obtained tip ID. The read-only verifier checks the work, signatures and issuance from the beginning without a database or peers. Its report describes that branch only. Another branch may have more work.",
+  ],
+  [
+    "Does offline signing work like cash?",
+    "An offline signature authorizes a transfer. The receiver still needs to check that the selected ledger includes it. Two isolated devices cannot rule out a conflicting spend simply by comparing signatures.",
+  ],
+  [
+    "Where do future payment systems fit?",
+    "Retail payments, digital cash, AI agents and interstellar payments are separate application projects for the future. Today an archive carries history within one network only. Moving value between independent ledgers would require rules for locking funds, verifying finality and preventing duplicate credits. Some of those rules could require a protocol upgrade.",
   ],
   [
     "What has been tested?",
-    "In the multi-process trial, three nodes agreed on a signed payment, the miner’s fee and the resulting balances after a restart. A fourth node introduced a competing branch in a separate low-cost test. All processes ran on one host. Large-scale public operation remains unverified.",
+    "In a local trial, three nodes agreed on a signed payment, the miner’s fee and the resulting balances after a restart. A fourth node introduced a competing branch in a separate low-cost test. A separate recovery test rebuilt a ledger with competing branches from one unpruned copy. These local trials leave long-term public operation and independent review open.",
   ],
 ] as const;

@@ -1,5 +1,5 @@
 // Original, unmodified workflow archives. Pair these files with the pinned
-// source revision and run in site.ts. Verify every digest before publishing.
+// CLIENT_REVISION and RUN_ID in site.ts. Verify every digest before publishing.
 export const downloads = [
   {
     platform: "windows",

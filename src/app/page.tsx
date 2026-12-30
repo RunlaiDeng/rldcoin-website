@@ -1,12 +1,7 @@
 import Link from "next/link";
-import {
-  ArrowRight,
-  Download,
-  BookOpenCheck,
-  Pickaxe,
-  Wallet,
-} from "lucide-react";
+import { ArrowRight, Download } from "lucide-react";
 import { Button, Eyebrow, TextLink } from "@/components/ui";
+import { MintExample } from "@/components/mint-example";
 import { HeroVideo } from "@/components/hero-video";
 import {
   BUDGET,
@@ -17,11 +12,7 @@ import {
   sources,
 } from "@/lib/site";
 
-export const metadata = pageMetadata(
-  "Open mining and peer-to-peer payments",
-  INTRO,
-  "/",
-);
+export const metadata = pageMetadata("A digital mine and mint", INTRO, "/");
 
 export default function Home() {
   return (
@@ -46,20 +37,19 @@ export default function Home() {
         <HeroVideo />
         <div className="cinematic-shade" aria-hidden="true" />
         <div className="container cinematic-hero-content">
-          <p className="cinematic-kicker">Rldcoin / Open proof of work</p>
+          <p className="cinematic-kicker">Rldcoin / Proof of work</p>
           <h1 id="home-mission-title">
-            Anyone can mine.
+            A digital mine.
             <br />
-            <span>Every node verifies.</span>
+            <span>An open mint.</span>
           </h1>
           <p className="cinematic-lead">
-            Run a full node and mine research RLD without registration or a
-            starting balance. Explore how peer-to-peer payments could work
-            across interstellar distances.
+            Anyone can mine RLD. Every full node checks how much a block can
+            issue, who can spend it and whether the balances add up.
           </p>
           <div className="cinematic-actions">
             <Link className="cinematic-button" href="/download">
-              Download client <Download size={18} aria-hidden="true" />
+              Get the test client <Download size={18} aria-hidden="true" />
             </Link>
             <Link className="cinematic-text-link" href="/whitepaper">
               Read the white paper <ArrowRight size={17} aria-hidden="true" />
@@ -79,57 +69,32 @@ export default function Home() {
         <div className="container">
           <div className="section-heading">
             <div>
-              <Eyebrow>The first two blocks</Eyebrow>
-              <h2 id="home-introduction-title">
-                One payment.
-                <br />
-                Three nodes.
-              </h2>
+              <Eyebrow>Mining and issuance</Eyebrow>
+              <h2 id="home-introduction-title">How much can one block mint?</h2>
             </div>
             <p>
-              In a local test, Alice mined the first block and sent a quarter of
-              her reward to Bob. After a restart, all three nodes agreed on who
-              owned each of the 2 RLD issued.
+              One issuance slot opens every second until the limit is reached. A
+              block uses one available slot to mint 1 RLD. Every full node
+              rejects a block that claims even one atom too much.
             </p>
           </div>
-          <div className="home-basics">
-            {[
-              {
-                icon: Pickaxe,
-                title: "Alice earns 1 RLD",
-                text: "Alice mines a valid block on an empty ledger. Each node checks the proof of work before it credits her address.",
-              },
-              {
-                icon: Wallet,
-                title: "Bob receives 0.25 RLD",
-                text: "Alice signs a payment offline. Her node relays it to a peer. Once mined, the payment costs Alice 0.25 RLD plus a fee of 17 atoms.",
-              },
-              {
-                icon: BookOpenCheck,
-                title: "The miner collects the fee",
-                text: "The next miner earns 1 RLD plus those 17 atoms. Only the block reward adds to supply. Any node can replay both blocks to check the totals.",
-              },
-            ].map(({ icon: Icon, title, text }) => (
-              <article key={title}>
-                <Icon size={27} strokeWidth={1.4} aria-hidden="true" />
-                <h3>{title}</h3>
-                <p>{text}</p>
-              </article>
-            ))}
-          </div>
-          <TextLink href={sources.trial}>Inspect the network test</TextLink>
+          <MintExample>
+            <TextLink href={sources.issuance}>
+              Check the issuance rule in code
+            </TextLink>
+          </MintExample>
         </div>
       </section>
 
       <section className="research-band">
         <div className="container research-band-grid">
           <div>
-            <Eyebrow light>RLD issuance</Eyebrow>
+            <Eyebrow light>Lifetime issuance limit</Eyebrow>
             <h2>{BUDGET}</h2>
             <p>
-              The ledger starts empty. Each block can issue up to 1 RLD. Unused
-              slots stay open. Once the last reward is issued, miners can still
-              earn transaction fees.
+              The ledger starts empty. No RLD is set aside for a founder,
+              investor or treasury. At the target pace of one block every ten
+              seconds, issuing the full supply would take about 1,298 years.
             </p>
             <Button href="/rld" light>
               Explore the schedule
@@ -162,42 +127,45 @@ export default function Home() {
         <div className="container">
           <div className="section-heading">
             <div>
-              <Eyebrow>From Earth to orbit</Eyebrow>
-              <h2>What if contact breaks?</h2>
+              <Eyebrow>After issuance</Eyebrow>
+              <h2>Who owns each RLD?</h2>
             </div>
             <p>
-              During a long disconnection, miners can build different histories.
-              When they reconnect, each node follows the valid branch with the
-              most cumulative work. A payment on the other branch can disappear.
+              A full node follows the valid history with the most cumulative
+              work. Anyone can replay it to check which transfers count and what
+              each address holds. A stronger branch can change the result.
             </p>
           </div>
           <div className="progress-grid">
             <article>
-              <h3>Competing branches</h3>
+              <h3>Signed transfers</h3>
               <p>
-                See how nodes recovered from a restart and switched branches in
-                a controlled test on one machine.
+                Owners sign transfers with ML-DSA-65, a post-quantum signature
+                scheme. Follow a quarter of a research RLD from Alice’s mining
+                reward to Bob’s account.
               </p>
-              <TextLink href="/network">Review the lab results</TextLink>
+              <TextLink href="/how-it-works">Follow the transfer</TextLink>
             </article>
             <article>
-              <h3>Between communities</h3>
+              <h3>One surviving archive</h3>
               <p>
-                Pause a relay in the interactive map to see how a proposed route
-                depends on contact between neighbors.
+                One complete, readable archive can rebuild every branch it
+                stored and recover balances offline. It cannot recover wallet
+                keys or blocks the node never received.
               </p>
-              <TextLink href="/node-network#relay-atlas">
-                Explore the relay map
+              <TextLink href="/node-network#full-archive">
+                See how recovery works
               </TextLink>
             </article>
             <article>
-              <h3>Post-quantum signatures</h3>
+              <h3>Future payment systems</h3>
               <p>
-                Use ML-DSA-65 to sign a payment offline. Relay the signed file
-                from another machine while the spending key stays with you.
+                Retail payments, digital cash, AI agents and interstellar
+                payments belong in separate applications. The current ledger
+                supports transfers within one network only.
               </p>
-              <TextLink href="/developers#payments">
-                Try a signed payment
+              <TextLink href="/about#future-applications">
+                Explore future applications
               </TextLink>
             </article>
           </div>

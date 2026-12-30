@@ -22,3 +22,18 @@ export function atTarget(years: number): number {
     openedSlots(years),
   );
 }
+
+// Counts include the slot at the block's timestamp. Each slot is worth 1 RLD.
+// Fees only change who holds existing atoms, so they are not an input.
+export function blockSubsidy(open: number, issued: number): 0 | 1 {
+  if (
+    !Number.isSafeInteger(open) ||
+    !Number.isSafeInteger(issued) ||
+    issued < 0 ||
+    issued > open ||
+    open > SUPPLY_CAP
+  ) {
+    throw new RangeError("Invalid slot or issuance count");
+  }
+  return issued < open ? 1 : 0;
+}

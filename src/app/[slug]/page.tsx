@@ -7,6 +7,7 @@ import { TransferExplorer } from "@/components/transfer-explorer";
 import { IssuanceTimeline } from "@/components/issuance-timeline";
 import { NetworkStatusPanel } from "@/components/network-status";
 import {
+  CLIENT_REVISION,
   CONTENT_REVIEW_DATE,
   NETWORK_ID,
   PROTOCOL_REVISION,
@@ -73,47 +74,66 @@ function About() {
     <>
       <PageHero
         eyebrow="About Rldcoin"
-        title="What happens when two ledgers meet again?"
-        description="Rldcoin is an open-source experiment in payments over unreliable links. Anyone can run the software, mine a block and check a payment on the research network."
+        title="A digital mine and mint"
+        description="Rldcoin is an open protocol for issuing RLD and recording who can spend it. Anyone can mine a block or run a full node to check the ledger independently."
       />
       <section className="section">
         <div className="container narrow prose">
-          <h2>A ship loses contact with Earth</h2>
+          <h2>Who can create RLD?</h2>
           <p>
-            Imagine a crew buying supplies during a long voyage. The ship and
-            Earth last agreed on the same accounts before departure. Both can
-            keep recording payments while the radio link is down. What if the
-            same balance gets spent in both places?
+            The mine is open to anyone who can produce a valid proof of work.
+            The mint is a rule every full node checks. When a miner proposes a
+            block, each node calculates how much new RLD the block can issue. It
+            rejects a block that claims even one extra atom.
           </p>
           <p>
-            Today’s software treats those histories as competing branches. When
-            contact resumes, each node checks the blocks and selects the valid
-            branch with the most accumulated work. A payment the crew saw on
-            board could disappear from that history. The ship cannot treat a
-            disconnected payment as permanent.
+            The ledger starts empty. The lifetime limit is{" "}
+            <Link href="/rld">{BUDGET}</Link>. No founder, operator or company
+            holds a special key to issue coins.
           </p>
-          <h2>What you can test today</h2>
+          <h2>How ownership changes hands</h2>
           <p>
-            Run two nodes, interrupt their connection and let one produce more
-            work. Reconnect them over the network or carry a file containing the
-            blocks. Each node can check the history from the same empty starting
-            state without asking a central operator to approve it.
+            A holder signs a transfer with a private key. Nodes verify the
+            ML-DSA-65 signature, the available balance and the next spending
+            sequence number. The transfer moves existing RLD to the recipient
+            and the fee goes to the miner. Only the block subsidy adds to
+            supply.
           </p>
-          <h2>What must survive a change of software?</h2>
+          <h2>What one archive can preserve</h2>
           <p>
-            Rldcoin defines its network by published parameters. A compiler,
-            release package or machine can change without changing that
-            identity. An independent implementation would still need to agree on
-            the precise bytes of a signed payment, every balance change and the
-            choice between competing histories.
+            Even if every peer goes offline, a new node can use one complete
+            archive to check every stored block and rebuild balances from
+            scratch. The archive cannot recover a lost private key or reveal a
+            newer block it never saw. See the{" "}
+            <Link href="/node-network#full-archive">recovery limits</Link>.
+          </p>
+          <h2>What an independent app can verify</h2>
+          <p>
+            A developer can use the{" "}
+            <a href={sources.verifier}>read-only verifier</a> without running a
+            wallet, a database or a peer service. Given a branch and an
+            independently obtained tip ID, the app can replay its history and
+            show the issuance and account balances at that tip. A different
+            branch may have more work.
+          </p>
+          <h2 id="future-applications">
+            What future payment applications would add
+          </h2>
+          <p>
+            Everyday checkout, digital cash, AI payment agents and interstellar
+            transfers belong in separate applications. They would need to show
+            how each claim is backed by RLD and how they prevent someone
+            spending the same funds twice.
           </p>
           <p>
-            The project has yet to demonstrate that agreement across independent
-            implementations. Settling between separate networks and operating an
-            interstellar payment route remain research goals.
+            For example, a departing ship could carry a copy of Earth’s ledger.
+            That copy gives the crew a history to verify. It gives them no
+            independent right to spend the balances aboard the ship. Moving
+            funds between independent ledgers would require new settlement
+            rules. The research client supports transfers on one network only.
           </p>
           <div className="guide-next-links">
-            <Button href="/how-it-works">Follow a payment</Button>
+            <Button href="/rld">Explore issuance</Button>
             <Button href="/network" secondary>
               Review the evidence
             </Button>
@@ -191,9 +211,9 @@ function HowItWorks() {
   return (
     <>
       <PageHero
-        eyebrow="How payments work"
+        eyebrow="On-chain transfers"
         title="Alice sends Bob a quarter of an RLD"
-        description="Alice earned 1 research RLD. Follow her 0.25 RLD payment and its 17-atom fee, then see what happens when a competing branch wins."
+        description="Alice mined 1 research RLD. Follow her 0.25 RLD transfer and its 17-atom fee on one ledger, then see how a competing branch can change both balances."
       />
       <section className="section guide-section" id="payment-states">
         <div className="container">
@@ -238,10 +258,12 @@ function HowItWorks() {
           </p>
           <h2 id="receiving-capacity">When the link goes down</h2>
           <p>
-            A node can export its selected history to a file. Another node on
-            the same network can receive the file later, replay the blocks and
-            compare their work with its own history. A file cannot transfer
-            spending rights between networks.
+            Alice can sign offline. Bob still needs to check which branch
+            includes her transfer. A node with an unpruned history can export
+            its selected branch to a file. Another node on the same network can
+            receive the file later, replay the blocks and compare their work
+            with its own history. A file cannot transfer spending rights between
+            networks.
           </p>
           <TextLink href="/node-network">Explore how nodes reconnect</TextLink>
         </div>
@@ -300,9 +322,14 @@ function Safety() {
           <h2>Plan for recovery</h2>
           <p>
             Stop the node before opening its directory with another command.
-            Preserve a damaged journal and rebuild in a fresh directory from
-            peers or an independently checked history. Keep pending signed
-            payments separately. Branch exports contain confirmed blocks only.
+            Back up the directory before upgrading. Opening an older research
+            journal with the newer source build migrates it to a database. Never
+            reopen a migrated directory with the old client.
+          </p>
+          <p>
+            For full recovery, leave pruning off and keep a separate copy of all
+            branches. A branch export contains just one selected history. Back
+            up wallet files and pending signed transfers separately.
           </p>
           <Note title="Limits of the evidence">
             Passing local tests does not establish long-term reliability,
@@ -335,8 +362,8 @@ function Developers() {
     <>
       <PageHero
         eyebrow="Operator guide"
-        title="Run a node and verify a payment"
-        description="Connect two local nodes, mine one research RLD and follow a signed payment from Alice to Bob. Finish by checking the same history in a fresh directory."
+        title="Mine and verify your first block"
+        description="Connect two local nodes, check how the protocol issues one research RLD, then transfer part of it and replay the ledger offline."
       >
         <div className="hero-actions">
           <Button href="/download">Download the client</Button>
@@ -367,6 +394,15 @@ function Developers() {
             <section className="guide-chapter" id="install">
               <h2>01 &nbsp; Get the client</h2>
               <p>
+                This exercise uses the default <code>open-research</code>{" "}
+                network. Choose the downloadable build{" "}
+                <code>{CLIENT_REVISION.slice(0, 8)}</code> or compile the
+                reviewed source <code>{PROTOCOL_REVISION.slice(0, 8)}</code>.
+                Use the same build throughout. For the optional{" "}
+                <a href="#full-recovery">full archive exercise</a>, choose the
+                source build and keep pruning off.
+              </p>
+              <p>
                 The commands use Bash on Linux or macOS. Open two terminals in
                 the directory containing <code>rld</code>. For the{" "}
                 <Link href="/download">downloaded package</Link>, verify the
@@ -376,7 +412,7 @@ function Developers() {
               </p>
               <details>
                 <summary style={{ cursor: "pointer" }}>
-                  Build from the reviewed Rust source instead
+                  Build from the reviewed Rust source
                 </summary>
                 <p>
                   Install Git, Rust 1.98.0, CMake and a native C/C++ toolchain.
@@ -572,14 +608,48 @@ printf '%s\\n' "$ALICE" "$BOB" "$MINER"`}
                 never credits the same payment twice. Keep copies of outstanding
                 signed payments separately.
               </p>
-              <h3>If a node will not reopen</h3>
+              <h3 id="verify-branch">Check a branch without importing it</h3>
               <p>
-                Check that only one process uses the directory, the clock is
-                synchronized and the network ID matches. A restart replays the
-                committed journal. If those records fail verification, preserve
-                the directory and rebuild in a new location from verified
-                history or other peers. Removing a stopped node’s address cache
-                can reset its contacts without changing the ledger.
+                With the reviewed source build, run this command on the same
+                file to verify Bob’s balance without opening a database or
+                connecting to peers. It checks one history against the expected
+                tip. The report cannot tell you whether a stronger branch exists
+                elsewhere.
+              </p>
+              <CommandExample
+                label="Source build · Read-only verification"
+                text={`./rld verify-branch --input "$LAB/branch.jsonl" \\
+  --expected-tip "$TIP" --address "$BOB"`}
+              />
+              <p>
+                Compare the report’s tip, state root and issued atoms with the
+                audit. Look for <code>probabilistic</code> in the finality
+                field. Independent programs can call{" "}
+                <a href={sources.applications}>rld::branch::verify</a> directly.
+              </p>
+              <h3 id="full-recovery">Recover every stored branch</h3>
+              <p>
+                This optional step uses the source build only. The branch export
+                above leaves out competing branches. To keep them too, back up
+                the stopped, unpruned node B, restore into a new directory and
+                compare the result with the tip recorded above. Use a filesystem
+                that supports hard links and leave space for a second database
+                and the backup.
+              </p>
+              <CommandExample
+                label="Source build · All branches"
+                text={`./rld backup --data "$LAB/b" --out "$LAB/history.rlda"
+./rld recover --source "$LAB/history.rlda" \\
+  --data "$LAB/restored" --expected-tip "$TIP"
+./rld audit --data "$LAB/restored" --address "$BOB"`}
+              />
+              <p>
+                Compare the state root and Bob’s balance with the original
+                audit. In practice, keep fresh backups on separate media. A
+                restored copy can only prove what it contains. See the{" "}
+                <a href={sources.archiveSpec}>archive specification</a> for
+                direct recovery from a surviving database and the limits of
+                local repair.
               </p>
             </section>
             <section className="guide-chapter" id="participate">
@@ -590,11 +660,29 @@ printf '%s\\n' "$ALICE" "$BOB" "$MINER"`}
                 competing branches. The optional second run uses the normal
                 research parameters and skips the extra fork scenario.
               </p>
+              <details>
+                <summary style={{ cursor: "pointer" }}>
+                  Build a node without wallet commands
+                </summary>
+                <p>
+                  A mining node can receive a public payout address and relay
+                  signed transfers without holding any spending keys. Build it
+                  in a separate directory so the standard client can still sign
+                  the example transfer.
+                </p>
+                <CommandExample
+                  label="Source checkout · Wallet-free node"
+                  text={`cargo build --release --locked --no-default-features \\
+  --features node --bin rld --target-dir target/node
+python3 -B tools/base_trial.py --node target/node/release/rld`}
+                />
+              </details>
               <CommandExample
                 label="Source checkout · Verification"
                 text={`cargo build --locked --release --bin rld
-cargo test --locked --all-targets
+cargo test --locked --release --all-targets
 python3 -B -m unittest discover -s clients -v
+python3 -B tools/base_trial.py
 python3 -B tools/network_trial.py`}
               />
               <CommandExample
@@ -625,8 +713,8 @@ function Network() {
     <>
       <PageHero
         eyebrow="Network status"
-        title="Open research network"
-        description="Anyone can run a node or mine on the research network. No monetary mainnet has launched. These results describe one software build. You can query a local node to see its current peers."
+        title="Mining and verification tests"
+        description="No mainnet has launched. These recorded tests show how nodes check issuance, transfer ownership and choose between competing histories. They ran on local machines."
       >
         <div className="hero-actions">
           <Button href="/download">Download the client</Button>
@@ -642,20 +730,27 @@ function Network() {
       </section>
       <section className="section soft-section">
         <div className="container narrow prose">
-          <h2>What the build verified</h2>
+          <h2>What the downloadable build verified</h2>
           <p>
             <a href={sources.evidence}>GitHub Actions run {RUN_ID}</a> tested
             revision{" "}
-            <a href={sources.revision}>{PROTOCOL_REVISION.slice(0, 8)}</a> on{" "}
-            {new Intl.ListFormat("en-US").format(CI_RESULTS.platforms)}. Each
+            <a href={`${REPOSITORY}/commit/${CLIENT_REVISION}`}>
+              {CLIENT_REVISION.slice(0, 8)}
+            </a>{" "}
+            on {new Intl.ListFormat("en-US").format(CI_RESULTS.platforms)}. Each
             x64 runner built the Rust client, ran the test suites and launched
             separate node processes on its own machine. Linux also exercised the
             desktop console in a virtual display.
           </p>
           <p>
-            The <a href={sources.trial}>network_trial.py script</a> used an
-            isolated development network with reduced mining costs. The three
-            runners did not form one distributed network.
+            The{" "}
+            <a
+              href={`${REPOSITORY}/blob/${CLIENT_REVISION}/tools/network_trial.py`}
+            >
+              network_trial.py script
+            </a>{" "}
+            used an isolated development network with reduced mining costs. The
+            three runners did not form one distributed network.
           </p>
           <h2 id="payments">One payment, checked on three nodes</h2>
           <p>
@@ -715,18 +810,39 @@ function Network() {
             label="Local status"
             text="./rld status --peer 127.0.0.1:9736"
           />
-          <h2 id="next-steps">What remains untested</h2>
+          <h2>What changed in the reviewed source</h2>
+          <p>
+            The newer{" "}
+            <a href={sources.revision}>
+              source revision {PROTOCOL_REVISION.slice(0, 8)}
+            </a>{" "}
+            includes a separate <code>--testnet</code> profile and stores
+            compact blocks in a local database. A normal restart checks the
+            local snapshot and last block. A full audit replays every branch
+            from an unpruned database. The downloadable build predates these
+            changes.
+          </p>
+          <p>
+            A <a href={sources.protocolEvidence}>separate GitHub Actions run</a>{" "}
+            passed on Linux, Windows and macOS. It included tests of recovery
+            from one complete archive. On Linux, an additional test split eight
+            local nodes into two groups, reconnected them and checked the
+            resulting history.
+          </p>
+          <TextLink href="/developers#full-recovery">
+            Try an all-branch recovery
+          </TextLink>
+          <h2 id="next-steps">What remains open</h2>
           <p>
             These trials do not measure sustained public throughput, recovery
             across regions or the cost of keeping years of competing histories.
-            The current node holds accounts and full block histories in memory
-            and replays the committed journal at startup.
+            The public testnet profile still awaits deployment across multiple
+            hosts and a 30-day observation period.
           </p>
           <p>
             Long-term fee funding, agreement with an independently written
             client and an independent assessment of the complete software remain
-            open. Compact ledger proofs and cross-network settlement are
-            unavailable.
+            open. Cross-network settlement is outside the current protocol.
           </p>
           <div className="guide-next-links">
             <Button href={sources.scope}>Read the test limits</Button>
@@ -777,7 +893,7 @@ function Resources() {
       items: [
         [
           "White paper",
-          "Read the rules for proof of work, account payments and selection between branches.",
+          "See how the digital mine and mint issue RLD, record transfers and preserve history.",
           "/whitepaper",
         ],
         [
@@ -821,7 +937,7 @@ function Resources() {
           "/rld",
         ],
         [
-          "How payments work",
+          "On-chain transfers",
           "Trace a transfer before and after a competing history wins.",
           "/how-it-works",
         ],
@@ -876,9 +992,29 @@ function Resources() {
           sources.peer,
         ],
         [
-          "Journal recovery",
-          "See how a restart checks committed data and handles interrupted writes.",
+          "Issuance and balances",
+          "Check the subsidy, fee accounting and supply limit.",
+          sources.issuance,
+        ],
+        [
+          "Mining",
+          "Check the work target and block validity rules.",
+          sources.mining,
+        ],
+        [
+          "Independent applications",
+          "Verify an exported branch without a wallet, database or network connection.",
+          sources.applications,
+        ],
+        [
+          "Ledger storage",
+          "See how nodes save blocks and restore local state on restart.",
           sources.recovery,
+        ],
+        [
+          "Single-node recovery",
+          "Check what one complete archive can rebuild and which errors it can repair.",
+          sources.archiveSpec,
         ],
         [
           "Offline history",
@@ -941,7 +1077,7 @@ function FAQ() {
       <PageHero
         eyebrow="FAQ"
         title="Frequently asked questions"
-        description="Find out how to join the research network, mine, check a transfer and recover after a disconnection."
+        description="Find out how to mine RLD, verify issuance, recover the ledger and distinguish on-chain transfers from future payment applications."
       />
       <section className="section">
         <div className="container narrow">

@@ -3,9 +3,9 @@ import { createHash } from "node:crypto";
 import { readFileSync, readdirSync } from "node:fs";
 import { test } from "node:test";
 import { downloads } from "../src/lib/downloads";
-import { PROTOCOL_REVISION, RUN_ID, sources } from "../src/lib/site";
+import { CLIENT_REVISION, RUN_ID, sources } from "../src/lib/site";
 
-test("the three client ZIPs match the artifact digests for the reviewed source", () => {
+test("the three client ZIPs match the artifact digests for their own build", () => {
   const root = "public/downloads/";
   const manifest = readFileSync(root + "SHA256SUMS", "utf8")
     .trim()
@@ -22,7 +22,7 @@ test("the three client ZIPs match the artifact digests for the reviewed source",
   ]);
   const names = ["SHA256SUMS"];
   for (const { platform, bytes, sha256, path } of downloads) {
-    const name = `rldcoin-${platform}-x64-${PROTOCOL_REVISION.slice(0, 8)}.zip`;
+    const name = `rldcoin-${platform}-x64-${CLIENT_REVISION.slice(0, 8)}.zip`;
     names.push(name);
     assert.equal(path, "/downloads/" + name);
     const file = readFileSync("public" + path);

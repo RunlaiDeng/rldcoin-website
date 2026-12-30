@@ -25,3 +25,10 @@ figures and original publication record describe the previous network. Its
 source code remains in the protocol repository under `legacy/committee/`.
 The succeeding paper covers the open proof-of-work implementation. The two
 networks have separate genesis rules, account histories and wallet formats.
+
+The [first open mining paper](2026-12-30-open-pow/documents/rldcoin-whitepaper.md)
+and its [publication record](2026-12-30-open-pow/documents/rldcoin-whitepaper-release-open-pow.json)
+describe protocol revision `e9510af1`. The directory preserves all six documents
+and both figures from [website commit a4004d85](https://github.com/RunlaiDeng/rldcoin-website/tree/a4004d85ff77dde46189c830e103b4953b83d671/public).
+To verify this edition, resolve each record path under `2026-12-30-open-pow/`
+after removing the leading `public/`.

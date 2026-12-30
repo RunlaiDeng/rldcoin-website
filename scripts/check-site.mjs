@@ -6,6 +6,16 @@ import { createHash } from "node:crypto";
 
 const base = new URL(process.argv[2] || "http://127.0.0.1:3100");
 const canonicalOrigin = "https://rldcoin.com";
+const publication = JSON.parse(
+  readFileSync(
+    new URL(
+      "../public/documents/rldcoin-whitepaper-release-open-pow.json",
+      import.meta.url,
+    ),
+    "utf8",
+  ),
+);
+const client = publication.downloadable_client;
 const documents = new Map();
 const failures = [];
 async function read(path) {
@@ -79,7 +89,11 @@ for (const url of pages) {
       !visible.includes("749999999999999999999983") ||
       !visible.includes("10²⁴") ||
       !visible.includes("Argon2id") ||
-      !visible.includes("52808498258") ||
+      !visible.includes(client.ci_run) ||
+      !visible.includes(publication.ci_run) ||
+      !visible.includes("Rldcoin: A Digital Mine and Mint") ||
+      !visible.includes("rld verify-branch") ||
+      !visible.includes("Recovery from one surviving archive") ||
       page.indexing?.includes("noindex"))
   )
     failures.push("White paper is incomplete or hidden from search");
@@ -99,14 +113,37 @@ for (const url of pages) {
       failures.push(`${url.pathname}: missing issuance budget`);
     if (
       url.pathname === "/network" &&
-      (!page.text.includes("52808498258") ||
-        !page.text.includes("e9510af1") ||
+      (!visible.includes(client.ci_run) ||
+        !visible.includes(publication.ci_run) ||
+        !visible.includes(publication.reviewed_commit) ||
+        !visible.includes(client.commit) ||
         !visible.includes("17-atom fee"))
     )
       failures.push(
         "Network: missing the reviewed source, trial amount or run",
       );
+    if (
+      url.pathname === "/" &&
+      (!visible.includes("A digital mine.") ||
+        !visible.includes("An open mint.") ||
+        !visible.includes("Miner receives") ||
+        !visible.includes("Future payment systems"))
+    )
+      failures.push("Homepage: missing mining, issuance or application scope");
+    if (
+      url.pathname === "/developers" &&
+      (!visible.includes("rld verify-branch") ||
+        !visible.includes("rld recover"))
+    )
+      failures.push("Developer guide: missing verifier or archive exercise");
     if (url.pathname === "/download") {
+      if (
+        !visible.includes(publication.reviewed_commit.slice(0, 8)) ||
+        !visible.includes(client.commit.slice(0, 8))
+      )
+        failures.push(
+          "Download: distinguish the ZIP source from the reviewed source",
+        );
       for (const name of readdirSync(
         new URL("../public/downloads/", import.meta.url),
       )) {

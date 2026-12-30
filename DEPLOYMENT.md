@@ -75,6 +75,16 @@ to compare the served ZIPs with the reviewed bytes.
 
 ## Public claims
 
+Describe Rldcoin as a digital mine and mint. Use the pinned source revision for
+the rules and source-build instructions. Keep the downloadable client commit
+and test run separate until new packages have been verified. The default
+research network differs from the optional testnet profile. Label retail,
+offline cash, AI and interstellar payment programs as future applications.
+
+Distinguish the all-branch recovery backup from a single-branch export.
+Read-only verification proves consistency with an expected tip, without
+establishing freshness, finality or cross-network spending rights.
+
 Describe the pinned source revision and verified trials. Distinguish
 low-cost development tests from the default research parameters. A block
 reward uses at most one open slot. Relay acknowledgments are provisional,
