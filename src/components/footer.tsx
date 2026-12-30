@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Logo } from "./ui";
 import {
+  HOME_TITLE,
   REPOSITORY,
   WHITEPAPER_PDF,
   WEBSITE_REPOSITORY,
@@ -50,11 +51,7 @@ export function Footer() {
             <Link href="/" aria-label="Rldcoin home">
               <Logo />
             </Link>
-            <p>
-              A digital mine and mint.
-              <br />
-              Open to independent verification.
-            </p>
+            <p>{HOME_TITLE}.</p>
           </div>
           <div className="footer-columns">
             {columns.map(([title, links]) => (

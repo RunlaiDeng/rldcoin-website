@@ -75,7 +75,9 @@ to compare the served ZIPs with the reviewed bytes.
 
 ## Public claims
 
-Describe Rldcoin as a digital mine and mint. Use the pinned source revision for
+Present Rldcoin’s vision as a peer-to-peer currency for interstellar payments.
+Keep the eight design goals separate from demonstrated capabilities. Use the
+digital mine and mint analogy for the base protocol. Use the pinned source revision for
 the rules and source-build instructions. Keep the downloadable client commit
 and test run separate until new packages have been verified. The default
 research network differs from the optional testnet profile. Label retail,

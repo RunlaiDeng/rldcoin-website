@@ -3107,7 +3107,8 @@ summary:focus-visible {
       90deg,
       rgba(3, 8, 14, 0.88) 0%,
       rgba(3, 8, 14, 0.72) 31%,
-      rgba(3, 8, 14, 0.19) 72%
+      rgba(3, 8, 14, 0.48) 63%,
+      rgba(3, 8, 14, 0.16) 86%
     ),
     linear-gradient(0deg, rgba(3, 8, 14, 0.89), transparent 43%);
 }
@@ -3553,7 +3554,7 @@ summary:focus-visible {
         rgba(3, 8, 14, 0.75) 53%,
         rgba(3, 8, 14, 0.25) 100%
       ),
-      linear-gradient(90deg, rgba(3, 8, 14, 0.45), transparent);
+      linear-gradient(90deg, rgba(3, 8, 14, 0.45), rgba(3, 8, 14, 0.15));
   }
   .cinematic-kicker {
     font-size: 10px;
@@ -4041,22 +4042,65 @@ summary:focus-visible {
   justify-content: center;
 }
 .home-horizon h1 {
-  max-width: 860px;
-  font-size: clamp(48px, 5.3vw, 78px);
+  max-width: 100%;
+  font-size: clamp(44px, 5.3vw, 78px);
   font-weight: 600;
   line-height: 1.1;
   text-transform: none;
   letter-spacing: -0.055em;
-  text-wrap: auto;
+  text-wrap: balance;
 }
 .home-horizon h1 span {
-  display: inline-block;
+  display: block;
   max-width: 100%;
   text-wrap: balance;
   color: #ecd2ac;
 }
 .home-horizon .cinematic-lead {
   max-width: 620px;
+}
+.home-goals ol {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px clamp(40px, 6vw, 92px);
+  margin: 44px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.home-goals li {
+  display: grid;
+  grid-template-columns: 2.7rem 1fr;
+  padding-top: 24px;
+  border-top: 1px solid #becacc;
+}
+.home-goals li > span {
+  color: #885825;
+  font-size: 14px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.home-goals h3 {
+  font-size: clamp(20px, 1.7vw, 24px);
+  text-wrap: balance;
+}
+.home-goals p {
+  margin-top: 10px;
+  font-size: 16px;
+  text-wrap: pretty;
+}
+@media (max-width: 760px) {
+  .home-goals ol {
+    grid-template-columns: 1fr;
+    margin-top: 30px;
+    row-gap: 22px;
+  }
+  .home-goals li {
+    grid-template-columns: 2rem 1fr;
+    padding-top: 20px;
+  }
+  .home-goals p {
+    font-size: 15px;
+  }
 }
 .home-introduction h2,
 .home-progress h2,
@@ -4310,7 +4354,7 @@ summary:focus-visible {
     padding-bottom: 60px;
   }
   .home-horizon h1 {
-    font-size: clamp(28px, 9.2vw, 59px);
+    font-size: clamp(23px, 7.65vw, 54px);
   }
   .home-horizon .cinematic-kicker {
     font-size: 10px;

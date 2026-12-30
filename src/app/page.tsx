@@ -1,10 +1,11 @@
 import Link from "next/link";
-import { ArrowRight, Download } from "lucide-react";
+import { ArrowDown, ArrowRight } from "lucide-react";
 import { Button, Eyebrow, TextLink } from "@/components/ui";
 import { MintExample } from "@/components/mint-example";
 import { HeroVideo } from "@/components/hero-video";
 import {
   BUDGET,
+  HOME_TITLE,
   INTRO,
   WHITEPAPER_PDF,
   pageMetadata,
@@ -12,7 +13,42 @@ import {
   sources,
 } from "@/lib/site";
 
-export const metadata = pageMetadata("A digital mine and mint", INTRO, "/");
+export const metadata = pageMetadata(HOME_TITLE, INTRO, "/");
+
+const goals = [
+  [
+    "Radical simplicity",
+    "Keep the rules simple enough for anyone to understand, implement and verify.",
+  ],
+  [
+    "Maximum decentralization",
+    "Let anyone mine, run a node and check the ledger without a central authority’s permission.",
+  ],
+  [
+    "Minimal node costs",
+    "Keep storage, bandwidth and computing needs low enough to run a full node on everyday hardware.",
+  ],
+  [
+    "Maximum data resilience",
+    "Rebuild the ledger and balances offline even if only one complete archive survives.",
+  ],
+  [
+    "A stable economic model",
+    "Keep issuance predictable over the long term and sustain mining incentives even after the last RLD is issued.",
+  ],
+  [
+    "Post-quantum security",
+    "Resist quantum attacks and allow cryptographic algorithms to evolve while keeping past transactions verifiable.",
+  ],
+  [
+    "Independence from the founders",
+    "Keep the network running on its own even if the founders stop maintaining the software.",
+  ],
+  [
+    "Freedom to build",
+    "Let anyone create new payment systems on RLD without asking for permission.",
+  ],
+] as const;
 
 export default function Home() {
   return (
@@ -37,27 +73,49 @@ export default function Home() {
         <HeroVideo />
         <div className="cinematic-shade" aria-hidden="true" />
         <div className="container cinematic-hero-content">
-          <p className="cinematic-kicker">Rldcoin / Proof of work</p>
+          <p className="cinematic-kicker">Rldcoin / Our vision</p>
           <h1 id="home-mission-title">
-            A digital mine.
-            <br />
-            <span>An open mint.</span>
+            A peer-to-peer currency <span>for interstellar payments.</span>
           </h1>
           <p className="cinematic-lead">
-            Anyone can mine RLD. Every full node checks how much a block can
-            issue, who can spend it and whether the balances add up.
+            People on distant worlds should be able to send RLD directly to one
+            another and verify each payment for themselves.
           </p>
           <div className="cinematic-actions">
-            <Link className="cinematic-button" href="/download">
-              Get the test client <Download size={18} aria-hidden="true" />
-            </Link>
+            <a className="cinematic-button" href="#goals">
+              Explore our goals <ArrowDown size={18} aria-hidden="true" />
+            </a>
             <Link className="cinematic-text-link" href="/whitepaper">
               Read the white paper <ArrowRight size={17} aria-hidden="true" />
             </Link>
           </div>
           <p className="home-reality">
-            No mainnet has launched. Research balances have no monetary value.
+            Today, transfers work only within a single research network. No
+            mainnet has launched. Test RLD has no monetary value.
           </p>
+        </div>
+      </section>
+
+      <section
+        id="goals"
+        className="section home-goals soft-section"
+        aria-labelledby="home-goals-title"
+      >
+        <div className="container">
+          <h2 id="home-goals-title">Eight design goals</h2>
+          <ol>
+            {goals.map(([title, description], index) => (
+              <li key={title}>
+                <span aria-hidden="true">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <div>
+                  <h3>{title}</h3>
+                  <p>{description}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
@@ -69,13 +127,14 @@ export default function Home() {
         <div className="container">
           <div className="section-heading">
             <div>
-              <Eyebrow>Mining and issuance</Eyebrow>
+              <Eyebrow>The base protocol</Eyebrow>
               <h2 id="home-introduction-title">How much can one block mint?</h2>
             </div>
             <p>
-              One issuance slot opens every second until the limit is reached. A
-              block uses one available slot to mint 1 RLD. Every full node
-              rejects a block that claims even one atom too much.
+              The base protocol acts as a digital mine and mint. Anyone can
+              mine. One issuance slot opens every second until the limit is
+              reached. A block can use one open slot to mint 1 RLD. Every full
+              node checks that amount.
             </p>
           </div>
           <MintExample>
@@ -160,9 +219,10 @@ export default function Home() {
             <article>
               <h3>Future payment systems</h3>
               <p>
-                Retail payments, digital cash, AI agents and interstellar
-                payments belong in separate applications. The current ledger
-                supports transfers within one network only.
+                Anyone can build on RLD. Retail payments, digital cash, AI
+                agents and interstellar payments would each need their own
+                applications. The current ledger supports transfers within one
+                network only.
               </p>
               <TextLink href="/about#future-applications">
                 Explore future applications

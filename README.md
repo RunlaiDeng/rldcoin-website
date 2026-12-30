@@ -6,7 +6,9 @@ The English public information website for [rldcoin.com](https://rldcoin.com).
 
 This repository contains the website, concise design explanations, interactive relay and
 transfer illustrations, and the [Rldcoin white paper](https://rldcoin.com/whitepaper).
-Rldcoin is a digital mine and mint. The base protocol governs open mining,
+Rldcoin’s vision is a peer-to-peer currency for interstellar payments.
+The [eight design goals](https://rldcoin.com/#goals) guide that work.
+The base protocol acts as a digital mine and mint. It governs open mining,
 limited issuance, signed transfers and independent ledger verification.
 Retail payments, digital cash, AI agents and interstellar payments are future
 applications to develop separately. The [protocol and node code](https://github.com/RunlaiDeng/rldcoin)

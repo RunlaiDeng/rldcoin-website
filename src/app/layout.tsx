@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
-import { INTRO, SITE } from "@/lib/site";
+import { HOME_TITLE, INTRO, SITE } from "@/lib/site";
 import "./globals.css";
 
 const manrope = localFont({
@@ -20,7 +20,7 @@ const dmSans = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   title: {
-    default: "Rldcoin — A digital mine and mint",
+    default: `Rldcoin — ${HOME_TITLE}`,
     template: "%s | Rldcoin",
   },
   description: INTRO,

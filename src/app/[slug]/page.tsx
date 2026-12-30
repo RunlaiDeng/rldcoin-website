@@ -9,6 +9,7 @@ import { NetworkStatusPanel } from "@/components/network-status";
 import {
   CLIENT_REVISION,
   CONTENT_REVIEW_DATE,
+  HOME_TITLE,
   NETWORK_ID,
   PROTOCOL_REVISION,
   RUN_ID,
@@ -74,17 +75,20 @@ function About() {
     <>
       <PageHero
         eyebrow="About Rldcoin"
-        title="A digital mine and mint"
-        description="Rldcoin is an open protocol for issuing RLD and recording who can spend it. Anyone can mine a block or run a full node to check the ledger independently."
-      />
+        title={HOME_TITLE}
+        description="Rldcoin aims to let people on distant worlds pay each other directly. Today, anyone can mine research RLD, run a full node and verify transfers within a single network."
+      >
+        <TextLink href="/#goals">Explore the eight design goals</TextLink>
+      </PageHero>
       <section className="section">
         <div className="container narrow prose">
           <h2>Who can create RLD?</h2>
           <p>
-            The mine is open to anyone who can produce a valid proof of work.
-            The mint is a rule every full node checks. When a miner proposes a
-            block, each node calculates how much new RLD the block can issue. It
-            rejects a block that claims even one extra atom.
+            The base protocol acts as a digital mine and mint. The mine is open
+            to anyone who can produce a valid proof of work. The mint is a rule
+            every full node checks. When a miner proposes a block, each node
+            calculates how much new RLD the block can issue. It rejects a block
+            that claims even one extra atom.
           </p>
           <p>
             The ledger starts empty. The lifetime limit is{" "}
@@ -893,7 +897,7 @@ function Resources() {
       items: [
         [
           "White paper",
-          "See how the digital mine and mint issue RLD, record transfers and preserve history.",
+          "See how the base protocol issues RLD, records transfers and preserves history.",
           "/whitepaper",
         ],
         [

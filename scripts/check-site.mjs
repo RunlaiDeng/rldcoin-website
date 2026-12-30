@@ -122,14 +122,59 @@ for (const url of pages) {
       failures.push(
         "Network: missing the reviewed source, trial amount or run",
       );
-    if (
-      url.pathname === "/" &&
-      (!visible.includes("A digital mine.") ||
-        !visible.includes("An open mint.") ||
+    if (url.pathname === "/") {
+      const mission = "A peer-to-peer currency for interstellar payments";
+      const headline = visible
+        .match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.[1]
+        .replace(/<[^>]*>/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+      if (
+        headline !== mission + "." ||
+        !visible.includes("<title>" + mission + " | Rldcoin</title>") ||
+        !["og:title", "twitter:title"].every((property) =>
+          visible.includes(property + '" content="' + mission + ' | Rldcoin"'),
+        )
+      )
+        failures.push(
+          "Homepage: the headline and sharing titles must match the mission",
+        );
+      const goals =
+        visible.match(
+          /<section\b[^>]*id="goals"[^>]*>([\s\S]*?)<\/section>/,
+        )?.[1] ?? "";
+      const headings = [...goals.matchAll(/<h3>([^<]+)<\/h3>/g)].map(
+        (m) => m[1],
+      );
+      const expected = [
+        "Radical simplicity",
+        "Maximum decentralization",
+        "Minimal node costs",
+        "Maximum data resilience",
+        "A stable economic model",
+        "Post-quantum security",
+        "Independence from the founders",
+        "Freedom to build",
+      ];
+      if (
+        !visible.includes('href="#goals"') ||
+        headings.length !== expected.length ||
+        expected.some((title, index) => headings[index] !== title) ||
+        !goals.includes("cryptographic algorithms to evolve") ||
+        !goals.includes("new payment systems on RLD")
+      )
+        failures.push(
+          "Homepage: missing a design goal or the link to the goals",
+        );
+      if (
+        !visible.includes("within a single research network") ||
         !visible.includes("Miner receives") ||
-        !visible.includes("Future payment systems"))
-    )
-      failures.push("Homepage: missing mining, issuance or application scope");
+        !visible.includes("Future payment systems")
+      )
+        failures.push(
+          "Homepage: missing research, issuance or application scope",
+        );
+    }
     if (
       url.pathname === "/developers" &&
       (!visible.includes("rld verify-branch") ||

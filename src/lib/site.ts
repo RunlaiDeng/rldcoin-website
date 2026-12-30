@@ -51,8 +51,9 @@ export const CONTENT_REVIEW_DATE = new Date(REVIEWED).toLocaleDateString(
   },
 );
 export const BUDGET = `${SUPPLY_CAP.toLocaleString("en-US")} RLD`;
+export const HOME_TITLE = "A peer-to-peer currency for interstellar payments";
 export const INTRO =
-  "Rldcoin is a digital mine and mint. Anyone can mine RLD, verify its limited supply and trace transfers on an open proof-of-work ledger. Research only.";
+  "Rldcoin is a peer-to-peer currency for interstellar payments, currently in research. Explore the eight design goals and how anyone can build on RLD.";
 
 export const navigation = [
   {
@@ -108,7 +109,7 @@ export function pageMetadata(
 export const pages = {
   about: [
     "About Rldcoin",
-    "How miners propose blocks, how full nodes enforce the RLD supply limit and where future payment applications fit.",
+    "Explore Rldcoin’s vision for interstellar payments, how the base protocol issues RLD and what future payment systems would need.",
   ],
   rld: [
     "RLD & issuance",
@@ -150,7 +151,7 @@ export const pages = {
 
 export const faqs = [
   [
-    "Why call Rldcoin a digital mine and mint?",
+    "How does the base protocol act as a digital mine and mint?",
     "The mine is open to anyone willing to do the computational work of proposing a block. The mint is the issuance rule that every full node applies. No person or institution can authorize an extra reward.",
   ],
   [
@@ -212,6 +213,10 @@ export const faqs = [
   [
     "Does offline signing work like cash?",
     "An offline signature authorizes a transfer. The receiver still needs to check that the selected ledger includes it. Two isolated devices cannot rule out a conflicting spend simply by comparing signatures.",
+  ],
+  [
+    "Can I send RLD between star systems today?",
+    "No. Interstellar payments are a long-term goal. The research client only transfers RLD between addresses on the same network. A copy of the ledger lets someone verify its history, but it cannot move funds to another network.",
   ],
   [
     "Where do future payment systems fit?",
