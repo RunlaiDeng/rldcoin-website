@@ -15,7 +15,10 @@ const publication = JSON.parse(
     "utf8",
   ),
 );
-const client = publication.downloadable_client;
+const client = JSON.parse(
+  readFileSync(new URL("../src/lib/release.json", import.meta.url), "utf8"),
+);
+const clientRun = `https://github.com/RunlaiDeng/rldcoin/actions/runs/${client.run}`;
 const documents = new Map();
 const failures = [];
 async function read(path) {
@@ -98,7 +101,8 @@ for (const url of pages) {
       !visible.includes("749999999999999999999983") ||
       !visible.includes("10²⁴") ||
       !visible.includes("Argon2id") ||
-      !visible.includes(client.ci_run) ||
+      !visible.includes(publication.downloadable_client.ci_run) ||
+      !visible.includes(client.commit.slice(0, 8)) ||
       !visible.includes(publication.ci_run) ||
       visible
         .match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.[1]
@@ -124,7 +128,7 @@ for (const url of pages) {
       failures.push(`${url.pathname}: missing issuance budget`);
     if (
       url.pathname === "/network" &&
-      (!visible.includes(client.ci_run) ||
+      (!visible.includes(clientRun) ||
         !visible.includes(publication.ci_run) ||
         !visible.includes(publication.reviewed_commit) ||
         !visible.includes(client.commit) ||
@@ -222,17 +226,25 @@ for (const url of pages) {
     if (
       url.pathname === "/developers" &&
       (!visible.includes("rld verify-branch") ||
-        !visible.includes("rld recover"))
+        !visible.includes("rld recover") ||
+        !visible.includes("tools/rotation_trial.py") ||
+        !visible.includes("tools/autonomy_trial.py"))
     )
       failures.push("Developer guide: missing verifier or archive exercise");
     if (url.pathname === "/download") {
       if (
+        !visible.includes(clientRun) ||
         !visible.includes(publication.reviewed_commit.slice(0, 8)) ||
+        !visible.includes("--rotation") ||
         !visible.includes(client.commit.slice(0, 8))
       )
         failures.push(
           "Download: distinguish the ZIP source from the reviewed source",
         );
+      for (const { sha256 } of Object.values(client.files)) {
+        if (!visible.includes(sha256))
+          failures.push("Download: missing client SHA-256 " + sha256);
+      }
       for (const name of readdirSync(
         new URL("../public/downloads/", import.meta.url),
       )) {

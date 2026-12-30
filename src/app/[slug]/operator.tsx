@@ -1,7 +1,6 @@
 import {
   CLIENT_REVISION,
   NETWORK_ID,
-  PROTOCOL_REVISION,
   REPOSITORY,
   sources,
   WEBSITE_REPOSITORY,
@@ -23,17 +22,19 @@ export function OperatorGuide() {
         ["Transfer", "#payments"],
         ["Recover", "#recovery"],
         ["Tests", "#participate"],
-        ["中文手册", sources.lab],
+        [
+          "中文手册",
+          `${REPOSITORY}/blob/${CLIENT_REVISION}/docs/OPERATIONS.zh-CN.md`,
+        ],
       ]}
     >
       <Part id="install" title="Choose one build">
         <p>
-          Use Bash with Python 3 on macOS or Linux. Choose the{" "}
-          <a href="/download">ZIP build {CLIENT_REVISION.slice(0, 8)}</a> for a
-          short trial or compile{" "}
-          <a href={sources.revision}>source {PROTOCOL_REVISION.slice(0, 8)}</a>{" "}
-          for the read-only verifier and full recovery. Keep the same build
-          throughout this exercise.
+          Use Bash with Python 3 on macOS or Linux. Download{" "}
+          <a href="/download">build {CLIENT_REVISION.slice(0, 8)}</a> or compile
+          that revision. Both support read-only verification and recovery of
+          every stored branch. Keep the same build throughout the exercise.
+          After extracting the ZIP, run <code>chmod +x rld</code>.
         </p>
         <details>
           <summary>Build from source</summary>
@@ -42,7 +43,7 @@ export function OperatorGuide() {
             label="Bash"
             text={`git clone ${REPOSITORY}.git
 cd rldcoin
-git checkout --detach ${PROTOCOL_REVISION}
+git checkout --detach ${CLIENT_REVISION}
 cargo build --locked --release --bin rld
 cd target/release`}
           />
@@ -177,12 +178,11 @@ printf '%s\\n' "$ALICE" "$BOB" "$MINER"`}
         </p>
         <h3 id="verify-branch">Read-only check</h3>
         <p>
-          With the source build, verify the file without importing it or
-          contacting a peer. The <a href={sources.verifier}>verifier</a> reports
-          on this branch alone.
+          Verify the file without importing it or contacting a peer. The{" "}
+          <a href={sources.verifier}>verifier</a> reports on this branch alone.
         </p>
         <Command
-          label="A · Source build"
+          label="Terminal A"
           text={
             './rld verify-branch --input "$LAB/branch.jsonl" --expected-tip "$TIP" --address "$BOB"'
           }
@@ -190,12 +190,12 @@ printf '%s\\n' "$ALICE" "$BOB" "$MINER"`}
       </Part>
       <Part id="full-recovery" title="Recover every branch">
         <p>
-          The source build can save all branches in an unpruned store. Use an
-          empty destination on a filesystem with hard links. Allow space for
-          another database and a backup.
+          The client can save all branches in an unpruned store. Use an empty
+          destination on a filesystem with hard links. Allow space for another
+          database and a backup.
         </p>
         <Command
-          label="A · Source build"
+          label="Terminal A"
           text={`./rld backup --data "$LAB/b" --out "$LAB/history.rlda"
 ./rld recover --source "$LAB/history.rlda" --data "$LAB/restored" --expected-tip "$TIP"
 ./rld audit --data "$LAB/restored" --address "$BOB"`}
@@ -208,7 +208,7 @@ printf '%s\\n' "$ALICE" "$BOB" "$MINER"`}
       </Part>
       <Part id="participate" title="Reproduce the trials">
         <p>
-          Run these commands from the reviewed source root. The local
+          Run these commands from the source checkout root. The local
           development tests use lower mining costs. Add <code>--full-cost</code>{" "}
           to the network trial for the default research work parameters.
         </p>
@@ -220,6 +220,21 @@ python3 -B -m unittest discover -s clients
 python3 -B tools/base_trial.py
 python3 -B tools/network_trial.py`}
         />
+        <details>
+          <summary>Reproduce the additional local trials</summary>
+          <p>
+            The first two trials use temporary directories, local addresses and
+            full-cost mining. The other two use synthetic account data and
+            assumed block intervals. They require no public peers.
+          </p>
+          <Command
+            label="Bash · Source root"
+            text={`python3 -B tools/autonomy_trial.py
+python3 -B tools/rotation_trial.py
+cargo run --locked --release --example accounts_trial -- 1000000
+cargo run --locked --release --example economy`}
+          />
+        </details>
         <details>
           <summary>Test a node built without a wallet</summary>
           <Command

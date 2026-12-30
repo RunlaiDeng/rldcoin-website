@@ -74,7 +74,8 @@ For client updates, download the original x64 ZIP archives from the verified
 main workflow and compare both the ZIP digests and every internal SHA256SUMS
 entry. Check that network.json identifies the expected network ID,
 `open-research` and `monetary: false`. Retain the binary archives without
-modification. Update the names and digests in `src/lib/downloads.ts` and
+modification. Update the commit, workflow run, date, test totals, artifact IDs, lengths and
+digests in `src/lib/release.json`. Replace the three ZIPs and
 `public/downloads/SHA256SUMS` together. Run the site audit after publication
 to compare the served ZIPs with the reviewed bytes.
 
@@ -84,7 +85,7 @@ Present Rldcoin’s vision as a peer-to-peer currency for interstellar payments.
 Keep the eight design goals separate from demonstrated capabilities. Use the
 digital mine and mint analogy for the base protocol. Use the pinned source revision for
 the rules and source-build instructions. Keep the downloadable client commit
-and test run separate until new packages have been verified. The default
+and test run independent of the publication snapshot. The default
 research network differs from the optional testnet profile. Label retail,
 offline cash, AI and interstellar payment programs as future applications.
 

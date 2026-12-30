@@ -1,3 +1,5 @@
+import release from "./release.json";
+
 const ATOMS = 10n ** 24n;
 
 // The operator guide and the process test both spend one quarter of a reward.
@@ -12,8 +14,8 @@ export const TRIAL = {
 
 export const CI_RESULTS = {
   platforms: ["Ubuntu 24.04", "Windows Server 2022", "macOS 26 Intel"],
-  rustTests: 29,
-  clientTests: 9,
+  rustTests: release.rustTests,
+  clientTests: release.clientTests,
 } as const;
 
 export function formatRld(atoms: string | bigint): string {

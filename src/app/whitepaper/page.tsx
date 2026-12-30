@@ -9,6 +9,8 @@ import {
 } from "lucide-react";
 import { TechnicalFigure } from "@/components/technical-figure";
 import {
+  CLIENT_REVISION,
+  PAPER_CLIENT_REVISION,
   pageMetadata,
   WEBSITE_REPOSITORY,
   WHITEPAPER_PDF,
@@ -137,6 +139,23 @@ function Passage({ value, first }: { value: string; first: boolean }) {
       );
     if (!diagram) throw new Error("Expected a local white paper diagram");
     return <TechnicalFigure url={diagram[2]} caption={diagram[1]} />;
+  }
+  // Keep the publication snapshot available next to the current download.
+  if (value.includes(PAPER_CLIENT_REVISION)) {
+    return (
+      <>
+        <p>
+          The{" "}
+          <a href="/download">current ZIPs ({CLIENT_REVISION.slice(0, 8)})</a>{" "}
+          include compact storage, all-branch recovery and the separate testnet
+          profile.
+        </p>
+        <details>
+          <summary>Package information at publication</summary>
+          <p>{richText(value)}</p>
+        </details>
+      </>
+    );
   }
   return <p id={first ? "abstract" : undefined}>{richText(value)}</p>;
 }

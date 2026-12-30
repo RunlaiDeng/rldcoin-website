@@ -48,13 +48,13 @@ export default function Nodes() {
         <p>
           <strong>One branch.</strong> A stopped, unpruned node can export its
           selected history. Obtain the expected tip independently. The{" "}
-          <a href="/developers#verify-branch">source verifier</a> checks the
+          <a href="/developers#verify-branch">read-only verifier</a> checks the
           file from genesis without touching a database. A newer history may
           exist elsewhere.
         </p>
         <p>
           <strong>Every stored branch.</strong> The{" "}
-          <a href={sources.build}>reviewed source</a> can rebuild the ledger
+          <a href="/download">downloadable client</a> can rebuild the ledger
           from one complete, readable database or portable backup. With intact
           framing, digests and parity it can repair one damaged logical data
           page per stripe. A missing record can still prevent recovery.

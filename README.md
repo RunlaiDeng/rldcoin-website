@@ -99,10 +99,12 @@ October publication at its original commit. Original bytes are preserved in
 
 ### Download provenance
 
-The [download page](src/app/download/page.tsx) serves the exact x64 client ZIPs for `e9510af1`
-from [the main build](https://github.com/RunlaiDeng/rldcoin/actions/runs/52808498258).
+The [download page](src/app/download/page.tsx) serves original x64 client ZIPs.
+The [client release record](src/lib/release.json) identifies the commit, workflow
+run, test counts, publication date and three artifact digests. The white paper
+retains the package reference from its publication date.
 Preserve the ZIP bytes. Check the workflow source revision and artifact digests
-before updating [the download manifest](src/lib/downloads.ts), the files in
+before updating the client release record, the files in
 [public/downloads](public/downloads) and the checksums. The tests compare
 the published file lengths and digests with the manifest. The builds are for
 research on Windows, Intel macOS and Linux. Do not describe the client as

@@ -7,14 +7,17 @@ import {
   HOME_TITLE,
   NETWORK_ID,
   PROTOCOL_REVISION,
-  CLIENT_REVISION,
+  PAPER_CLIENT_REVISION,
   PROTOCOL_RUN_ID,
-  RUN_ID,
+  PAPER_RUN_ID,
   REPOSITORY,
   CONTENT_REVIEW_DATE,
   sources,
   WHITEPAPER_RELEASE,
 } from "../src/lib/site";
+
+// This snapshot stays verifiable after a new client ships.
+const publicationRun = `${REPOSITORY}/actions/runs/${PAPER_RUN_ID}`;
 
 test("Paper, overview and status agree with the reviewed revision and issuance budget", () => {
   for (const file of [
@@ -33,8 +36,8 @@ test("Paper, overview and status agree with the reviewed revision and issuance b
       "17 atoms",
       "0.25 RLD",
       PROTOCOL_RUN_ID,
-      RUN_ID,
-      CLIENT_REVISION,
+      PAPER_RUN_ID,
+      PAPER_CLIENT_REVISION,
       "digital mine and mint",
       "interstellar",
       "archive",
@@ -58,8 +61,8 @@ test("Paper, overview and status agree with the reviewed revision and issuance b
       assert.ok(
         link[1].includes(PROTOCOL_REVISION) ||
           link[1] === sources.protocolEvidence ||
-          link[1] === sources.evidence ||
-          link[1] === `${REPOSITORY}/tree/${CLIENT_REVISION}`,
+          link[1] === publicationRun ||
+          link[1] === `${REPOSITORY}/tree/${PAPER_CLIENT_REVISION}`,
         link[1],
       );
     }
@@ -87,8 +90,8 @@ test("the publication matches its source, PDF, figures and related documents", (
   const source = readFileSync(receipt.canonical_markdown.path, "utf8");
   assert.equal(receipt.measured_commit, PROTOCOL_REVISION);
   assert.equal(receipt.ci_run, sources.protocolEvidence);
-  assert.equal(receipt.downloadable_client.commit, CLIENT_REVISION);
-  assert.equal(receipt.downloadable_client.ci_run, sources.evidence);
+  assert.equal(receipt.downloadable_client.commit, PAPER_CLIENT_REVISION);
+  assert.equal(receipt.downloadable_client.ci_run, publicationRun);
   assert.equal(
     receipt.title,
     "Rldcoin: A Peer-to-Peer Currency for Interstellar Payments",

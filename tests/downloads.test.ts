@@ -2,8 +2,33 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync, readdirSync } from "node:fs";
 import { test } from "node:test";
+import release from "../src/lib/release.json";
+import { CI_RESULTS } from "../src/lib/network";
 import { downloads } from "../src/lib/downloads";
 import { CLIENT_REVISION, RUN_ID, sources } from "../src/lib/site";
+
+test("the visible build details come from one client release record", () => {
+  assert.match(CLIENT_REVISION, /^[0-9a-f]{40}$/);
+  assert.equal(release.commit, CLIENT_REVISION);
+  assert.equal(String(release.run), RUN_ID);
+  assert.match(release.date, /^\d{4}-\d{2}-\d{2}$/);
+  assert.deepEqual(Object.keys(release.files).sort(), [
+    "linux",
+    "macos",
+    "windows",
+  ]);
+  assert.equal(new Set(downloads.map((d) => d.artifact)).size, 3);
+  assert.equal(new Set(downloads.map((d) => d.sha256)).size, 3);
+  for (const n of [
+    release.run,
+    CI_RESULTS.rustTests,
+    CI_RESULTS.clientTests,
+    ...downloads.map((d) => d.artifact),
+  ])
+    assert.ok(Number.isSafeInteger(n) && n > 0);
+  assert.equal(CI_RESULTS.rustTests, release.rustTests);
+  assert.equal(CI_RESULTS.clientTests, release.clientTests);
+});
 
 test("the three client ZIPs match the artifact digests for their own build", () => {
   const root = "public/downloads/";

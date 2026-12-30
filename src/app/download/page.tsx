@@ -1,6 +1,7 @@
 import { Download } from "lucide-react";
 import { downloads } from "@/lib/downloads";
 import {
+  CLIENT_DATE,
   CLIENT_REVISION,
   PROTOCOL_REVISION,
   REPOSITORY,
@@ -13,7 +14,7 @@ import s from "./download.module.css";
 
 export const metadata = pageMetadata(
   "Download Rldcoin",
-  "Download and verify the x64 research client for Windows, Intel macOS or Linux. Find the source build for archive recovery and read-only verification.",
+  "Download and verify the x64 research client for Windows, Intel macOS or Linux. Includes archive recovery and read-only verification.",
   "/download",
 );
 
@@ -37,12 +38,13 @@ export default function Downloads() {
     >
       <Part title="Choose your system">
         <p>
-          These packages run the original{" "}
+          All three ZIPs use{" "}
           <a href={`${REPOSITORY}/commit/${CLIENT_REVISION}`}>
-            open-research build {CLIENT_REVISION.slice(0, 8)}
-          </a>
-          . Each ZIP includes the command-line client and an optional Chinese
-          desktop console.
+            build {CLIENT_REVISION.slice(0, 8)}
+          </a>{" "}
+          dated {CLIENT_DATE}. Each includes the command-line client, an
+          optional Chinese desktop console, read-only verification and recovery
+          from a complete archive.
         </p>
         <div className={s.packages}>
           {downloads.map(({ label, platform, arch, path, bytes, sha256 }) => (
@@ -81,13 +83,36 @@ export default function Downloads() {
           ))}
         </div>
         <p>
-          For the separate testnet profile, wallet-free build, read-only
-          verifier or all-branch recovery,{" "}
-          <a href="/developers#install">
-            compile source {PROTOCOL_REVISION.slice(0, 8)}
-          </a>
-          . Keep each build and network in its own directory.
+          The default network is <code>open-research</code>. Select{" "}
+          <code>--testnet</code> for the separate test network. Back up your
+          data before upgrading. Keep each network in its own directory. The{" "}
+          <a href={sources.revision}>
+            white paper source {PROTOCOL_REVISION.slice(0, 8)}
+          </a>{" "}
+          remains available for reproducing the published trials.
         </p>
+      </Part>
+      <Part title="What changed">
+        <p>
+          The client now shares unchanged account data between snapshots. You
+          can make a portable backup of every branch on an unpruned node or
+          verify one branch without running a node. See the{" "}
+          <a href="/network#client-trials">local test results</a>.
+        </p>
+        <details>
+          <summary>Optional signing key rehearsal</summary>
+          <p>
+            Only the isolated <code>--rotation</code> network accepts ML-DSA-87
+            signatures, starting at block 3. Existing networks still use
+            ML-DSA-65. Keep the rehearsal wallet and its address separate from
+            your other networks.
+          </p>
+          <a
+            href={`${REPOSITORY}/blob/${CLIENT_REVISION}/spec/OPEN_POW.md#spending-key-upgrade-rehearsal`}
+          >
+            Read the upgrade rules
+          </a>
+        </details>
       </Part>
       <Part title="Check before starting">
         <p>

@@ -280,12 +280,12 @@ function Trials() {
       links={[
         ["Repeat the tests", "/developers#participate"],
         [
-          "Implementation status",
+          "Status at publication",
           "/documents/rldcoin-implementation-status.md",
         ],
       ]}
     >
-      <Part title="Reviewed source">
+      <Part title="White paper reference build">
         <p>
           <a href={sources.revision}>
             Revision {PROTOCOL_REVISION.slice(0, 8)}
@@ -301,7 +301,7 @@ function Trials() {
           limits say nothing about sustained throughput.
         </p>
       </Part>
-      <Part title="Downloadable build">
+      <Part title="Downloadable build" id="client-trials">
         <p>
           The <a href="/download">three ZIPs</a> come from{" "}
           <a href={`${REPOSITORY}/commit/${CLIENT_REVISION}`}>
@@ -316,8 +316,34 @@ function Trials() {
               "Platforms",
               new Intl.ListFormat("en-US").format(CI_RESULTS.platforms),
             ],
-            ["Rust tests per platform", CI_RESULTS.rustTests],
+            ["Default Rust tests per platform", CI_RESULTS.rustTests],
             ["Client tests per platform", CI_RESULTS.clientTests],
+          ]}
+        />
+        <p>
+          On Linux, two local nodes restarted after the first node left. They
+          mined two more blocks, processed two payments and supplied the history
+          to a fresh node. A separate trial verified both ML-DSA-65 and
+          ML-DSA-87 signatures after restoring a backup.
+        </p>
+        <p>
+          In a local test with one million synthetic accounts, memory use after
+          loading fell by about 13%. Building that table from unordered
+          addresses took about 2.3 times as long. The economic model covers five
+          scenarios over 10,000 simulated years. Once issuance ends, an empty
+          block earns no fees or subsidy.
+        </p>
+        <Links
+          items={[
+            [
+              "Account measurements",
+              `${REPOSITORY}/blob/${CLIENT_REVISION}/docs/RESOURCES.zh-CN.md`,
+            ],
+            [
+              "Issuance scenarios",
+              `${REPOSITORY}/blob/${CLIENT_REVISION}/docs/ECONOMY.zh-CN.md`,
+            ],
+            ["Reproduce the trials", "/developers#participate"],
           ]}
         />
       </Part>
@@ -528,8 +554,8 @@ function Credits() {
     >
       <Part title="Earth from orbit">
         <p>
-          The social preview and the Earth marker in the voyage illustration
-          use a frame from{" "}
+          The social preview and the Earth marker in the voyage illustration use
+          a frame from{" "}
           <a href="https://commons.wikimedia.org/wiki/File:Earth_Views_from_the_International_Space_Station.webm">
             NASA’s Earth Views from the International Space Station
           </a>

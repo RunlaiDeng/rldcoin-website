@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import release from "./release.json";
 import { SUPPLY_CAP } from "./issuance";
 
 export const SITE = "https://rldcoin.com";
@@ -7,11 +8,14 @@ export const WEBSITE_REPOSITORY =
   "https://github.com/RunlaiDeng/rldcoin-website";
 export const PROTOCOL_REVISION = "53ff90af889679ea5487ca0a2b9e775bc4eff420";
 export const PROTOCOL_RUN_ID = "52852920966";
-// Published ZIPs keep the revision and evidence of their own build.
-export const CLIENT_REVISION = "e9510af1ce155a34cb9f7ba550cf5bd3bd2a76f8";
+// The paper records the package available on its publication date.
+export const PAPER_CLIENT_REVISION = "e9510af1ce155a34cb9f7ba550cf5bd3bd2a76f8";
+export const PAPER_RUN_ID = "52808498258";
+export const CLIENT_REVISION = release.commit;
+export const CLIENT_DATE = release.date;
+export const RUN_ID = String(release.run);
 export const NETWORK_ID =
   "85faf483a864762b553692f2d6ab8f08dcbddbb9eb6f23d882552945d0f3e0eb";
-export const RUN_ID = "52808498258";
 const source = `${REPOSITORY}/blob/${PROTOCOL_REVISION}`;
 export const sources = {
   build: `${source}/README.md`,

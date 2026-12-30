@@ -1,0 +1,24 @@
+{
+  "clientTests": 14,
+  "commit": "830abb6dcf5005969b90a671c4ad9c15a679a970",
+  "date": "2026-12-30",
+  "files": {
+    "linux": {
+      "artifact": 18284498970,
+      "bytes": 3174138,
+      "sha256": "9d48ab9bbca1eed0c958f9d35e1155747c3ff21a926321e9e73fa615923f22a7"
+    },
+    "macos": {
+      "artifact": 18283924637,
+      "bytes": 3115016,
+      "sha256": "f9a721bd42df80a118453e031179c3ee4f84769ca0d2c14e57f0c960b45fd85f"
+    },
+    "windows": {
+      "artifact": 18284268531,
+      "bytes": 2639745,
+      "sha256": "6793d34486af3a7192006915bef6ad84ec0d0f9f6da0d1c8c7aec8389493922e"
+    }
+  },
+  "run": 52857774100,
+  "rustTests": 63
+}
