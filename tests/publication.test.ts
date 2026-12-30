@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import {
   BUDGET,
+  HOME_TITLE,
   NETWORK_ID,
   PROTOCOL_REVISION,
   CLIENT_REVISION,
@@ -22,6 +23,7 @@ test("Paper, overview and status agree with the reviewed revision and issuance b
     "rldcoin-implementation-status.md",
   ]) {
     const document = readFileSync("public/documents/" + file, "utf8");
+    assert.ok(document.toLowerCase().includes(HOME_TITLE.toLowerCase()), file);
     for (const term of [
       BUDGET,
       PROTOCOL_REVISION,
@@ -87,7 +89,30 @@ test("the publication matches its source, PDF, figures and related documents", (
   assert.equal(receipt.ci_run, sources.protocolEvidence);
   assert.equal(receipt.downloadable_client.commit, CLIENT_REVISION);
   assert.equal(receipt.downloadable_client.ci_run, sources.evidence);
-  assert.equal(receipt.title, "Rldcoin: A Digital Mine and Mint");
+  assert.equal(
+    receipt.title,
+    "Rldcoin: A Peer-to-Peer Currency for Interstellar Payments",
+  );
+  assert.ok(receipt.scope.startsWith(HOME_TITLE));
+  const goalSection = source
+    .split("## Eight design goals")[1]
+    ?.split("## 1. ")[0];
+  assert.ok(goalSection, "Design goals must precede the numbered chapters");
+  const goals = goalSection
+    .split("\n")
+    .filter((row) => row.startsWith("| "))
+    .slice(2);
+  assert.equal(goals.length, 8);
+  const status = readFileSync(
+    "public/documents/rldcoin-implementation-status.md",
+    "utf8",
+  );
+  const home = readFileSync("src/app/page.tsx", "utf8");
+  for (const row of goals) {
+    const goal = row.split("|")[1].trim();
+    assert.ok(status.includes("| " + goal + " |"), goal);
+    assert.ok(home.includes('"' + goal + '"'), goal);
+  }
   assert.ok(source.startsWith(`# ${receipt.title}\n`));
   for (const term of [
     "verify-branch",
@@ -101,9 +126,9 @@ test("the publication matches its source, PDF, figures and related documents", (
   }
   assert.equal(receipt.network_id, NETWORK_ID);
   assert.ok(source.includes(receipt.measured_commit));
-  assert.equal(source.match(/^## /gm)?.length, 12);
+  assert.equal(source.match(/^## \d+\. /gm)?.length, 12);
   assert.equal(source.match(/^!\[/gm)?.length, receipt.figures.length);
-  assert.equal(receipt.pdf.pages, 13);
+  assert.equal(receipt.pdf.pages, 14);
   for (const entry of [
     receipt.canonical_markdown,
     receipt.pdf,

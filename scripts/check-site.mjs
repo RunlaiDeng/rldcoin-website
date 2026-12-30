@@ -85,13 +85,19 @@ for (const url of pages) {
   if (
     url.pathname === "/whitepaper" &&
     ((visible.match(/<h2 id="\d+-/g) || []).length !== 12 ||
-      (visible.match(/<table\b/g) || []).length !== 7 ||
+      (visible.match(/<table\b/g) || []).length !== 8 ||
+      !visible.includes(
+        '<h2 id="eight-design-goals">Eight design goals</h2>',
+      ) ||
+      !visible.includes('href="#eight-design-goals"') ||
       !visible.includes("749999999999999999999983") ||
       !visible.includes("10²⁴") ||
       !visible.includes("Argon2id") ||
       !visible.includes(client.ci_run) ||
       !visible.includes(publication.ci_run) ||
-      !visible.includes("Rldcoin: A Digital Mine and Mint") ||
+      visible
+        .match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.[1]
+        .replace(/<[^>]+>/g, "") !== publication.title ||
       !visible.includes("rld verify-branch") ||
       !visible.includes("Recovery from one surviving archive") ||
       page.indexing?.includes("noindex"))

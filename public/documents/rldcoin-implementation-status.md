@@ -1,10 +1,29 @@
 # Rldcoin implementation status
 
-30 December 2026 · A digital mine and mint
+30 December 2026 · A peer-to-peer currency for interstellar payments
+
+Rldcoin aims to let people on distant worlds send RLD directly to one another and verify each transfer themselves. Today the research client can transfer RLD only between addresses on the same network. Nodes can exchange a history by file after a communications gap. That exchange cannot settle a payment between two independent ledgers.
 
 **No mainnet has launched. Research balances have no monetary value.** This report describes [source revision 53ff90af](https://github.com/RunlaiDeng/rldcoin/tree/53ff90af889679ea5487ca0a2b9e775bc4eff420) and the [protocol specification](https://github.com/RunlaiDeng/rldcoin/blob/53ff90af889679ea5487ca0a2b9e775bc4eff420/spec/OPEN_POW.md). Earlier committee records describe a separate network. The current client cannot import those wallets, account balances or data directories.
 
-The [monetary base](https://github.com/RunlaiDeng/rldcoin/blob/53ff90af889679ea5487ca0a2b9e775bc4eff420/src/mint.rs) defines issuance, transfers and supply accounting. No founder key or external application can change balances by submitting a receipt. The [build options](https://github.com/RunlaiDeng/rldcoin/tree/53ff90af889679ea5487ca0a2b9e775bc4eff420#what-belongs-in-the-base) separate public verification, local signing, storage and live networking. A node built without the wallet can still mine, validate blocks, relay signed transfers and recover an archive.
+The base protocol acts as a digital mine and mint. Its [monetary rules](https://github.com/RunlaiDeng/rldcoin/blob/53ff90af889679ea5487ca0a2b9e775bc4eff420/src/mint.rs) define issuance, transfers and supply accounting. No founder key or external application can change balances by submitting a receipt. The [build options](https://github.com/RunlaiDeng/rldcoin/tree/53ff90af889679ea5487ca0a2b9e775bc4eff420#what-belongs-in-the-base) separate public verification, local signing, storage and live networking. A node built without the wallet can still mine, validate blocks, relay signed transfers and recover an archive.
+
+## Eight design goals and the evidence so far
+
+The [eight design goals](https://rldcoin.com/#goals) set the direction for the project. The current tests cover only part of each goal.
+
+| Design goal | What can be checked today | What remains to be shown |
+| --- | --- | --- |
+| Radical simplicity | A reader can follow the issuance rule from open slots to the exact subsidy in a block. | An independent implementation should reproduce the same state changes and branch choices. |
+| Maximum decentralization | Operators can run full nodes, select peers and mine without a founder’s permission. | Public operation must show how independently run nodes find one another and remain connected. |
+| Minimal node costs | Optional pruning limits the history of block bodies retained locally. | Long-running tests on ordinary hardware must measure bandwidth, computation and growth of indexes and account state. |
+| Maximum data resilience | One readable, unpruned archive can restore the histories it holds without any peers. | A surviving copy cannot establish its own freshness. Operators need independent backups and recovery drills. |
+| A stable economic model | Every node checks the issuance cap and the allocation of fees to miners. | It is unknown whether fees alone can sustain mining after issuance ends. |
+| Post-quantum security | The client uses ML-DSA-65 for signatures and hybrid key exchange for peer sessions. | Independent review and a tested way to change algorithms while preserving historical verification remain open. |
+| Independence from the founders | Founders have no privileged key to issue RLD or dictate which branch wins. | Independent operators and maintainers must be able to sustain the network and upgrade software without the original team. |
+| Freedom to build | Anyone can use public records to verify a branch and build a separate application. | Cross-network applications still need rules for finality and duplicate claims. |
+
+## Research network profiles
 
 The default `rld network` command reports the open-research network identifier
 

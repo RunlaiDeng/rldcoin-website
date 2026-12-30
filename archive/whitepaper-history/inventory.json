@@ -300,6 +300,54 @@
       "archive_path": "archive/whitepaper-history/2026-12-30-open-pow/documents/rldcoin-whitepaper.pdf",
       "bytes": 95235,
       "sha256": "5f20513152a8246334a10de0007b72d13a00b0918334106267f118a291ec1bcd"
+    },
+    {
+      "previous_public_path": "/diagrams/branch-selection.svg",
+      "archive_path": "archive/whitepaper-history/2026-12-30-mine-and-mint/diagrams/branch-selection.svg",
+      "bytes": 4813,
+      "sha256": "e3f954a0173d03b5f8049eb32f2acd5bf3c484cab1a657fbf4d0a95f81975770"
+    },
+    {
+      "previous_public_path": "/diagrams/slot-schedule.svg",
+      "archive_path": "archive/whitepaper-history/2026-12-30-mine-and-mint/diagrams/slot-schedule.svg",
+      "bytes": 4926,
+      "sha256": "8493d2fdb3d783ef1e4586d4dfe267b418552b01334d9379810df50fc2568025"
+    },
+    {
+      "previous_public_path": "/documents/rldcoin-implementation-status.md",
+      "archive_path": "archive/whitepaper-history/2026-12-30-mine-and-mint/documents/rldcoin-implementation-status.md",
+      "bytes": 9229,
+      "sha256": "34c85fc611477ed1254de35293333a5ee2e94951d5b8b189593aca427bf54421"
+    },
+    {
+      "previous_public_path": "/documents/rldcoin-overview.md",
+      "archive_path": "archive/whitepaper-history/2026-12-30-mine-and-mint/documents/rldcoin-overview.md",
+      "bytes": 2410,
+      "sha256": "57e31d4e8c47d4cae478fbddc4cbd9c42f8915d5515d28c6f8d4867d2c99cb9d"
+    },
+    {
+      "previous_public_path": "/documents/rldcoin-overview.pdf",
+      "archive_path": "archive/whitepaper-history/2026-12-30-mine-and-mint/documents/rldcoin-overview.pdf",
+      "bytes": 23534,
+      "sha256": "70c030842384cd77e4ab52ed31e61d61f6a523d77fada0e5e842314dc7d4d2d1"
+    },
+    {
+      "previous_public_path": "/documents/rldcoin-whitepaper-release-open-pow.json",
+      "archive_path": "archive/whitepaper-history/2026-12-30-mine-and-mint/documents/rldcoin-whitepaper-release-open-pow.json",
+      "bytes": 3407,
+      "sha256": "f1b08b2205b9e318a1d75f3ade6dbe63a87478e1990125a21e281d69d0240234"
+    },
+    {
+      "previous_public_path": "/documents/rldcoin-whitepaper.md",
+      "archive_path": "archive/whitepaper-history/2026-12-30-mine-and-mint/documents/rldcoin-whitepaper.md",
+      "bytes": 26300,
+      "sha256": "ed0f5faae8978bead318377cbee7ac732f96f4e5911829d060810819efcfaca3"
+    },
+    {
+      "previous_public_path": "/documents/rldcoin-whitepaper.pdf",
+      "archive_path": "archive/whitepaper-history/2026-12-30-mine-and-mint/documents/rldcoin-whitepaper.pdf",
+      "bytes": 99410,
+      "sha256": "5ddcd71ce2ef1942491b302fcf0f47ad80c013d725d3c3255d7d48e61fd0d52c"
     }
   ]
 }

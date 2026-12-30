@@ -1,4 +1,4 @@
-# Rldcoin: A Digital Mine and Mint
+# Rldcoin: A Peer-to-Peer Currency for Interstellar Payments
 
 Runlai Deng
 
@@ -6,17 +6,40 @@ dengrunlai@gmail.com · rldcoin.com
 
 30 December 2026
 
-**Abstract.** Rldcoin is an open protocol for issuing and transferring a limited supply of RLD. Anyone can compete to mine a block. Each full node independently calculates the exact subsidy the rules allow. Together these two functions form a digital mine and mint.
+**Abstract.** Rldcoin aims to let people on distant worlds send RLD directly to one another and verify each payment for themselves. A receiver may spend years out of contact with the sender. What evidence must survive the journey, and how can the receiver tell whether the same funds were spent elsewhere?
 
-The ledger starts empty. Each accepted block adds either zero or one RLD, up to a lifetime limit of 4,096,000,000 RLD. We follow a miner’s first reward through a signed transfer of 0.25 RLD. The 17 atoms paid in fees change hands without adding to supply. A competing branch shows why confirmations can change.
+The base protocol gives both parties a common set of rules for issuing RLD, checking transfers and reconstructing balances. Anyone can mine. Each full node independently checks the lifetime limit of 4,096,000,000 RLD. We trace a payment of 0.25 RLD and show how a competing history can reverse it.
 
-A single complete archive can preserve the evidence needed to reconstruct balances offline. We describe what that copy proves, what it cannot recover and which decisions future payment applications must make for themselves.
+One complete archive can preserve a history for independent verification. A copy alone cannot reserve funds on another network. We describe the evidence a future payment system would need to connect two communities without crediting the same RLD twice.
 
-**Research status.** No mainnet has launched. Test balances have no monetary value. Digital cash and interstellar payments are future applications outside the current protocol.
+**Research status.** The client supports transfers within a single research network. Digital cash and interstellar settlement remain long-term goals. No mainnet has launched. Test balances have no monetary value.
+
+## Eight design goals
+
+A payment system intended to outlive its original developers must let a new community verify old balances and write its own software. The following [design goals](https://rldcoin.com/#goals) guide that work. Section 10 describes what the current tests establish.
+
+| Design goal | What success would look like |
+| --- | --- |
+| Radical simplicity | A new team can implement the rules from a public specification and reproduce the same decisions on valid and invalid blocks. |
+| Maximum decentralization | Anyone can mine, run a node and verify transfers without approval from a central authority. |
+| Minimal node costs | People can run a full node on ordinary hardware. Operators can measure storage, bandwidth, memory and processing time as the ledger grows. |
+| Maximum data resilience | One complete, readable archive lets a new node reconstruct every stored branch and its balances offline. |
+| A stable economic model | Issuance remains predictable over the long term. Fees give miners an incentive to continue after the last subsidy. |
+| Post-quantum security | Spending uses post-quantum signatures. Future operators can adopt new cryptographic algorithms while retaining the ability to verify earlier records. |
+| Independence from the founders | If the founders leave, participants can keep producing and checking blocks, recover the ledger and maintain compatible software themselves. |
+| Freedom to build | Anyone can create new payment systems on RLD and independently verify the history those systems use. |
+
+### A trade-off every operator faces
+
+Keeping every block makes recovery possible. Discarding old block bodies reduces local storage. An operator can choose a smaller working node while another preserves a complete archive. A community that keeps only pruned copies loses the ability to replay its entire history from those copies.
+
+### What distance changes
+
+Two communities can follow the same rules and still see different histories for years. A payment application must tell its users which evidence it has received, what it can verify locally and which decisions must wait for a reply.
 
 ## 1. Who can issue RLD?
 
-Imagine two miners who find valid work at the same height. Both would like to collect a reward. A full node first checks each block against its own parent. It then chooses one history. Even when it keeps both blocks on disk, the node never adds the two branches’ rewards together.
+The base protocol acts as a digital mine and mint. Mining is the work of proposing a block. Issuance is the amount of new RLD that the rules allow in an accepted block. A miner can do valid work and earn only fees when no issuance slot is available.
 
 ### The mine is open
 
@@ -248,7 +271,7 @@ The automated network trials use reduced work costs and local connections. They 
 
 ## 11. Preserving the ability to verify
 
-Imagine a future reader with an archive and no computer capable of running the original binary. What would that reader need to reconstruct a balance? A network name and a PDF would be insufficient. A replacement verifier needs exact historical rules and examples that distinguish correct from incorrect behavior.
+Suppose the founders have stopped maintaining the software and the original binary no longer runs. A community with an archive can write a replacement verifier if it also has the historical rules, algorithm definitions and examples that distinguish valid records from invalid ones.
 
 ### A record worth preserving
 
@@ -263,7 +286,7 @@ Imagine a future reader with an archive and no computer capable of running the o
 
 The current code uses big-endian fixed-width integers in commitments. Text fields carry a 64-bit byte count. JSON encodes atom amounts as canonical decimal strings. The state commitment includes total issuance, the number of accounts and each sorted address with its balance and last spend number.
 
-An independent verifier should reproduce these results from the public history, including points where two branches tie or a payment loses confirmation. It should also agree on which malformed records to reject. Matching the last balance alone can conceal different intermediate decisions.
+An independent verifier should reproduce decisions at branch ties, reversals and malformed inputs. A future change of signature algorithm would need a public activation rule, a way to move spending authority and tests covering both sides of the transition. The present trials do not demonstrate such a migration.
 
 ### Checking a branch from an independent application
 
@@ -277,7 +300,7 @@ The report lists the tip, state root, total work and issuance. An optional addre
 
 ## 12. Where payment applications begin
 
-The base protocol defines how RLD enters circulation, how its holder authorizes a transfer and how a node reconstructs the resulting balance. Future payment programs can use these records while choosing their own interfaces, operating procedures and risk limits.
+Anyone can build a payment system on RLD. Two people on the same network can use different wallets and still verify the same transfer. People on independent networks also need a shared rule for when a debit on one ledger can justify a credit on the other.
 
 ### What separate programs would need to establish
 
@@ -290,9 +313,9 @@ The base protocol defines how RLD enters circulation, how its holder authorizes 
 
 ### A ship carries a copy of the ledger
 
-A crew leaving Earth can take a verified history aboard. If the crew and Earth independently spend the same balance, ordinary branch selection may later undo one of those transfers. Keeping two copies preserves evidence. It cannot give both communities independent spending rights.
+A ship leaves Earth with a verified record of Alice’s 1 RLD balance. Alice signs a payment to Bob aboard the ship. Back on Earth, another payment from the same balance may already be confirmed. Bob can verify the signature and replay the history aboard the ship. He cannot see what happened on Earth after departure.
 
-A future interstellar payment system would need a verifiable way to reserve or remove funds at the source, define when that decision is final and handle missing receipts. Waiting longer alone cannot establish that a recipient never received the funds. Enforcing these conditions may require a protocol upgrade adopted by node operators.
+One future design could reserve the funds on Earth before departure. Bob would need evidence that the reservation is final and can be redeemed only once. A lost receipt could leave Earth uncertain whether Bob received the funds. A refund based only on silence could let both parties spend the same RLD. Enforcing a safe reservation and refund rule may require a protocol upgrade adopted by node operators.
 
 ### Current priorities
 

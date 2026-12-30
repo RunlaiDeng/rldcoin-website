@@ -3,7 +3,7 @@
   "status": "RESEARCH_PUBLICATION",
   "document_date": "2026-12-30",
   "publication_version_label": null,
-  "title": "Rldcoin: A Digital Mine and Mint",
+  "title": "Rldcoin: A Peer-to-Peer Currency for Interstellar Payments",
   "author": "Runlai Deng",
   "reader": "https://rldcoin.com/whitepaper",
   "artifact_repository": "https://github.com/RunlaiDeng/rldcoin-website",
@@ -15,14 +15,14 @@
   "network_id": "85faf483a864762b553692f2d6ab8f08dcbddbb9eb6f23d882552945d0f3e0eb",
   "canonical_markdown": {
     "path": "public/documents/rldcoin-whitepaper.md",
-    "bytes": 26300,
-    "sha256": "ed0f5faae8978bead318377cbee7ac732f96f4e5911829d060810819efcfaca3"
+    "bytes": 28611,
+    "sha256": "6c28cec446654c6c1a0bc3a90a1190c172ef9f6397f37fc9713624b2793f68c6"
   },
   "pdf": {
     "path": "public/documents/rldcoin-whitepaper.pdf",
-    "bytes": 99410,
-    "sha256": "5ddcd71ce2ef1942491b302fcf0f47ad80c013d725d3c3255d7d48e61fd0d52c",
-    "pages": 13
+    "bytes": 103507,
+    "sha256": "8c59797a915ab775ce7a1d60579904c436abef1d6e38e0f7ae42d258cdc21c16",
+    "pages": 14
   },
   "figures": [
     {
@@ -39,30 +39,30 @@
   "supporting_documents": [
     {
       "path": "public/documents/rldcoin-overview.md",
-      "bytes": 2410,
-      "sha256": "57e31d4e8c47d4cae478fbddc4cbd9c42f8915d5515d28c6f8d4867d2c99cb9d"
+      "bytes": 2758,
+      "sha256": "23284e17c0a1c9de8f2c418810052d17542cdf93d22388f42879e96eb2f53d51"
     },
     {
       "path": "public/documents/rldcoin-overview.pdf",
-      "bytes": 23534,
-      "sha256": "70c030842384cd77e4ab52ed31e61d61f6a523d77fada0e5e842314dc7d4d2d1",
+      "bytes": 23944,
+      "sha256": "44a3e819af1a5c14682917dacf89a9e384a933057f496f5e717a2a0e1c71fcee",
       "pages": 1
     },
     {
       "path": "public/documents/rldcoin-implementation-status.md",
-      "bytes": 9229,
-      "sha256": "34c85fc611477ed1254de35293333a5ee2e94951d5b8b189593aca427bf54421"
+      "bytes": 11634,
+      "sha256": "bd8fe9ebcbfcef9d077c6e973b7b9e3fd9b090d0c2fc5df80671c56e15fee907"
     }
   ],
   "predecessor": {
-    "receipt": "archive/whitepaper-history/2026-12-30-open-pow/documents/rldcoin-whitepaper-release-open-pow.json",
-    "sha256": "def3fd3e7ec897fd5dede60102dbc77be7ae3a8427fdec56e8c5a7d4093e899a",
-    "canonical_markdown_sha256": "e463721ea4668d2f045ae6087520911e8896538a5b651624dba8c7ee460836d8",
-    "pdf_sha256": "5f20513152a8246334a10de0007b72d13a00b0918334106267f118a291ec1bcd",
+    "receipt": "archive/whitepaper-history/2026-12-30-mine-and-mint/documents/rldcoin-whitepaper-release-open-pow.json",
+    "sha256": "f1b08b2205b9e318a1d75f3ade6dbe63a87478e1990125a21e281d69d0240234",
+    "canonical_markdown_sha256": "ed0f5faae8978bead318377cbee7ac732f96f4e5911829d060810819efcfaca3",
+    "pdf_sha256": "5ddcd71ce2ef1942491b302fcf0f47ad80c013d725d3c3255d7d48e61fd0d52c",
     "protocol_markdown_path": "spec/OPEN_POW.md"
   },
-  "scope": "Rldcoin is a digital mine and mint. The paper covers the monetary rules, optional wallet and node builds, read-only branch verification and recovery from a single complete archive. The website maintains this publication separately from the protocol source. The downloadable client predates the new archive and verifier features.",
-  "limitations": "Single-host trials use research balances. Full recovery depends on the surviving archive and covers only the history it contains. No mainnet, independent audit or cross-network settlement is claimed. Retail payments, digital cash, AI agents and interstellar payments are future application work.",
+  "scope": "A peer-to-peer currency for interstellar payments. The paper sets out eight design goals and describes the research protocol for open mining, bounded issuance, signed transfers, independent verification and recovery from one complete archive. The downloadable client predates the new archive and verifier features.",
+  "limitations": "Interstellar settlement is a long-term goal. The research client supports transfers within one network only. Recovery covers the history retained in a readable archive. The reported tests ran on single hosts. No mainnet, independent audit or completed migration between signature algorithms is claimed.",
   "downloadable_client": {
     "commit": "e9510af1ce155a34cb9f7ba550cf5bd3bd2a76f8",
     "ci_run": "https://github.com/RunlaiDeng/rldcoin/actions/runs/52808498258",

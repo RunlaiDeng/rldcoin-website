@@ -10,8 +10,8 @@ import {
 } from "@/lib/site";
 
 export const metadata = pageMetadata(
-  "White paper",
-  "Read the Rldcoin white paper on open mining, limited issuance, signed transfers, recovery from one archive and the scope of future payment applications.",
+  "White paper · A peer-to-peer currency for interstellar payments",
+  "Read the eight design goals, see how a research node verifies RLD and explore what a future interstellar payment system would need to prove.",
   "/whitepaper",
 );
 
@@ -146,7 +146,12 @@ export default function Whitepaper() {
       <section className="whitepaper-hero">
         <div className="container narrow">
           <p className="eyebrow plain">WHITE PAPER · {publicationDate}</p>
-          <h1>{heading.slice(2)}</h1>
+          <h1 className="paper-title">
+            {heading
+              .slice(2)
+              .split(/(\S+-\S+)/)
+              .map((part, i) => (i % 2 ? <span key={i}>{part}</span> : part))}
+          </h1>
           <p className="whitepaper-byline">
             {author} · <a href={`mailto:${email}`}>{email}</a> · {website}
           </p>
@@ -179,6 +184,15 @@ export default function Whitepaper() {
             <PaperBlock key={index} block={block} />
           ))}
           <aside className="whitepaper-history">
+            <a
+              href={
+                WEBSITE_REPOSITORY +
+                "/blob/d92bc1b186da826b710a238237d32cec2ff11edf/public/documents/rldcoin-whitepaper.pdf"
+              }
+            >
+              Earlier paper · A Digital Mine and Mint
+            </a>
+            <br />
             <a
               href={`${WEBSITE_REPOSITORY}/blob/a4004d85ff77dde46189c830e103b4953b83d671/public/documents/rldcoin-whitepaper.pdf`}
             >

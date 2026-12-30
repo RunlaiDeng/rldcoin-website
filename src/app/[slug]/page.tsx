@@ -897,7 +897,7 @@ function Resources() {
       items: [
         [
           "White paper",
-          "See how the base protocol issues RLD, records transfers and preserves history.",
+          "Read the eight design goals, how nodes verify RLD today and what interstellar payments would require.",
           "/whitepaper",
         ],
         [

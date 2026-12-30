@@ -32,3 +32,10 @@ describe protocol revision `e9510af1`. The directory preserves all six documents
 and both figures from [website commit a4004d85](https://github.com/RunlaiDeng/rldcoin-website/tree/a4004d85ff77dde46189c830e103b4953b83d671/public).
 To verify this edition, resolve each record path under `2026-12-30-open-pow/`
 after removing the leading `public/`.
+
+[A Digital Mine and Mint](2026-12-30-mine-and-mint/documents/rldcoin-whitepaper.md)
+covers protocol revision `53ff90af`. Its [publication record](2026-12-30-mine-and-mint/documents/rldcoin-whitepaper-release-open-pow.json)
+identifies the earlier downloadable client separately. The six documents and
+two figures match [website commit d92bc1b1](https://github.com/RunlaiDeng/rldcoin-website/tree/d92bc1b186da826b710a238237d32cec2ff11edf/public).
+To verify these files, replace the `public/` prefix in each record path with
+`2026-12-30-mine-and-mint/` and compare the lengths and SHA-256 digests.

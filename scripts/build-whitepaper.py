@@ -31,6 +31,7 @@ X, R = (W - WIDTH) / 2, (W + WIDTH) / 2
 INK, TEXT, BRONZE, MUTED = "#102d3b", "#243d48", "#925d24", "#46636e"
 LINE = HexColor("#becfd3")
 COLUMNS = {
+    "Design goal": (.31, .69),
     "Participant": (.255, .745),
     "Check": (.24, .76),
     "Address": (.18, .41, .41),
@@ -152,15 +153,20 @@ def render(source, output):
     current = intro
     for block in blocks:
         if block.startswith("## "):
-            number, name = block[3:].split(". ", 1)
-            if int(number) != len(sections) + 1:
-                raise ValueError("Section out of order")
+            name = block[3:]
+            if not sections:
+                if name != "Eight design goals":
+                    raise ValueError("Expected the design goals before section 1")
+            else:
+                number, name = name.split(". ", 1)
+                if int(number) != len(sections):
+                    raise ValueError("Section out of order")
             current = []
             sections.append((name, current))
         else:
             current.append(block)
-    if len(sections) != 12:
-        raise ValueError("Expected twelve sections")
+    if len(sections) != 13:
+        raise ValueError("Expected the goals and twelve technical sections")
 
     pdf = Canvas(str(output), pagesize=A4, invariant=True, lang="en")
     published = datetime.strptime(date, "%d %B %Y").strftime("D:%Y%m%d000000Z")
@@ -172,9 +178,11 @@ def render(source, output):
     pdf.bookmarkPage("contents")
     pdf.addOutlineEntry("Abstract and contents", "contents")
     frame(pdf, date, 1, len(sections) + 1)
-    prefix, subtitle = title.split(": ", 1)
-    label(pdf, X, H - 106, prefix + ":", 32, INK, font="Display")
-    label(pdf, X, H - 142, subtitle, 26, INK, font="Display")
+    topic, purpose = title.split(" for ", 1)
+    lines = (topic, "for " + purpose)
+    title_size = min(28, WIDTH / max(pdfmetrics.stringWidth(s, "Display", 1) for s in lines))
+    for i, line in enumerate(lines):
+        label(pdf, X, H - 104 - i * 35, line, title_size, INK, font="Display")
     label(pdf, X, H - 174, author, 12, BRONZE)
     label(pdf, X + 90, H - 174, contact, 10.6, MUTED, font="Body")
     pdf.linkURL("mailto:" + contact.split()[0], (X + 90, H - 180, X + 213, H - 161))
@@ -184,10 +192,12 @@ def render(source, output):
     if y < 265:
         raise ValueError("Abstract intersects the contents")
     label(pdf, X, 239, "Contents", 13, INK, font="Display")
+    label(pdf, R, 239, sections[0][0], 11, BRONZE, True)
+    pdf.linkRect("", "s0", (R - 112, 233, R, 255))
     pdf.setStrokeColor(LINE)
     pdf.setLineWidth(.6)
     pdf.line(X, 228, R, 228)
-    for n, (name, _) in enumerate(sections, 1):
+    for n, (name, _) in enumerate(sections[1:], 1):
         x = X + ((n - 1) // 6) * 245
         y = 205 - ((n - 1) % 6) * 24
         label(pdf, x, y, f"{n:02}", 9, BRONZE)
@@ -197,13 +207,14 @@ def render(source, output):
         pdf.linkRect("", f"s{n}", (x, y - 5, x + 225, y + 14))
     pdf.showPage()
 
-    for n, (name, blocks) in enumerate(sections, 1):
+    for n, (name, blocks) in enumerate(sections):
         pdf.bookmarkPage(f"s{n}")
-        pdf.addOutlineEntry(f"{n}. {name}", f"s{n}")
-        frame(pdf, date, n + 1, len(sections) + 1)
-        label(pdf, X, H - 102, f"{n:02}", 16, BRONZE, font="Display")
+        pdf.addOutlineEntry(f"{n}. {name}" if n else name, f"s{n}")
+        frame(pdf, date, n + 2, len(sections) + 1)
+        if n:
+            label(pdf, X, H - 102, f"{n:02}", 16, BRONZE, font="Display")
         title_size = min(21.8, (WIDTH - 36) / pdfmetrics.stringWidth(name, "Display", 1))
-        label(pdf, X + 35, H - 102, name, title_size, INK, font="Display")
+        label(pdf, X + (35 if n else 0), H - 102, name, title_size, INK, font="Display")
         top = H - 125
         for step in range(23):
             size = 12.1 - step * .1
