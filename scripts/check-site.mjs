@@ -228,6 +228,8 @@ for (const url of pages) {
       (!visible.includes("rld verify-branch") ||
         !visible.includes("rld recover") ||
         !visible.includes("tools/rotation_trial.py") ||
+        !visible.includes("tools/mainnet_trial.py") ||
+        !visible.includes("--example slh_capacity") ||
         !visible.includes("tools/autonomy_trial.py"))
     )
       failures.push("Developer guide: missing verifier or archive exercise");
@@ -236,6 +238,10 @@ for (const url of pages) {
         !visible.includes(clientRun) ||
         !visible.includes(publication.reviewed_commit.slice(0, 8)) ||
         !visible.includes("--rotation") ||
+        !visible.includes("--mainnet-candidate") ||
+        !visible.includes("SLH-DSA-SHA2-192s") ||
+        !visible.includes("Older clients cannot read new fork records") ||
+        !visible.includes("cannot start a monetary mainnet") ||
         !visible.includes(client.commit.slice(0, 8))
       )
         failures.push(

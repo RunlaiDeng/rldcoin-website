@@ -83,9 +83,17 @@ export default function Downloads() {
           ))}
         </div>
         <p>
+          <strong>
+            Before upgrading, stop the node and back up its entire data
+            directory.
+          </strong>{" "}
+          Older clients cannot read new fork records. To roll back, restore your
+          previous backup. Keep wallet backups separate.
+        </p>
+        <p>
           The default network is <code>open-research</code>. Select{" "}
-          <code>--testnet</code> for the separate test network. Back up your
-          data before upgrading. Keep each network in its own directory. The{" "}
+          <code>--testnet</code> for the separate test network. Keep each
+          network in its own directory. The{" "}
           <a href={sources.revision}>
             white paper source {PROTOCOL_REVISION.slice(0, 8)}
           </a>{" "}
@@ -94,23 +102,36 @@ export default function Downloads() {
       </Part>
       <Part title="What changed">
         <p>
-          The client now shares unchanged account data between snapshots. You
-          can make a portable backup of every branch on an unpruned node or
-          verify one branch without running a node. See the{" "}
+          The new{" "}
+          <a href={`${REPOSITORY}/blob/${CLIENT_REVISION}/spec/V2.md`}>
+            V2 rehearsal
+          </a>{" "}
+          adjusts mining difficulty sooner when blocks are slow. Nodes update
+          the state root using only the affected parts of the account table and
+          exchange smaller history pages. See the{" "}
           <a href="/network#client-trials">local test results</a>.
         </p>
+        <p>
+          These ZIPs cannot start a monetary mainnet. To try V2 locally, run the{" "}
+          <a href="/developers#participate">four-node exercise</a> from the
+          source repository. It selects <code>--mainnet-candidate</code> on the
+          command line with a temporary start time, new wallets and an empty
+          ledger. No test balances carry over.
+        </p>
         <details>
-          <summary>Optional signing key rehearsal</summary>
+          <summary>Which signing keys can I use?</summary>
           <p>
-            Only the isolated <code>--rotation</code> network accepts ML-DSA-87
-            signatures, starting at block 3. Existing networks still use
-            ML-DSA-65. Keep the rehearsal wallet and its address separate from
-            your other networks.
+            ML-DSA-65 remains the default. From block 3, V2 also accepts
+            SLH-DSA-SHA2-192s signatures. To switch, create a new wallet and
+            transfer funds to its address on the same network. The larger
+            signatures leave room for fewer transfers per block.
           </p>
-          <a
-            href={`${REPOSITORY}/blob/${CLIENT_REVISION}/spec/OPEN_POW.md#spending-key-upgrade-rehearsal`}
-          >
-            Read the upgrade rules
+          <p>
+            The separate <code>--rotation</code> exercise still tests ML-DSA-87.
+            The default research and test networks keep their existing rules.
+          </p>
+          <a href={`${REPOSITORY}/blob/${CLIENT_REVISION}/spec/SPENDING.md`}>
+            Read the spending rules
           </a>
         </details>
       </Part>

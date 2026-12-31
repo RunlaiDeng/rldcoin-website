@@ -221,6 +221,30 @@ python3 -B tools/base_trial.py
 python3 -B tools/network_trial.py`}
         />
         <details>
+          <summary>Rehearse V2 with four local nodes</summary>
+          <p>
+            The exercise creates a temporary ledger, wallets and loopback peers.
+            It checks a change of signing algorithm, a competing branch and two
+            independent recoveries. The second command tests how many mixed
+            signatures fit in one block. Both use test funds.
+          </p>
+          <Command
+            label="Bash · Source root"
+            text={`python3 -B tools/mainnet_trial.py
+cargo run --locked --release --example slh_capacity`}
+          />
+          <p>
+            The{" "}
+            <a
+              href={`${REPOSITORY}/blob/${CLIENT_REVISION}/docs/RELEASE.zh-CN.md`}
+            >
+              release guide
+            </a>{" "}
+            explains how to verify a proposed genesis independently. No official
+            start time has been set.
+          </p>
+        </details>
+        <details>
           <summary>Reproduce the additional local trials</summary>
           <p>
             The first two trials use temporary directories, local addresses and

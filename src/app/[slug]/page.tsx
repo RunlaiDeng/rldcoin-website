@@ -137,8 +137,10 @@ function Currency() {
       <Part id="mining" title="The block reward">
         <p>
           Miners search for an Argon2id result that meets the work requirement.
-          Nodes adjust difficulty every 32 blocks, aiming for ten seconds
-          between blocks.
+          The research and test networks adjust difficulty every 32 blocks. The
+          V2 rehearsal starts at difficulty 4, adjusts every eight blocks and
+          halves the difficulty for each full minute between block timestamps,
+          down to 1. All three target ten seconds between blocks.
         </p>
         <p>
           When a slot is available, the block issues exactly 1 RLD to its miner.
@@ -307,8 +309,10 @@ function Trials() {
           <a href={`${REPOSITORY}/commit/${CLIENT_REVISION}`}>
             revision {CLIENT_REVISION.slice(0, 8)}
           </a>
-          . In <a href={sources.evidence}>run {RUN_ID}</a>, each runner started
-          its own local trial with reduced mining costs.
+          . In <a href={sources.evidence}>run {RUN_ID}</a>, each platform ran
+          four local V2 nodes with the proposed mainnet mining costs. A separate
+          build tested fixed genesis parameters. Only research packages are
+          available for download.
         </p>
         <Facts
           items={[
@@ -321,23 +325,38 @@ function Trials() {
           ]}
         />
         <p>
-          On Linux, two local nodes restarted after the first node left. They
-          mined two more blocks, processed two payments and supplied the history
-          to a fresh node. A separate trial verified both ML-DSA-65 and
-          ML-DSA-87 signatures after restoring a backup.
+          The nodes confirmed four transfers across nine blocks using ML-DSA-65
+          and SLH-DSA-SHA2-192s. When a heavier branch replaced a block, the
+          displaced transfer appeared once on the winning branch. A new node
+          synchronized after the first peer left. Recovery from one complete
+          archive and from a separate backup produced the same tip and balances.
         </p>
         <p>
-          In a local test with one million synthetic accounts, memory use after
-          loading fell by about 13%. Building that table from unordered
-          addresses took about 2.3 times as long. The economic model covers five
-          scenarios over 10,000 simulated years. Once issuance ends, an empty
-          block earns no fees or subsidy.
+          With one million synthetic accounts and 64 changes, the median time to
+          update the V2 state root was 4.85 ms. Recomputing it from a fresh
+          sorted table took 134.10 ms. Memory use after loading rose by 8.8%
+          compared with the previous build. These timings cover only the root
+          calculation.
+        </p>
+        <p>
+          The same 64 blocks with 63 signed transfers took 347,241 bytes in
+          compact form, down from 707,517 bytes in JSON. This comparison
+          excludes transport overhead. A new node still verifies the history
+          from genesis.
         </p>
         <Links
           items={[
             [
               "Account measurements",
               `${REPOSITORY}/blob/${CLIENT_REVISION}/docs/RESOURCES.zh-CN.md`,
+            ],
+            [
+              "Sync and storage measurements",
+              `${REPOSITORY}/blob/${CLIENT_REVISION}/docs/HISTORY.zh-CN.md`,
+            ],
+            [
+              "V2 rehearsal and recovery",
+              `${REPOSITORY}/blob/${CLIENT_REVISION}/docs/READINESS.zh-CN.md`,
             ],
             [
               "Issuance scenarios",
