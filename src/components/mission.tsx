@@ -1,4 +1,5 @@
 import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { archive, traffic } from "@/lib/benchmarks";
 import { COMPARISON_REVISION, REPOSITORY } from "@/lib/site";
 import s from "@/app/home.module.css";
 import m from "./mission.module.css";
@@ -59,7 +60,7 @@ const directions = [
     detail:
       "The proposed rules support ML-DSA-65 from block 1 and add SLH-DSA-SHA2-192s from block 3.",
     benefit:
-      "A crew could use post-quantum keys from departure and avoid a switch from classical keys mid-voyage. Larger signatures use more bandwidth.",
+      "A crew could use post-quantum keys from departure and avoid changing key types mid-voyage. The larger signatures take more data to send.",
   },
   {
     feature: "Ledger Survivability",
@@ -69,9 +70,9 @@ const directions = [
       "Bitcoin Core can reconstruct unspent outputs from a complete set of intact block files.",
     rld: "Built-in archive repair",
     detail:
-      "A single complete archive can rebuild every branch it stored. Redundant data lets the node correct limited damage offline.",
+      "A single complete archive can rebuild every branch it stored. Built-in error correction can repair limited damage offline.",
     benefit:
-      "If a page of block data is damaged in flight, the crew may be able to repair it locally. A missing block still needs another copy.",
+      "Repairing a damaged page on board could save years of waiting for a reply from Earth. A missing block still needs another copy.",
   },
   {
     feature: "Independent Verification",
@@ -83,7 +84,7 @@ const directions = [
     detail:
       "An offline verifier replays the ledger and checks balances, spend counters and total issuance against each block.",
     benefit:
-      "A crew using software written generations later can pinpoint the first block where its calculations disagree with the recorded state.",
+      "Generations later, engineers rebuilding the software can pinpoint the first block where their calculated balances differ from the recorded state.",
   },
   {
     feature: "Radical Simplicity",
@@ -95,9 +96,59 @@ const directions = [
     detail:
       "The frozen core checks signed transfers between accounts. Wallets and communication links can evolve independently.",
     benefit:
-      "A future crew can build a verifier without implementing a scripting language. Users have fewer ways to set spending conditions.",
+      "A future settlement could build a verifier without implementing a scripting language. The trade-off is fewer ways to set spending conditions.",
   },
 ] as const;
+
+function ClientBenchmarks() {
+  return (
+    <aside
+      id="benchmarks"
+      className={m.results}
+      aria-labelledby="results-title"
+    >
+      <h3 id="results-title">How much data can a node save?</h3>
+      <p>
+        These local tests compare two versions of Rldcoin. Both verified the
+        same signed payments and kept the full history.
+      </p>
+      <dl className={m.metrics}>
+        <div>
+          <dt>Less data transferred</dt>
+          <dd>
+            <strong>{traffic[0].batch.difference}</strong>
+            In a four-node test, the sender batched payments and nodes reused
+            transactions they already had. This includes three nodes syncing
+            from scratch.
+          </dd>
+        </div>
+        <div>
+          <dt>Less space on disk</dt>
+          <dd>
+            <strong>{archive.repeated.difference}</strong>
+            Across 130 blocks, 16 senders made 2,048 payments. The archive
+            stored repeated public keys once and kept every signature. Short
+            histories can take more space.
+          </dd>
+        </div>
+        <div>
+          <dt>Successful recovery checks</dt>
+          <dd>
+            <strong>
+              12 <em>of</em> 12
+            </strong>
+            Both versions rebuilt the ledger offline from a single complete
+            archive or a portable backup. Every restored chain tip and state
+            root matched.
+          </dd>
+        </div>
+      </dl>
+      <a href="/network#relay-benchmarks" className={s.inline}>
+        See the measurements and limits <ArrowUpRight size={16} aria-hidden />
+      </a>
+    </aside>
+  );
+}
 
 export function Comparison() {
   return (
@@ -246,7 +297,10 @@ export function Comparison() {
             <a href="https://developer.bitcoin.org/reference/rpc/gettxoutsetinfo.html">
               compute the unspent set hash locally
             </a>
-            . This comparison excludes Lightning and other payment layers.
+            . Bitcoin also supports{" "}
+            <a href="https://bips.dev/152/">compact block relay</a> to avoid
+            resending transactions. This comparison excludes Lightning and other
+            payment layers.
           </p>
           <p>
             <strong>Signature sizes.</strong> Rldcoin’s{" "}
@@ -259,6 +313,7 @@ export function Comparison() {
             signatures alone. Rldcoin still needs independent security review.
           </p>
         </details>
+        <ClientBenchmarks />
         <div className={s.row}>
           <a className={s.inline} href="#goals">
             Explore the eight goals <ArrowDown size={16} />

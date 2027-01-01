@@ -1,4 +1,12 @@
 import { notFound } from "next/navigation";
+import {
+  archive,
+  BASELINE,
+  BASELINE_BUILD,
+  megabytes,
+  RELAY_BUILD,
+  traffic,
+} from "@/lib/benchmarks";
 import { CI_RESULTS, TRIAL, formatRld } from "@/lib/network";
 import {
   BUDGET,
@@ -19,6 +27,7 @@ import {
   sources,
 } from "@/lib/site";
 import { Facts, Guide, Links, Part } from "./reference";
+import guide from "./guide.module.css";
 import { Command, Issuance, Payment, Reward } from "./experiments";
 import { OperatorGuide } from "./operator";
 
@@ -292,18 +301,140 @@ function Safety() {
   );
 }
 
+function RelayBenchmarks() {
+  const source = REPOSITORY + "/blob/" + RELAY_BUILD;
+  return (
+    <Part id="relay-benchmarks" title="Data transfer and archive storage">
+      <p>
+        On 1 January 2027 we ran the same signed payments through two Rldcoin
+        research builds. The newer build,{" "}
+        <a href={REPOSITORY + "/commit/" + RELAY_BUILD}>
+          {RELAY_BUILD.slice(0, 7)}
+        </a>
+        , changed how nodes send and store data. The consensus rules stayed the
+        same. The <a href="#client-trials">downloadable build</a> predates these
+        changes.
+      </p>
+      <h3>What went over the link?</h3>
+      <p>
+        The new client sends signatures as raw bytes. When a block arrives, a
+        node can reuse payments it already holds and receive the missing ones in
+        full. Nodes also reuse public keys across blocks and exchange only
+        changes to their pending transaction lists when that saves space. Every
+        node still verifies the payments.
+      </p>
+      <p>
+        Each run included 128 payments and a separate sync from an empty
+        database for every node except the one serving the history. The older
+        client sent each payment separately. We tested the newer client both
+        ways, individually and in four batches of 32.
+      </p>
+      <table className={guide.benchmark}>
+        <caption>Total across all links in three runs (MB)</caption>
+        <thead>
+          <tr>
+            <th scope="col">Test</th>
+            <th scope="col">Earlier</th>
+            <th scope="col">Newer</th>
+            <th scope="col">Saved</th>
+          </tr>
+        </thead>
+        <tbody>
+          {traffic.flatMap((test) =>
+            (["single", "batch"] as const).map((mode) => (
+              <tr key={test.nodes + "-" + mode}>
+                <th scope="row">
+                  {test.nodes} nodes,{" "}
+                  {mode === "single" ? "individual" : "batched"}
+                </th>
+                <td>{megabytes(test[mode].old)}</td>
+                <td>{megabytes(test[mode].current)}</td>
+                <td>{test[mode].difference}</td>
+              </tr>
+            )),
+          )}
+        </tbody>
+      </table>
+      <p>
+        A new node still needs the historical signatures. Initial sync alone
+        used {traffic[0].cold.difference} less data with four nodes and{" "}
+        {traffic[1].cold.difference} less with two. Older peers can still
+        connect using the original format. Savings depend on how many peers
+        upgrade and which transactions they already have.
+      </p>
+      <h3>What stayed on disk?</h3>
+      <p>
+        Across 130 blocks, 16 senders made 2,048 ML-DSA-65 payments with the
+        same set of keys. Storing a public key once for several blocks reduced
+        disk use by {archive.repeated.difference}, from{" "}
+        {megabytes(archive.repeated.old)} MB to{" "}
+        {megabytes(archive.repeated.current)} MB after database compaction.
+        Every signature remained in the archive. In a six-block history the
+        extra index increased disk use by {archive.short.difference}. Neither
+        test removed any blocks.
+      </p>
+      <p>
+        Each version restored each history three ways, from its own complete
+        database and from the two versions’ portable backups. The block count,
+        chain tip and state root matched in all 12 checks. The backup files for
+        each history had identical SHA-256 digests. To return to an older
+        client, restore a portable backup in a fresh directory. The older client
+        cannot open a database that uses shared keys.
+      </p>
+      <details>
+        <summary>Test conditions and sources</summary>
+        <p>
+          The earlier executable came from{" "}
+          <a href={REPOSITORY + "/commit/" + BASELINE_BUILD}>
+            {BASELINE_BUILD.slice(0, 8)}
+          </a>
+          . Its source and Cargo build inputs matched the baseline at{" "}
+          <a href={REPOSITORY + "/commit/" + BASELINE}>
+            {BASELINE.slice(0, 7)}
+          </a>
+          . The nodes ran on a single Linux machine.
+        </p>
+        <p>
+          Each run used 112 ML-DSA-65 and 16 SLH-DSA-SHA2-192s payments. Each
+          individual submission opened a new TLS connection. In batch mode, 32
+          payments shared one connection. After each group of 32, the publishing
+          node restarted with the next block from the same six-block history.
+          All peers had to agree on the tip and state root.
+        </p>
+        <p>
+          TCP proxies counted bytes in both directions, including submissions,
+          TLS handshakes, reconnections and synchronization. The totals exclude
+          test probes, network headers and retransmissions. One MB is 1,000,000
+          bytes. Percentages use the original byte counts. These local results
+          cannot predict the speed of an interstellar link.
+        </p>
+        <p>
+          The{" "}
+          <a href={source + "/docs/RELAY_BENCHMARK.md"}>
+            earlier trial report (Chinese)
+          </a>{" "}
+          records the same method before the reply timeout fix. The figures
+          above come from the rerun after that fix. See the{" "}
+          <a href={source + "/tools/relay_benchmark.py"}>measurement script</a>,{" "}
+          <a href={source + "/examples/relay_history.rs"}>sample generator</a>,{" "}
+          <a href={source + "/spec/OPEN_POW.md#negotiated-relay"}>
+            relay format
+          </a>{" "}
+          and <a href={source + "/spec/ARCHIVE.md"}>archive format</a>.
+        </p>
+      </details>
+    </Part>
+  );
+}
+
 function Trials() {
   return (
     <Guide
       category="Network status"
       title="What the tests show"
-      intro={
-        <>
-          Results reviewed {CONTENT_REVIEW_DATE}. The tests ran on individual
-          machines. This page does not poll live nodes.
-        </>
-      }
+      intro="The tests ran on individual machines. This page does not poll live nodes."
       links={[
+        ["Data transfer and storage", "#relay-benchmarks"],
         ["Repeat the tests", "/developers#participate"],
         [
           "Status at publication",
@@ -311,6 +442,7 @@ function Trials() {
         ],
       ]}
     >
+      <RelayBenchmarks />
       <Part title="White paper reference build">
         <p>
           <a href={sources.revision}>

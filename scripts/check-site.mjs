@@ -209,6 +209,29 @@ for (const url of pages) {
       failures.push(
         "Network: missing the reviewed source, trial amount or run",
       );
+    if (url.pathname === "/network") {
+      const relay =
+        visible.split('id="relay-benchmarks"')[1]?.split("</section>")[0] ?? "";
+      if (
+        ![
+          "/commit/7d88901",
+          "/commit/39b6e03",
+          "/commit/5c688a96",
+          "/tools/relay_benchmark.py",
+          'href="#client-trials"',
+          "73.54%",
+          "78.98%",
+          "57.40%",
+          "73.69%",
+          "20.47%",
+          "27.80%",
+          "47.34%",
+          "9.54%",
+          "12 checks",
+        ].every((term) => relay.includes(term))
+      )
+        failures.push("Network: check the relay and recovery measurements");
+    }
     const mast =
       visible.match(/<header\b[^>]*>([\s\S]*?)<\/header>/)?.[1] ?? "";
     for (const entry of ["/#goals", "/whitepaper", "/forum"])
@@ -290,12 +313,25 @@ for (const url of pages) {
           "/whitepaper#13-five-payment-modes",
           "/whitepaper#14-interstellar-payment-technology",
           "https://bips.dev/361/",
+          "https://bips.dev/152/",
           "https://developer.bitcoin.org/devguide/block_chain.html",
           "https://developer.bitcoin.org/reference/block_chain.html#block-headers",
           "https://developer.bitcoin.org/reference/rpc/gettxoutsetinfo.html",
         ].every((term) => comparison.includes(term))
       )
         failures.push("Homepage: missing comparison scope or sources");
+      const results =
+        comparison.split('id="benchmarks"')[1]?.split("</aside>")[0] ?? "";
+      if (
+        ![
+          "two versions of Rldcoin",
+          "78.98%",
+          "47.34%",
+          "12 of 12",
+          'href="/network#relay-benchmarks"',
+        ].every((term) => results.replace(/<\/?em>/g, "").includes(term))
+      )
+        failures.push("Homepage: missing benchmark results, baseline or link");
       const goals =
         visible.match(
           /<section\b[^>]*id="goals"[^>]*>([\s\S]*?)<\/section>/,
