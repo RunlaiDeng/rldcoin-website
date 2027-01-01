@@ -49,6 +49,8 @@ const directory = [
   [
     "Learn",
     [
+      ["The vision", "/#vision"],
+      ["Rldcoin vs. Bitcoin", "/#bitcoin"],
       ["Project goals", "/#goals"],
       ["About Rldcoin", "/about"],
       ["RLD issuance", "/rld"],
@@ -96,6 +98,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               <a href="/#goals">
                 <span className="fullnav">Project </span>
                 <span className="goalnav">goals</span>
+              </a>
+              <a className="fullnav" href="/#bitcoin">
+                RLD vs. Bitcoin
               </a>
               <a className="fullnav" href="/#interstellar">
                 Future payments

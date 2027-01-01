@@ -2,11 +2,16 @@
 
 **A peer-to-peer currency for interstellar payments.**
 
-[Project goals](https://rldcoin.com/#goals) · [White paper](https://rldcoin.com/whitepaper) · [Forum](https://rldcoin.com/forum)
+[The vision](https://rldcoin.com/#vision) · [Rldcoin vs. Bitcoin](https://rldcoin.com/#bitcoin) · [Project goals](https://rldcoin.com/#goals) · [White paper](https://rldcoin.com/whitepaper) · [Forum](https://rldcoin.com/forum)
 
 This repository powers [rldcoin.com](https://rldcoin.com). The [base protocol](https://github.com/RunlaiDeng/rldcoin)
 acts as a digital mine and mint. It keeps the rules for mining, issuance, signed
 transfers and independent ledger verification small so anyone can build on RLD.
+
+The homepage explores how trade could support human civilization beyond Earth.
+It compares Bitcoin’s base layer with Rldcoin’s research rules and isolated V2
+trial, with sources for each design choice. The Chinese inscription links to
+the proposed genesis rules, which postdate the downloadable client.
 
 The [five proposed payment modes](https://rldcoin.com/#interstellar) cover local
 payments, direct interstellar transfers, preauthorization, AI agents and travel

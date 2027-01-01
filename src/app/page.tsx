@@ -2,7 +2,6 @@ import {
   ArrowDown,
   ArrowDownRight,
   ArrowUpRight,
-  BookOpen,
   FileText,
   MessagesSquare,
   Orbit,
@@ -18,6 +17,7 @@ import {
   pageMetadata,
 } from "@/lib/site";
 import { Voyage } from "@/components/voyage";
+import { Comparison, Vision } from "@/components/mission";
 import s from "./home.module.css";
 
 export const metadata = pageMetadata(HOME_TITLE, INTRO, "/");
@@ -125,16 +125,16 @@ export default function Home() {
               <em>interstellar payments.</em>
             </h1>
             <p className={s.lead}>
-              Rldcoin keeps its core simple so anyone can build new payment
-              systems on RLD, from local wallets to future links between worlds.
+              Rldcoin aims to help human civilization expand beyond Earth. We’re
+              exploring how people could trade locally and send money between
+              worlds, even when messages take years to arrive.
             </p>
             <div className={s.actions}>
-              <a href="/whitepaper" className={s.primary}>
-                <BookOpen size={18} strokeWidth={1.7} />
-                Read the white paper
+              <a href="#vision" className={s.primary}>
+                Explore the vision <ArrowDown size={17} />
               </a>
-              <a href="#goals" className={s.secondary}>
-                Explore goals <ArrowDown size={17} />
+              <a href="#bitcoin" className={s.secondary}>
+                Compare with Bitcoin
               </a>
             </div>
           </div>
@@ -150,18 +150,21 @@ export default function Home() {
         </div>
       </section>
 
+      <Vision />
+      <Comparison />
+
       <section
         id="goals"
         aria-labelledby="goal-title"
         className={"shell " + s.goals}
       >
         <div className={s.intro}>
-          <p className={s.caps}>01 &nbsp; / &nbsp; Project goals</p>
+          <p className={s.caps}>03 &nbsp; / &nbsp; Project goals</p>
           <h2 id="goal-title">Eight design goals</h2>
           <p>
-            Someone far from Earth should be able to verify an old balance, run
-            a node and build a way to pay without asking the original
-            developers.
+            Generations after the first ship lands, people born on another world
+            should be able to verify the money they inherit, run their own nodes
+            and build payment systems without depending on the founders.
           </p>
           <a className={s.inline} href="/whitepaper#eight-design-goals">
             Read the design goals <ArrowUpRight size={16} />
@@ -182,7 +185,7 @@ export default function Home() {
 
       <section id="protocol" className={s.core} aria-labelledby="core-title">
         <div className="shell" id="what-is-rldcoin">
-          <p className={s.caps}>02 &nbsp; / &nbsp; The protocol today</p>
+          <p className={s.caps}>04 &nbsp; / &nbsp; The protocol today</p>
           <div className={s.split}>
             <h2 id="core-title">
               Why keep the <em>core small?</em>
@@ -243,16 +246,16 @@ export default function Home() {
         id="interstellar"
         aria-labelledby="future-title"
       >
-        <p className={s.caps}>03 &nbsp; / &nbsp; Future applications</p>
+        <p className={s.caps}>05 &nbsp; / &nbsp; Future applications</p>
         <div className={s.split}>
           <h2 id="future-title">
             Five ways to pay <em>across worlds.</em>
           </h2>
           <p>
-            These five proposed payment modes could run in independent
-            applications. Moving funds between networks would also require
-            compatible settlement rules. No interstellar payment route is live
-            today.
+            A settlement that once bought parts from Earth might one day supply
+            the next ship. These five proposed payment modes explore how that
+            trade could work. Transfers between networks still need compatible
+            settlement rules. No interstellar payment route is live today.
           </p>
         </div>
         <Voyage />
@@ -293,7 +296,7 @@ export default function Home() {
         aria-labelledby="community-title"
       >
         <div className="shell">
-          <p className={s.caps}>04 &nbsp; / &nbsp; Participate</p>
+          <p className={s.caps}>06 &nbsp; / &nbsp; Participate</p>
           <h2 id="community-title">
             Read, test, <em>discuss.</em>
           </h2>

@@ -61,8 +61,10 @@ function About() {
     <Guide
       category="About"
       title="What is Rldcoin?"
-      intro="Rldcoin aims to let people on different worlds pay each other directly. The research software lets anyone mine RLD and verify a transfer within one network."
+      intro="Rldcoin aims to help human civilization expand beyond Earth by enabling trade between distant communities. Today, anyone can mine test RLD and verify transfers within a single network."
       links={[
+        ["The vision", "/#vision"],
+        ["Rldcoin vs. Bitcoin", "/#bitcoin"],
         ["Eight design goals", "/#goals"],
         ["White paper", "/whitepaper"],
       ]}
@@ -573,8 +575,8 @@ function Credits() {
     >
       <Part title="Earth from orbit">
         <p>
-          The social preview and the Earth marker in the voyage illustration use
-          a frame from{" "}
+          The genesis inscription panel, the social preview and the Earth marker
+          in the voyage illustration use a frame from{" "}
           <a href="https://commons.wikimedia.org/wiki/File:Earth_Views_from_the_International_Space_Station.webm">
             NASA’s Earth Views from the International Space Station
           </a>

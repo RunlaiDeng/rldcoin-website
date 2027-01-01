@@ -167,6 +167,37 @@ for (const url of pages) {
         failures.push(
           "Homepage: the headline and sharing titles must match the mission",
         );
+      const vision =
+        visible.split('id="vision"')[1]?.split("</section>")[0] ?? "";
+      const comparison =
+        visible.split('id="bitcoin"')[1]?.split("</section>")[0] ?? "";
+      if (
+        !visible.includes('href="#vision"') ||
+        !visible.includes("human civilization expand beyond Earth") ||
+        !vision.includes("4.24 light-years") ||
+        !vision.includes("愿有一天，地球二字不再多余") ||
+        !vision.includes('href="#interstellar"')
+      )
+        failures.push("Homepage: missing interstellar vision or its links");
+      if (
+        !visible.includes('href="#bitcoin"') ||
+        (comparison.match(/<th scope="row">/g) || []).length !== 4 ||
+        ![
+          "Bitcoin’s base layer",
+          "isolated V2 trial",
+          "10 minutes",
+          "10 seconds",
+          "2,016 blocks",
+          "32 blocks",
+          "ML-DSA-65",
+          "10⁸ satoshis",
+          "10²⁴ atoms",
+          "no live mainnet",
+          "/spec/V2.md",
+          "https://developer.bitcoin.org/devguide/block_chain.html",
+        ].every((term) => comparison.includes(term))
+      )
+        failures.push("Homepage: missing comparison, scope or sources");
       const goals =
         visible.match(
           /<section\b[^>]*id="goals"[^>]*>([\s\S]*?)<\/section>/,

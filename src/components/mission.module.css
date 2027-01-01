@@ -1,0 +1,214 @@
+.vision {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 7vw;
+  padding-block: clamp(88px, 9.5vw, 160px);
+}
+.vision h2 {
+  margin-block: 25px;
+  font-weight: 500;
+  font-size: clamp(44px, 5vw, 82px);
+  line-height: 1.07;
+  letter-spacing: -0.062em;
+}
+.vision em {
+  display: block;
+  font-family: var(--serif);
+  font-weight: 400;
+  color: var(--gold);
+  letter-spacing: -0.055em;
+}
+.vision > div > p:not(:first-child) {
+  font-size: clamp(16px, 1.2vw, 19px);
+  line-height: 1.72;
+  color: var(--muted);
+  margin-bottom: 18px;
+  text-wrap: pretty;
+}
+.vision > div > a {
+  margin-top: 32px;
+}
+.vision p a,
+.sources a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+.vision p a:hover,
+.inscription a:hover {
+  color: var(--gold);
+}
+.inscription {
+  isolation: isolate;
+  position: relative;
+  text-align: center;
+  background: #000;
+  overflow: hidden;
+  border: 1px solid #ffffff24;
+  border-radius: 16px;
+  padding: clamp(42px, 5vw, 84px) 14px 0;
+}
+.inscription img {
+  position: absolute;
+  z-index: -1;
+  inset: auto 0 0;
+  width: 100%;
+  mask-image: linear-gradient(transparent, black 27%);
+}
+.inscription blockquote {
+  font:
+    400 clamp(20px, 2.15vw, 35px)/1.7 "Songti SC",
+    "Noto Serif CJK SC",
+    serif;
+  letter-spacing: 0.035em;
+  color: var(--gold);
+  text-wrap: balance;
+}
+.inscription figcaption {
+  margin: 23px auto 0;
+  font: italic clamp(18px, 1.55vw, 24px)/1.4 var(--serif);
+  text-wrap: balance;
+}
+.inscription a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #b7bfce;
+  font: 500 13px/1.6 var(--body);
+  margin-block: 22px 48%;
+}
+.comparison {
+  width: 100%;
+  margin-block: clamp(36px, 4vw, 64px) 24px;
+  border-collapse: collapse;
+  text-align: left;
+  table-layout: fixed;
+  line-height: 1.55;
+  font-size: clamp(15px, 1.14vw, 17px);
+}
+.comparison th,
+.comparison td {
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+  padding: 24px 22px 24px 0;
+  text-wrap: pretty;
+}
+.comparison thead th,
+.comparison td span {
+  color: var(--muted);
+  font: 500 11px/1.45 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding-block: 0 16px;
+}
+.comparison thead th:first-child {
+  width: 19%;
+}
+.comparison thead th:nth-child(2) {
+  width: 21%;
+}
+.comparison thead th:nth-child(3) {
+  width: 23%;
+}
+.comparison tr > :nth-child(3),
+.comparison tr > :nth-child(3) span {
+  color: var(--gold);
+}
+.comparison td:nth-child(3) {
+  font-weight: 650;
+}
+.comparison td span {
+  display: none;
+}
+.comparison td:last-child {
+  color: var(--muted);
+  padding-right: 0;
+}
+.comparison small {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.88em;
+  font-weight: 450;
+}
+.limit,
+.sources {
+  color: var(--muted);
+  max-width: 84ch;
+  font-size: 14px;
+  text-wrap: pretty;
+}
+.sources summary {
+  width: fit-content;
+  padding-block: 12px;
+  color: #171816;
+  font-weight: 600;
+}
+.sources p + p {
+  margin-top: 8px;
+}
+.sources a:hover,
+.sources summary:hover {
+  color: var(--gold);
+}
+@media (max-width: 960px) {
+  .vision {
+    gap: 4vw;
+  }
+  .comparison th,
+  .comparison td {
+    padding-right: 14px;
+  }
+}
+@media (max-width: 760px) {
+  .vision {
+    grid-template-columns: 1fr;
+    padding-block: 78px;
+    gap: 44px;
+  }
+  .vision h2 {
+    font-size: clamp(39px, 9vw, 56px);
+  }
+  .inscription blockquote {
+    font-size: clamp(18px, 5.15vw, 30px);
+  }
+  .comparison thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .comparison,
+  .comparison tbody {
+    display: block;
+  }
+  .comparison tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    padding-block: 24px;
+    border-top: 1px solid var(--line);
+  }
+  .comparison tr:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+  .comparison th,
+  .comparison td {
+    padding: 0;
+    border-bottom: 0;
+  }
+  .comparison tbody th {
+    grid-column: 1 / -1;
+    font: 550 21px/1.25 var(--display);
+    letter-spacing: -0.035em;
+  }
+  .comparison td span {
+    display: block;
+    padding-bottom: 5px;
+  }
+  .comparison td:last-child {
+    grid-column: 1 / -1;
+  }
+}

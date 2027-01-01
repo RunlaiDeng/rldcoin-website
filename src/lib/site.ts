@@ -57,7 +57,7 @@ export const CONTENT_REVIEW_DATE = new Date(REVIEWED).toLocaleDateString(
 export const BUDGET = `${SUPPLY_CAP.toLocaleString("en-US")} RLD`;
 export const HOME_TITLE = "A peer-to-peer currency for interstellar payments";
 export const INTRO =
-  "Rldcoin is a peer-to-peer currency for interstellar payments, currently in research. Explore the small core protocol and five proposed payment modes.";
+  "Explore Rldcoin’s research into interstellar payments, how it compares with Bitcoin and how trade could help human civilization expand beyond Earth.";
 
 export function pageMetadata(
   title: string,
