@@ -179,7 +179,7 @@ export const faqs = [
   ],
   [
     "Where does Rldcoin use post-quantum cryptography?",
-    "ML-DSA-65 signatures authorize payments and authenticate temporary peer keys. The isolated V2 rehearsal also accepts SLH-DSA-SHA2-192s for spending from block 3. TLS 1.3 uses the hybrid X25519MLKEM768 key exchange. The full system still needs independent review.",
+    "ML-DSA-65 signatures authorize payments and authenticate temporary peer keys. The isolated rehearsal also accepts SLH-DSA-SHA2-192s for spending from block 3. TLS 1.3 uses the hybrid X25519MLKEM768 key exchange. The full system still needs independent review.",
   ],
   [
     "What happens during a long disconnection?",

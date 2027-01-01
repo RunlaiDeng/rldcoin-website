@@ -84,7 +84,9 @@ for (const url of pages) {
     /<(script|svg|style)\b[^>]*>[\s\S]*?<\/\1>/gi,
     "",
   );
-  if (/\bv5\b/i.test(visible))
+  // Pinned source links may contain a historical file name.
+  const pageText = visible.replace(/<[^>]*>/g, " ");
+  if (/\bv5\b/i.test(visible) || /\bv2\b/i.test(pageText))
     failures.push(url.pathname + ": retired version label");
   if (
     url.pathname === "/whitepaper" &&
@@ -184,7 +186,7 @@ for (const url of pages) {
         (comparison.match(/<th scope="row">/g) || []).length !== 4 ||
         ![
           "Bitcoin’s base layer",
-          "isolated V2 trial",
+          "isolated trial",
           "10 minutes",
           "10 seconds",
           "2,016 blocks",

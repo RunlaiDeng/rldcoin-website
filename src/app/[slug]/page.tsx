@@ -140,7 +140,7 @@ function Currency() {
         <p>
           Miners search for an Argon2id result that meets the work requirement.
           The research and test networks adjust difficulty every 32 blocks. The
-          V2 rehearsal starts at difficulty 4, adjusts every eight blocks and
+          rehearsal starts at difficulty 4, adjusts every eight blocks and
           halves the difficulty for each full minute between block timestamps,
           down to 1. All three target ten seconds between blocks.
         </p>
@@ -312,7 +312,7 @@ function Trials() {
             revision {CLIENT_REVISION.slice(0, 8)}
           </a>
           . In <a href={sources.evidence}>run {RUN_ID}</a>, each platform ran
-          four local V2 nodes with the proposed mainnet mining costs. A separate
+          four local nodes with the proposed mainnet mining costs. A separate
           build tested fixed genesis parameters. Only research packages are
           available for download.
         </p>
@@ -335,7 +335,7 @@ function Trials() {
         </p>
         <p>
           With one million synthetic accounts and 64 changes, the median time to
-          update the V2 state root was 4.85 ms. Recomputing it from a fresh
+          update the state root was 4.85 ms. Recomputing it from a fresh
           sorted table took 134.10 ms. Memory use after loading rose by 8.8%
           compared with the previous build. These timings cover only the root
           calculation.
@@ -357,7 +357,7 @@ function Trials() {
               `${REPOSITORY}/blob/${CLIENT_REVISION}/docs/HISTORY.zh-CN.md`,
             ],
             [
-              "V2 rehearsal and recovery",
+              "Mainnet rehearsal and recovery",
               `${REPOSITORY}/blob/${CLIENT_REVISION}/docs/READINESS.zh-CN.md`,
             ],
             [

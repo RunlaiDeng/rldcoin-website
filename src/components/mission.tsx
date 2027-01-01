@@ -80,15 +80,15 @@ const differences = [
     feature: "Difficulty adjustment",
     bitcoin: "Every 2,016 blocks",
     rld: "Every 32 blocks",
-    detail: "Every 8 blocks in the V2 trial",
+    detail: "Every 8 blocks in the trial",
     benefit:
-      "A small network can respond sooner when miners leave. V2 can also lower difficulty after a 60-second gap between block timestamps.",
+      "A small network can respond sooner when miners leave. In the trial, difficulty can also fall after a 60-second gap between block timestamps.",
   },
   {
     feature: "Payment signatures",
     bitcoin: "ECDSA and Schnorr",
     rld: "ML-DSA-65",
-    detail: "V2 also tests SLH-DSA from block 3",
+    detail: "The trial adds SLH-DSA from block 3",
     benefit:
       "Rldcoin uses signatures designed to resist attacks by future quantum computers. Larger signatures leave less room in each block.",
   },
@@ -113,7 +113,7 @@ export function Comparison() {
           <p>
             Both use proof of work. These four design choices could benefit
             communities far from Earth. We compare Bitcoin’s base layer with
-            Rldcoin’s research network and isolated V2 trial. Lightning and
+            Rldcoin’s research network and isolated trial. Lightning and
             other payment layers are outside this comparison.
           </p>
         </div>
@@ -166,8 +166,8 @@ export function Comparison() {
           <p>
             Rldcoin · <a href={sources.profile}>Research rules</a>,{" "}
             <a href={sources.mining}>block target</a> and{" "}
-            <a href={candidate}>V2 candidate rules</a>. The{" "}
-            <a href="/network#client-trials">V2 tests</a> ran locally.
+            <a href={candidate}>candidate rules</a>. The{" "}
+            <a href="/network#client-trials">client tests</a> ran locally.
           </p>
           <p>
             NIST signature standards ·{" "}

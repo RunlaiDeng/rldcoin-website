@@ -221,7 +221,7 @@ python3 -B tools/base_trial.py
 python3 -B tools/network_trial.py`}
         />
         <details>
-          <summary>Rehearse V2 with four local nodes</summary>
+          <summary>Test the proposed rules with four local nodes</summary>
           <p>
             The exercise creates a temporary ledger, wallets and loopback peers.
             It checks a change of signing algorithm, a competing branch and two

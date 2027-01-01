@@ -102,9 +102,9 @@ export default function Downloads() {
       </Part>
       <Part title="What changed">
         <p>
-          The new{" "}
+          The{" "}
           <a href={`${REPOSITORY}/blob/${CLIENT_REVISION}/spec/V2.md`}>
-            V2 rehearsal
+            mainnet rehearsal
           </a>{" "}
           adjusts mining difficulty sooner when blocks are slow. Nodes update
           the state root using only the affected parts of the account table and
@@ -112,7 +112,7 @@ export default function Downloads() {
           <a href="/network#client-trials">local test results</a>.
         </p>
         <p>
-          These ZIPs cannot start a monetary mainnet. To try V2 locally, run the{" "}
+          These ZIPs cannot start a monetary mainnet. To test the rules locally, run the{" "}
           <a href="/developers#participate">four-node exercise</a> from the
           source repository. It selects <code>--mainnet-candidate</code> on the
           command line with a temporary start time, new wallets and an empty
@@ -121,7 +121,7 @@ export default function Downloads() {
         <details>
           <summary>Which signing keys can I use?</summary>
           <p>
-            ML-DSA-65 remains the default. From block 3, V2 also accepts
+            ML-DSA-65 remains the default. From block 3, the rehearsal also accepts
             SLH-DSA-SHA2-192s signatures. To switch, create a new wallet and
             transfer funds to its address on the same network. The larger
             signatures leave room for fewer transfers per block.

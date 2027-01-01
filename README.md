@@ -9,7 +9,7 @@ acts as a digital mine and mint. It keeps the rules for mining, issuance, signed
 transfers and independent ledger verification small so anyone can build on RLD.
 
 The homepage explores how trade could support human civilization beyond Earth.
-It compares Bitcoin’s base layer with Rldcoin’s research rules and isolated V2
+It compares Bitcoin’s base layer with Rldcoin’s research rules and isolated
 trial, with sources for each design choice. The Chinese inscription links to
 the proposed genesis rules, which postdate the downloadable client.
 
