@@ -1,5 +1,5 @@
 import { ArrowDown, ArrowUpRight } from "lucide-react";
-import { REPOSITORY, WEBSITE_REPOSITORY } from "@/lib/site";
+import { REPOSITORY } from "@/lib/site";
 import s from "@/app/home.module.css";
 import m from "./mission.module.css";
 
@@ -50,38 +50,54 @@ export function Vision() {
   );
 }
 
-const differences = [
+const directions = [
   {
-    feature: "Native post-quantum signatures",
+    feature: "Quantum Resistance",
+    stage: "client",
     bitcoin: "ECDSA and Schnorr",
     bitcoinDetail:
       "BIP 361, a proposal to migrate to post-quantum signatures, is still a draft.",
-    rld: "ML-DSA-65 from block 1",
-    detail: "Block 3 adds a hash-based alternative, SLH-DSA-SHA2-192s.",
-    benefit:
-      "The port can protect its reserves with post-quantum keys from day one. That avoids a future switch from classical keys, at the cost of larger signatures.",
-  },
-  {
-    feature: "Spending 100 deposits",
-    bitcoin: "100 inputs",
-    bitcoinDetail:
-      "One transaction can spend all 100 separate unspent outputs. It must reference each one.",
-    rld: "One account debit",
+    rld: "Post-quantum signatures",
     detail:
-      "The port collects all 100 fees at one address and signs one payment from that balance.",
+      "The proposed rules support ML-DSA-65 from block 1 and add SLH-DSA-SHA2-192s from block 3.",
     benefit:
-      "Extra deposits add no bytes to the supplier payment. The wallet skips coin selection and change outputs, but must number outgoing payments in order.",
+      "A crew could use post-quantum keys from launch, avoiding a switch from classical keys mid-voyage. Larger signatures use more bandwidth.",
   },
   {
-    feature: "Checking the ledger after a delay",
-    bitcoin: "Transaction Merkle root",
+    feature: "Independent Verification",
+    stage: "client",
+    bitcoin: "Full node validation",
     bitcoinDetail:
-      "Nodes track unspent outputs. The block header has no separate hash of the resulting set.",
+      "Nodes check transactions and track unspent outputs. The block header includes a transaction Merkle root.",
     rld: "A state root in every block",
     detail:
-      "Each block records a hash of all resulting balances, spend counters and total issuance.",
+      "An offline verifier replays the ledger and checks balances, spend counters and total issuance against each block.",
     benefit:
-      "After an outage, the port can pinpoint the first block where its calculations diverge from the recorded balances. It still needs to verify each transaction.",
+      "A ship can pinpoint the first block where its calculations disagree with the record, even without a live link. It may still be missing newer blocks.",
+  },
+  {
+    feature: "Economic Autonomy",
+    stage: "goal",
+    bitcoin: "One shared chain",
+    bitcoinDetail:
+      "Isolated miners can keep producing blocks. Local confirmations can be reversed when contact resumes.",
+    rld: "Local settlement",
+    detail:
+      "A station could confirm payments from funds already assigned to it, even during years of silence.",
+    benefit:
+      "A mechanic could spend today’s wages on supplies without waiting for Earth. The station would need proof that nobody could spend those funds elsewhere.",
+  },
+  {
+    feature: "One Currency Across the Stars",
+    stage: "goal",
+    bitcoin: "One history of issuance",
+    bitcoinDetail:
+      "Only the accepted chain’s block subsidies add new BTC. Competing branches do not merge.",
+    rld: "One supply across worlds",
+    detail:
+      "The goal is to enforce a single issuance limit and preserve valid local payments when communities reconnect.",
+    benefit:
+      "A traveler could divide 100 RLD among Earth, a ship and a distant port. Even if a transfer message arrived twice, the port would credit it only once.",
   },
 ] as const;
 
@@ -89,31 +105,46 @@ export function Comparison() {
   return (
     <section id="bitcoin" className={s.core} aria-labelledby="comparison-title">
       <div className="shell">
-        <p className={s.caps}>02 &nbsp; / &nbsp; Three design advantages</p>
+        <p className={s.caps}>02 &nbsp; / &nbsp; Four areas of focus</p>
         <div className={s.split}>
           <h2 id="comparison-title">
             Rldcoin <em>vs. Bitcoin</em>
           </h2>
           <p>
-            Imagine a spaceport that keeps reserves for years, collects 100
-            docking fees and occasionally loses contact with the network. What
-            changes if it uses Rldcoin?
+            <strong className={m.motto}>
+              One&nbsp;Humanity. Many&nbsp;Worlds. One&nbsp;Currency.
+            </strong>
+            Could crew members light-years from home earn and spend the same
+            currency as their families on Earth?
           </p>
         </div>
         <table className={m.comparison} aria-labelledby="comparison-title">
           <thead>
             <tr>
-              <th scope="col">Design choice</th>
+              <th scope="col">Focus</th>
               <th scope="col">Bitcoin</th>
               <th scope="col">Rldcoin</th>
-              <th scope="col">Why it matters</th>
+              <th scope="col">What it means in space</th>
             </tr>
           </thead>
           <tbody>
-            {differences.map(
-              ({ feature, bitcoin, bitcoinDetail, rld, detail, benefit }) => (
+            {directions.map(
+              ({
+                feature,
+                stage,
+                bitcoin,
+                bitcoinDetail,
+                rld,
+                detail,
+                benefit,
+              }) => (
                 <tr key={feature}>
-                  <th scope="row">{feature}</th>
+                  <th scope="row">
+                    {feature}
+                    <span className={m.stage} data-stage={stage}>
+                      {stage === "client" ? "In the client" : "Research goal"}
+                    </span>
+                  </th>
                   <td>
                     <span aria-hidden="true">Bitcoin</span>
                     {bitcoin}
@@ -131,35 +162,20 @@ export function Comparison() {
           </tbody>
         </table>
         <p className={m.limit}>
-          This comparison covers Bitcoin’s base layer and Rldcoin’s proposed
-          mainnet rules. Rldcoin has no live mainnet. Interstellar payments
-          remain a research goal.
+          Like Bitcoin’s base layer, Rldcoin’s research client selects one chain
+          by cumulative proof of work. Rldcoin has no live mainnet. Local
+          settlement during prolonged isolation and transfers between worlds
+          remain research goals.
         </p>
         <details className={m.sources}>
           <summary>Test results and sources</summary>
           <p>
-            <strong>One deposit vs. 100.</strong> In an{" "}
-            <a
-              href={`${WEBSITE_REPOSITORY}/blob/main/scripts/receipt_trial.py`}
-            >
-              isolated trial
-            </a>{" "}
-            with{" "}
+            <strong>Research client.</strong> In a{" "}
+            <a href="/network#client-trials">four-node trial</a> with{" "}
             <a href={`${REPOSITORY}/commit/${trialRevision}`}>
               build {trialRevision.slice(0, 8)}
             </a>
-            , two accounts received the same total. Both then paid the same
-            supplier with ML-DSA-65. We held the amount, fee and spend number
-            constant. Both signed payments measured 10,823 bytes in compact
-            JSON. This tests how the{" "}
-            <a href={`${clientSource}/src/payment.rs`}>payment format</a>{" "}
-            handles repeated deposits. It does not establish lower fees or
-            smaller transactions than Bitcoin.
-          </p>
-          <p>
-            <strong>Four local nodes.</strong> A separate{" "}
-            <a href="/network#client-trials">trial</a> exercised both signature
-            schemes. An{" "}
+            , nodes accepted both signature schemes. An{" "}
             <a href={`${clientSource}/tools/mainnet_trial.py`}>
               independent calculation
             </a>{" "}
@@ -167,33 +183,42 @@ export function Comparison() {
             <a href={`${clientSource}/spec/V2.md#account-commitment`}>
               state root
             </a>{" "}
-            in all nine blocks of the selected chain. A node could still be
-            missing newer blocks.{" "}
-            <a
-              href={`${WEBSITE_REPOSITORY}/blob/main/README.md#reproduce-the-bitcoin-comparison`}
-            >
-              Reproduce both trials
-            </a>
-            .
+            in all nine blocks of the selected chain.
           </p>
           <p>
-            Bitcoin · <a href="https://bips.dev/340/">Signature schemes</a>,{" "}
+            <strong>Open questions.</strong> Under the{" "}
+            <a href={`${clientSource}/spec/OPEN_POW.md#mining-and-fork-choice`}>
+              current fork rules
+            </a>
+            , a branch with more cumulative work can replace local
+            confirmations. The white paper describes how{" "}
+            <a href="/whitepaper#13-five-payment-modes">local payments</a> could
+            work and what{" "}
+            <a href="/whitepaper#14-interstellar-payment-technology">
+              interstellar settlement
+            </a>{" "}
+            would still require. A new instruction from Earth must physically
+            reach the recipient before they can act on it.
+          </p>
+          <p>
+            <strong>Bitcoin.</strong> See the{" "}
+            <a href="https://bips.dev/340/">signature specification</a>,{" "}
             <a href="https://bips.dev/361/">migration proposal</a>,{" "}
-            <a href="https://developer.bitcoin.org/reference/transactions.html#outpoint-the-specific-part-of-a-specific-output">
-              transaction inputs
+            <a href="https://developer.bitcoin.org/reference/block_chain.html#block-headers">
+              block header format
             </a>{" "}
             and{" "}
-            <a href="https://developer.bitcoin.org/reference/block_chain.html#block-headers">
-              block headers
+            <a href="https://developer.bitcoin.org/devguide/block_chain.html">
+              chain selection and block rewards
             </a>
             . Bitcoin Core can{" "}
             <a href="https://developer.bitcoin.org/reference/rpc/gettxoutsetinfo.html">
               compute the unspent set hash locally
             </a>
-            . The comparison excludes Lightning and other payment layers.
+            . This comparison excludes Lightning and other payment layers.
           </p>
           <p>
-            Rldcoin’s{" "}
+            <strong>Signature sizes.</strong> Rldcoin’s{" "}
             <a href={`${clientSource}/spec/SPENDING.md`}>spending rules</a> use
             two NIST signature standards,{" "}
             <a href="https://csrc.nist.gov/pubs/fips/204/final">ML-DSA</a> and{" "}

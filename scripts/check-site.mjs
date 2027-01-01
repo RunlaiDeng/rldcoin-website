@@ -187,25 +187,33 @@ for (const url of pages) {
         .filter((row) => row.includes('<th scope="row">'));
       const comparisons = [
         [
+          "Quantum Resistance",
+          "In the client",
           "ECDSA and Schnorr",
           "BIP 361",
           "ML-DSA-65 from block 1",
-          "Block 3",
-          "SLH-DSA-SHA2-192s",
+          "SLH-DSA-SHA2-192s from block 3",
         ],
         [
-          "Spending 100 deposits",
-          "100 inputs",
-          "separate unspent outputs",
-          "One account debit",
-          "no bytes",
-        ],
-        [
-          "Checking the ledger after a delay",
-          "Transaction Merkle root",
+          "Independent Verification",
+          "In the client",
+          "Full node validation",
           "A state root in every block",
-          "spend counters",
-          "verify each transaction",
+          "offline verifier",
+        ],
+        [
+          "Economic Autonomy",
+          "Research goal",
+          "Local confirmations can be reversed",
+          "Local settlement",
+          "funds already assigned",
+        ],
+        [
+          "One Currency Across the Stars",
+          "Research goal",
+          "One history of issuance",
+          "single issuance limit",
+          "credit it only once",
         ],
       ];
       if (
@@ -215,23 +223,27 @@ for (const url of pages) {
         )
       )
         failures.push(
-          "Homepage: check the three comparison rows and their order",
+          "Homepage: check the four comparison rows and their research status",
         );
       if (
         !visible.includes('href="#bitcoin"') ||
+        !comparison
+          .replaceAll("\u00a0", " ")
+          .includes("One Humanity. Many Worlds. One Currency.") ||
         ![
           "Bitcoin’s base layer",
-          "isolated trial",
+          "one chain by cumulative proof of work",
           "no live mainnet",
-          "10,823 bytes in compact JSON",
+          "four-node trial",
           "all nine blocks",
-          "/scripts/receipt_trial.py",
           "/tools/mainnet_trial.py",
           "/spec/SPENDING.md",
-          "/src/payment.rs",
           "/spec/V2.md#account-commitment",
+          "/spec/OPEN_POW.md#mining-and-fork-choice",
+          "/whitepaper#13-five-payment-modes",
+          "/whitepaper#14-interstellar-payment-technology",
           "https://bips.dev/361/",
-          "https://developer.bitcoin.org/reference/transactions.html",
+          "https://developer.bitcoin.org/devguide/block_chain.html",
           "https://developer.bitcoin.org/reference/block_chain.html#block-headers",
           "https://developer.bitcoin.org/reference/rpc/gettxoutsetinfo.html",
         ].every((term) => comparison.includes(term))

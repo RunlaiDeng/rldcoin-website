@@ -44,6 +44,14 @@
   object-fit: cover;
   border-radius: 16px;
 }
+.motto {
+  display: block;
+  margin-bottom: 12px;
+  font: 400 clamp(24px, 2.05vw, 34px) / 1.16 var(--serif);
+  color: var(--gold);
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
 .comparison {
   width: 100%;
   margin-block: clamp(36px, 4vw, 64px) 24px;
@@ -69,7 +77,31 @@
   padding-block: 0 16px;
 }
 .comparison thead th:first-child {
-  width: 19%;
+  width: 20%;
+}
+.stage {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 9px;
+  font: 500 11px/1.4 var(--mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.stage::before {
+  content: "";
+  flex: 0 0 7px;
+  height: 7px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+.stage[data-stage="client"] {
+  color: #276048;
+}
+.stage[data-stage="client"]::before {
+  background: currentColor;
 }
 .comparison thead th:nth-child(2) {
   width: 21%;

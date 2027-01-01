@@ -9,9 +9,10 @@ acts as a digital mine and mint. It keeps the rules for mining, issuance, signed
 transfers and independent ledger verification small so anyone can build on RLD.
 
 The homepage explores how trade could support human civilization beyond Earth.
-It compares Bitcoin’s base layer with Rldcoin’s proposed rules for spending
-keys, paying from an account after many deposits and checking the resulting
-ledger state against each block.
+The Bitcoin comparison covers four directions. Quantum Resistance and
+Independent Verification describe capabilities tested in the research client.
+Economic Autonomy and One Currency Across the Stars describe research goals.
+The current client still selects one chain by cumulative proof of work.
 
 The [five proposed payment modes](https://rldcoin.com/#interstellar) cover local
 payments, direct interstellar transfers, preauthorization, AI agents and travel
@@ -61,7 +62,7 @@ The rendered-site audit checks sitemap pages, headings, titles, canonical URLs,
 local links, anchors, publication scope, document hashes and a missing-page response. For page changes, also check desktop and mobile
 navigation, keyboard operation, reduced motion and browser errors.
 
-### Reproduce the Bitcoin comparison
+### Reproduce the local client trials
 
 The two local trials use the [research client and matching Python tools](https://github.com/RunlaiDeng/rldcoin/tree/d89ac85e4f2f84a06a97760f83254361ec83a701).
 From the website root on Linux x64, use a checkout of that revision at
