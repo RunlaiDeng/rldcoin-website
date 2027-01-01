@@ -8,11 +8,11 @@ dengrunlai@gmail.com · rldcoin.com
 
 **Abstract.** One currency, one ledger. Rldcoin defines money. Human communications networks carry its messages. As human civilization expands beyond Earth, the aim is for people on distant worlds to use one RLD network and one set of rules for issuing, transferring and verifying RLD.
 
-Anyone can mine. Each full node independently checks the lifetime limit of 4,096,000,000 RLD. We trace a payment of 0.25 RLD and show how a competing history can reverse it.
+Anyone can mine. Each full node independently checks the lifetime limit of 4,096,000,000 RLD. We trace a payment of 0.25 RLD and show how a competing history can reverse it. Section 12 compares Rldcoin with Bitcoin.
 
 The core protocol is frozen. Sections 13 and 14 follow a traveler who takes one wallet aboard a ship. As communications links mature, developers could adapt wallets and relays outside the core. Even a complete archive cannot show a passenger what happened after the last transmission.
 
-**Research status.** Digital cash for interstellar use remains a long-term goal. No mainnet has launched. Test balances have no monetary value. This editorial revision retains the source, client references and test evidence reviewed on 30 December 2026.
+**Research status.** Digital cash for interstellar use remains a long-term goal. No mainnet has launched. Test balances have no monetary value. Sections 1 to 11 retain the review of 30 December 2026. Section 12 identifies the later research client used for comparison.
 
 ## Eight design goals
 
@@ -300,26 +300,24 @@ The report lists the tip, state root, total work and issuance. An optional addre
 
 ## 12. Where payment applications begin
 
-The core defines who can spend RLD, how much a block may issue and which history a node follows. A wallet helps its owner decide what to sign. A communications service carries the signed instruction to a node. A shop decides when it has enough evidence to hand over the goods. Each can improve its own tools while the rules for accepting a block stay fixed.
+A wallet should show what the owner signed, when a relay received the message and whether the payment appears in the selected history. If a stronger branch displaces the payment, the wallet should show the reversal.
 
-### What an application can tell its users
+### Rldcoin vs. Bitcoin
 
-| Question | What the application can check |
-| --- | --- |
-| What did I authorize? | Display the network, sender, recipient, amount, fee and spend number before signing. Keep a copy of the signed instruction. |
-| Did my message arrive? | A relay can acknowledge a particular message. Its last contact time tells the sender how old that information is. |
-| Did the payment enter the ledger? | Find the exact payment in a validated block on the node’s selected branch. Show the block, the number of confirmations and the tip used for the check. |
-| Can the result change? | If the node switches branches, check the payment again. Report whether it remains included, returns to the queue or can no longer execute. |
+This comparison uses Bitcoin’s base layer and the Rldcoin rehearsal rules in [client d89ac85e](https://github.com/RunlaiDeng/rldcoin/blob/d89ac85e4f2f84a06a97760f83254361ec83a701/spec/SPENDING.md). Section 10 reports the earlier review of 53ff90af. The first three rows describe technical differences. The fourth states a design principle.
+
+| Focus | Bitcoin | Rldcoin |
+| --- | --- | --- |
+| Quantum Resistance | Bitcoin uses ECDSA and [Schnorr](https://bips.dev/340/). [BIP 361](https://bips.dev/361/) proposes a migration to post-quantum signatures and remains a draft. | The rehearsal accepts ML-DSA-65 from block 1 and adds SLH-DSA-SHA2-192s at block 3. A crew could use post-quantum keys from departure. |
+| Ledger Survivability | Bitcoin Core can [rebuild chainstate](https://bitcoincore.org/en/releases/0.13.0/#reindexing-changes) from complete, readable block files. | A single complete [archive](https://github.com/RunlaiDeng/rldcoin/blob/d89ac85e4f2f84a06a97760f83254361ec83a701/spec/ARCHIVE.md) can restore all stored branches. With intact framing, digest and parity, it can repair one damaged logical data page per protected stripe. |
+| Independent Verification | Full nodes verify blocks. Each [header](https://developer.bitcoin.org/reference/block_chain.html#block-headers) includes a transaction Merkle root. Bitcoin Core can hash the [unspent outputs](https://developer.bitcoin.org/reference/rpc/gettxoutsetinfo.html) locally. | Each block includes a [state root](https://github.com/RunlaiDeng/rldcoin/blob/d89ac85e4f2f84a06a97760f83254361ec83a701/spec/V2.md#account-commitment). An offline verifier can check balances, spend numbers and issuance against that commitment at every height. |
+| Radical Simplicity | [Bitcoin Script](https://developer.bitcoin.org/devguide/transactions.html) lets users set conditions such as requiring multiple signatures to spend an output. | Rldcoin uses one ordinary account transfer format. A verifier can check payments without implementing a scripting language. Users have fewer ways to specify spending conditions. |
+
+The two RLD signatures follow [FIPS 204](https://csrc.nist.gov/pubs/fips/204/final) and [FIPS 205](https://csrc.nist.gov/pubs/fips/205/final) and take 3,309 and 16,224 bytes respectively. A Bitcoin Schnorr signature takes 64 bytes. These sizes cover signatures alone. Larger signatures cost bandwidth and storage. Rldcoin still needs independent security review.
 
 ### A ship carries a copy of the ledger
 
-A ship leaves Earth with a verified history showing that Alice has 1 RLD. Aboard the ship, Alice signs a payment to Bob. He can check her signature and the balance at departure. He cannot see blocks that miners have produced since the ship lost contact.
-
-At the next contact, Bob learns that another payment from Alice has already used the same spend number. His copy of her signature is still valid. On the branch his node now follows, the payment to Bob cannot execute. A wallet that showed the date and block of its last check would have made that risk visible when Bob received the message.
-
-### Current priorities
-
-The [implementation status](https://rldcoin.com/documents/rldcoin-implementation-status.md) tracks public observation, independent review and recovery at scale. No mainnet has launched. Research balances have no monetary value.
+Alice signs a payment to Bob aboard a ship. He can check her signature and the balance at departure. Another transaction may already have used her spend number on a branch the ship has yet to receive. On either network, offline replay cannot prove freshness or finality. The [implementation status](https://rldcoin.com/documents/rldcoin-implementation-status.md) describes the limits of the tests.
 
 ## 13. Five payment modes
 

@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import {
   BUDGET,
+  COMPARISON_REVISION,
   HOME_TITLE,
   NETWORK_ID,
   PROTOCOL_REVISION,
@@ -18,6 +19,12 @@ import {
 
 // This snapshot stays verifiable after a new client ships.
 const publicationRun = `${REPOSITORY}/actions/runs/${PAPER_RUN_ID}`;
+
+const comparisonSources = [
+  "spec/SPENDING.md",
+  "spec/ARCHIVE.md",
+  "spec/V2.md#account-commitment",
+].map((path) => `${REPOSITORY}/blob/${COMPARISON_REVISION}/${path}`);
 
 test("Paper, overview and status agree with the reviewed revision and issuance budget", () => {
   for (const file of [
@@ -69,6 +76,7 @@ test("Paper, overview and status agree with the reviewed revision and issuance b
     )) {
       assert.ok(
         link[1].includes(PROTOCOL_REVISION) ||
+          comparisonSources.includes(link[1]) ||
           link[1] === sources.protocolEvidence ||
           link[1] === publicationRun ||
           link[1] === `${REPOSITORY}/tree/${PAPER_CLIENT_REVISION}`,
@@ -90,11 +98,56 @@ test("Paper, overview and status agree with the reviewed revision and issuance b
   assert.ok(sources.verifier.endsWith("/src/branch.rs"));
 });
 
+test("the paper and supporting documents follow the four Bitcoin comparison topics", () => {
+  const topics = [
+    "Quantum Resistance",
+    "Ledger Survivability",
+    "Independent Verification",
+    "Radical Simplicity",
+  ];
+  for (const file of ["whitepaper", "overview", "implementation-status"]) {
+    const source = readFileSync(`public/documents/rldcoin-${file}.md`, "utf8");
+    const section = source
+      .split(/^#{2,3} Rldcoin vs\. Bitcoin$/m)[1]
+      ?.split(/^#{2,3} /m)[0];
+    assert.ok(section, file);
+    let position = -1;
+    for (const topic of topics) {
+      const next = section.indexOf(topic);
+      assert.ok(next > position, `${file} missing or out of order: ${topic}`);
+      position = next;
+    }
+    if (file === "whitepaper") {
+      assert.deepEqual(
+        section
+          .split("\n")
+          .filter((row) => row.startsWith("| "))
+          .slice(2)
+          .map((row) => row.split("|")[1].trim()),
+        topics,
+      );
+      for (const link of comparisonSources)
+        assert.ok(section.includes(link), link);
+      for (const term of [
+        "design principle",
+        "3,309",
+        "16,224",
+        "64 bytes",
+        "BIP 361",
+        "state root",
+        "one damaged logical data page",
+      ])
+        assert.ok(section.includes(term), term);
+    }
+  }
+});
+
 test("the publication matches its source, PDF, figures and related documents", () => {
   const receipt = JSON.parse(
     readFileSync("public" + WHITEPAPER_RELEASE, "utf8"),
   );
   assert.equal(receipt.reviewed_commit, PROTOCOL_REVISION);
+  assert.equal(receipt.comparison_revision, COMPARISON_REVISION);
   assert.equal(receipt.publication_version_label, null);
   const source = readFileSync(receipt.canonical_markdown.path, "utf8");
   assert.equal(receipt.measured_commit, PROTOCOL_REVISION);

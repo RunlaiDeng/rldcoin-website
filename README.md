@@ -12,8 +12,11 @@ Communication delays still apply, and a stronger branch can replace local
 confirmations after an interruption.
 
 The homepage explores how trade could support human civilization beyond Earth.
-The Bitcoin comparison covers post-quantum signatures, independent verification,
-loss of contact and the long-term goal of using one currency across the stars.
+The [Bitcoin comparison in the white paper](https://rldcoin.com/whitepaper#rldcoin-vs-bitcoin)
+and the homepage cover Quantum Resistance, Ledger Survivability, Independent
+Verification and Radical Simplicity. The first three describe the research
+client. The fourth explains the choice to keep the payment rules small and
+the flexibility this gives up.
 The [five proposed payment modes](https://rldcoin.com/#interstellar) illustrate
 how wallets and relays could use the same ledger. The [payment journey](https://rldcoin.com/#voyage)
 follows a single 1 RLD payment from Earth to a repair shop near Proxima Centauri.

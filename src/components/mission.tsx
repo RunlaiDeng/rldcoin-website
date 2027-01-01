@@ -1,11 +1,9 @@
 import { ArrowDown, ArrowUpRight } from "lucide-react";
-import { REPOSITORY } from "@/lib/site";
+import { COMPARISON_REVISION, REPOSITORY } from "@/lib/site";
 import s from "@/app/home.module.css";
 import m from "./mission.module.css";
 
-// Keep the measurements tied to the tested build when new downloads ship.
-const trialRevision = "d89ac85e4f2f84a06a97760f83254361ec83a701";
-const clientSource = `${REPOSITORY}/blob/${trialRevision}`;
+const clientSource = `${REPOSITORY}/blob/${COMPARISON_REVISION}`;
 
 export function Vision() {
   return (
@@ -61,43 +59,43 @@ const directions = [
     detail:
       "The proposed rules support ML-DSA-65 from block 1 and add SLH-DSA-SHA2-192s from block 3.",
     benefit:
-      "A crew could use post-quantum keys from launch, avoiding a switch from classical keys mid-voyage. Larger signatures use more bandwidth.",
+      "A crew could use post-quantum keys from departure and avoid a switch from classical keys mid-voyage. Larger signatures use more bandwidth.",
+  },
+  {
+    feature: "Ledger Survivability",
+    stage: "client",
+    bitcoin: "Rebuild from block files",
+    bitcoinDetail:
+      "Bitcoin Core can reconstruct unspent outputs from a complete set of intact block files.",
+    rld: "Built-in archive repair",
+    detail:
+      "A single complete archive can rebuild every branch it stored. Redundant data lets the node correct limited damage offline.",
+    benefit:
+      "If a page of block data is damaged in flight, the crew may be able to repair it locally. A missing block still needs another copy.",
   },
   {
     feature: "Independent Verification",
     stage: "client",
-    bitcoin: "Full node validation",
+    bitcoin: "Transaction Merkle root",
     bitcoinDetail:
-      "Nodes check transactions and track unspent outputs. The block header includes a transaction Merkle root.",
+      "Full nodes check each spend and track unspent outputs. The block header commits to the transactions.",
     rld: "A state root in every block",
     detail:
       "An offline verifier replays the ledger and checks balances, spend counters and total issuance against each block.",
     benefit:
-      "A ship can pinpoint the first block where its calculations disagree with the record, even without a live link. It may still be missing newer blocks.",
+      "A crew using software written generations later can pinpoint the first block where its calculations disagree with the recorded state.",
   },
   {
-    feature: "Loss of Contact",
-    stage: "client",
-    bitcoin: "One shared chain",
+    feature: "Radical Simplicity",
+    stage: "principle",
+    bitcoin: "Programmable spending",
     bitcoinDetail:
-      "Isolated miners can keep producing blocks. Local confirmations can be reversed when contact resumes.",
-    rld: "Delayed verification",
+      "Bitcoin Script lets users set conditions on a payment, such as requiring signatures from multiple people.",
+    rld: "One transfer type",
     detail:
-      "A node can check a branch delivered years later, verify its network ID and compare its cumulative work with the history it holds.",
+      "The frozen core checks signed transfers between accounts. Wallets and communication links can evolve independently.",
     benefit:
-      "A crew can check the records a passing ship brings. Until more records arrive, no one on board can know whether a stronger branch exists elsewhere.",
-  },
-  {
-    feature: "One Currency Across the Stars",
-    stage: "goal",
-    bitcoin: "One history of issuance",
-    bitcoinDetail:
-      "Only the accepted chain’s block subsidies add new BTC. Competing branches do not merge.",
-    rld: "One set of rules",
-    detail:
-      "The aim is to use ordinary RLD addresses and a single issuance limit wherever human communications reach.",
-    benefit:
-      "A repair shop could give a customer on Earth its usual address. The shop would verify the same payment on the same ledger, even if the signal took years.",
+      "A future crew can build a verifier without implementing a scripting language. Users have fewer ways to set spending conditions.",
   },
 ] as const;
 
@@ -114,8 +112,8 @@ export function Comparison() {
             <strong className={m.motto}>
               One&nbsp;Humanity. Many&nbsp;Worlds. One&nbsp;Currency.
             </strong>
-            Could crew members light-years from home earn and spend the same
-            currency as their families on Earth?
+            What would a crew need to keep using its money decades after leaving
+            Earth?
           </p>
         </div>
         <table className={m.comparison} aria-labelledby="comparison-title">
@@ -142,7 +140,9 @@ export function Comparison() {
                   <th scope="row">
                     {feature}
                     <span className={m.stage} data-stage={stage}>
-                      {stage === "client" ? "In the client" : "Research goal"}
+                      {stage === "client"
+                        ? "In the client"
+                        : "Design principle"}
                     </span>
                   </th>
                   <td>
@@ -172,8 +172,8 @@ export function Comparison() {
           <p>
             <strong>Research client.</strong> In a{" "}
             <a href="/network#client-trials">four-node trial</a> with{" "}
-            <a href={`${REPOSITORY}/commit/${trialRevision}`}>
-              build {trialRevision.slice(0, 8)}
+            <a href={`${REPOSITORY}/commit/${COMPARISON_REVISION}`}>
+              build {COMPARISON_REVISION.slice(0, 8)}
             </a>
             , nodes accepted both signature schemes. An{" "}
             <a href={`${clientSource}/tools/mainnet_trial.py`}>
@@ -186,12 +186,44 @@ export function Comparison() {
             in all nine blocks of the selected chain.
           </p>
           <p>
+            <strong>Archive repair.</strong> Bitcoin Core can{" "}
+            <a href="https://github.com/bitcoin/bitcoin/blob/v32.1/src/init.cpp#L544-L545">
+              rebuild its chain state
+            </a>{" "}
+            from block files. Rldcoin groups the data in each block into sets of
+            pages called stripes. Its{" "}
+            <a
+              href={`${clientSource}/spec/ARCHIVE.md#local-protection-rldxor01`}
+            >
+              archive format
+            </a>{" "}
+            can recover one damaged data page per stripe if the framing, digest
+            and parity data remain intact. See the{" "}
+            <a href="/whitepaper#9-recovery-from-one-surviving-archive">
+              recovery procedure
+            </a>
+            .
+          </p>
+          <p>
+            <strong>Design principle.</strong> Rldcoin uses{" "}
+            <a href={`${clientSource}/spec/OPEN_POW.md#payments-and-issuance`}>
+              a fixed set of payment fields
+            </a>
+            . Bitcoin uses{" "}
+            <a href="https://developer.bitcoin.org/devguide/transactions.html">
+              scripts to express spending conditions
+            </a>
+            . Both systems can use new communication links. A smaller set of
+            payment rules alone cannot establish security.
+          </p>
+          <p>
             <strong>Limits of verification.</strong> Under the{" "}
             <a href={`${clientSource}/spec/OPEN_POW.md#mining-and-fork-choice`}>
               current fork rules
             </a>
             , a branch with more cumulative work can replace local
-            confirmations. The white paper explains how{" "}
+            confirmations. A valid archive can still be out of date. The white
+            paper explains how{" "}
             <a href="/whitepaper#13-five-payment-modes">wallets</a> could show
             what they know and how{" "}
             <a href="/whitepaper#14-interstellar-payment-technology">
@@ -231,8 +263,8 @@ export function Comparison() {
           <a className={s.inline} href="#goals">
             Explore the eight goals <ArrowDown size={16} />
           </a>
-          <a className={s.inline} href="/whitepaper">
-            Read the white paper <ArrowUpRight size={16} />
+          <a className={s.inline} href="/whitepaper#rldcoin-vs-bitcoin">
+            White paper · Section 12 <ArrowUpRight size={16} />
           </a>
         </div>
       </div>

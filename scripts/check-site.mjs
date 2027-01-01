@@ -21,6 +21,38 @@ const client = JSON.parse(
 const clientRun = `https://github.com/RunlaiDeng/rldcoin/actions/runs/${client.run}`;
 const documents = new Map();
 const failures = [];
+const comparisons = [
+  [
+    "Quantum Resistance",
+    "In the client",
+    "ECDSA and Schnorr",
+    "BIP 361",
+    "ML-DSA-65 from block 1",
+    "SLH-DSA-SHA2-192s from block 3",
+  ],
+  [
+    "Ledger Survivability",
+    "In the client",
+    "Rebuild from block files",
+    "Built-in archive repair",
+    "single complete archive",
+  ],
+  [
+    "Independent Verification",
+    "In the client",
+    "Transaction Merkle root",
+    "A state root in every block",
+    "offline verifier",
+  ],
+  [
+    "Radical Simplicity",
+    "Design principle",
+    "Bitcoin Script",
+    "One transfer type",
+    "scripting language",
+  ],
+];
+
 async function read(path) {
   if (!documents.has(path)) {
     documents.set(
@@ -118,6 +150,22 @@ for (const url of pages) {
       page.indexing?.includes("noindex"))
   )
     failures.push("White paper is incomplete or hidden from search");
+  if (url.pathname === "/whitepaper") {
+    const comparison =
+      visible
+        .split('<h3 id="rldcoin-vs-bitcoin">Rldcoin vs. Bitcoin</h3>')[1]
+        ?.split("</table>")[0] ?? "";
+    const headings = [
+      ...comparison.matchAll(/<th scope="row">([^<]+)<\/th>/g),
+    ].map((match) => match[1]);
+    if (
+      !visible.includes('href="#rldcoin-vs-bitcoin"') ||
+      !comparison.includes('aria-label="Focus, Bitcoin, Rldcoin"') ||
+      headings.length !== comparisons.length ||
+      comparisons.some(([heading], i) => heading !== headings[i])
+    )
+      failures.push("White paper: missing or misordered Bitcoin comparison");
+  }
   if (url.pathname === archive) {
     if (
       page.indexing !== "noindex" ||
@@ -209,37 +257,6 @@ for (const url of pages) {
       const rows = [...comparison.matchAll(/<tr>([\s\S]*?)<\/tr>/g)]
         .map((match) => match[1])
         .filter((row) => row.includes('<th scope="row">'));
-      const comparisons = [
-        [
-          "Quantum Resistance",
-          "In the client",
-          "ECDSA and Schnorr",
-          "BIP 361",
-          "ML-DSA-65 from block 1",
-          "SLH-DSA-SHA2-192s from block 3",
-        ],
-        [
-          "Independent Verification",
-          "In the client",
-          "Full node validation",
-          "A state root in every block",
-          "offline verifier",
-        ],
-        [
-          "Loss of Contact",
-          "In the client",
-          "Local confirmations can be reversed",
-          "Delayed verification",
-          "verify its network ID",
-        ],
-        [
-          "One Currency Across the Stars",
-          "Research goal",
-          "One history of issuance",
-          "single issuance limit",
-          "same payment on the same ledger",
-        ],
-      ];
       if (
         rows.length !== comparisons.length ||
         comparisons.some((terms, i) =>
@@ -247,7 +264,7 @@ for (const url of pages) {
         )
       )
         failures.push(
-          "Homepage: check the four comparison rows and their research status",
+          "Homepage: check the four comparison rows and distinguish the design principle",
         );
       if (
         !visible.includes('href="#bitcoin"') ||
@@ -262,6 +279,12 @@ for (const url of pages) {
           "all nine blocks",
           "/tools/mainnet_trial.py",
           "/spec/SPENDING.md",
+          "/spec/ARCHIVE.md#local-protection-rldxor01",
+          "/spec/OPEN_POW.md#payments-and-issuance",
+          "one damaged data page per stripe",
+          "/whitepaper#rldcoin-vs-bitcoin",
+          "https://github.com/bitcoin/bitcoin/blob/v32.1/src/init.cpp#L544-L545",
+          "https://developer.bitcoin.org/devguide/transactions.html",
           "/spec/V2.md#account-commitment",
           "/spec/OPEN_POW.md#mining-and-fork-choice",
           "/whitepaper#13-five-payment-modes",

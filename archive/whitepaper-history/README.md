@@ -54,3 +54,11 @@ preserve the proposal superseded on 1 January 2027. All six documents and
 both figures match [website commit 5a8fcd0c](https://github.com/RunlaiDeng/rldcoin-website/tree/5a8fcd0cb6480044890f6594a93d4db5dad728f5/public).
 For verification, replace the `public/` prefix in the record paths with
 `2026-12-30-payment-modes/` and compare the lengths and SHA-256 digests.
+
+The [one-ledger edition](2027-01-01-one-ledger/documents/rldcoin-whitepaper.md)
+describes five applications on one RLD network. Its [publication record](2027-01-01-one-ledger/documents/rldcoin-whitepaper-release-open-pow.json)
+dates the editorial revision to 1 January 2027 and the technical review to
+30 December 2026. All six documents and both figures match
+[website commit dff79465](https://github.com/RunlaiDeng/rldcoin-website/tree/dff794658e2e4075d09280a16b1ef1efde8b93fc/public).
+For verification, replace the `public/` prefix in the record paths with
+`2027-01-01-one-ledger/` and compare the lengths and SHA-256 digests.

@@ -13,6 +13,7 @@ import re
 from reportlab.lib.colors import HexColor
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle
+from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfgen.canvas import Canvas
 from reportlab.platypus import Paragraph
 
@@ -29,6 +30,7 @@ LINK = re.compile(r"\[([^\]]+)\]\((https://[^)]+)\)")
 
 def paragraph(pdf, value, x, y, size, leading, color, font="Body"):
     markup = LINK.sub(r'<link href="\2" color="#175b77"><u>\1</u></link>', escape(value))
+    markup = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", markup)
     style = ParagraphStyle(
         "text", fontName=font, fontSize=size, leading=leading, textColor=HexColor(color)
     )
@@ -41,6 +43,8 @@ def paragraph(pdf, value, x, y, size, leading, color, font="Body"):
 def render(source, output):
     register_font("Display", "manrope", 730)
     register_font("Body", "dm-sans", 425)
+    register_font("Bold", "dm-sans", 695)
+    pdfmetrics.registerFontFamily("Body", normal="Body", bold="Bold")
     title, edition, lead, *sections = re.split(r"\n\s*\n", source.strip())
     if not title.startswith("# ") or len(sections) % 2:
         raise ValueError("Expected a title, date, summary and pairs of headings and paragraphs")
@@ -62,7 +66,7 @@ def render(source, output):
     for i, (heading, text) in enumerate(zip(sections[::2], sections[1::2]), start=1):
         if not heading.startswith("## "):
             raise ValueError(f"Expected a section heading at section {i}")
-        y -= 21
+        y -= 14 if len(sections) == 12 else 21
         pdf.bookmarkHorizontalAbsolute(f"section{i}", y)
         pdf.addOutlineEntry(heading[3:], f"section{i}")
         paragraph(pdf, f"{i:02}", LEFT, y - 4, 10, 13, GOLD, "Display")

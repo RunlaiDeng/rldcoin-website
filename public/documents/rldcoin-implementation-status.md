@@ -4,7 +4,7 @@
 
 **One currency, one ledger.** Rldcoin defines money. Human communications networks carry its messages. The aim is for people on Earth, aboard a ship or on a distant world to use one RLD network and one set of monetary rules. The core protocol is frozen. This editorial revision retains the technical evidence reviewed on 30 December 2026.
 
-**No mainnet has launched. Research balances have no monetary value.** This report describes [source revision 53ff90af](https://github.com/RunlaiDeng/rldcoin/tree/53ff90af889679ea5487ca0a2b9e775bc4eff420) and the [protocol specification](https://github.com/RunlaiDeng/rldcoin/blob/53ff90af889679ea5487ca0a2b9e775bc4eff420/spec/OPEN_POW.md) at that revision. The tests used local processes. They did not establish interstellar operation.
+**No mainnet has launched. Research balances have no monetary value.** The original review covers [source revision 53ff90af](https://github.com/RunlaiDeng/rldcoin/tree/53ff90af889679ea5487ca0a2b9e775bc4eff420) and its [protocol specification](https://github.com/RunlaiDeng/rldcoin/blob/53ff90af889679ea5487ca0a2b9e775bc4eff420/spec/OPEN_POW.md). The Bitcoin comparison below identifies a later client separately. The tests used local processes. They did not establish interstellar operation.
 
 Rldcoin keeps the base protocol small so developers can build applications without requiring every node to run them. The base acts as a digital mine and mint. Its [monetary rules](https://github.com/RunlaiDeng/rldcoin/blob/53ff90af889679ea5487ca0a2b9e775bc4eff420/src/mint.rs) define issuance, transfers and supply accounting. A node computes balances from the blocks on its selected branch. The [build options](https://github.com/RunlaiDeng/rldcoin/tree/53ff90af889679ea5487ca0a2b9e775bc4eff420#what-belongs-in-the-base) separate public verification, local signing, storage and live networking. A node built without the wallet can still mine, validate blocks, relay signed transfers and recover an archive.
 
@@ -23,9 +23,24 @@ The [eight design goals](https://rldcoin.com/#goals) set the direction for the p
 | Independence from the founders | Founders have no privileged key to issue RLD or dictate which branch wins. | Independent operators and maintainers must be able to sustain the network and upgrade software without the original team. |
 | Freedom to build | Anyone can use public records to verify a branch and build a wallet, relay or other application. | Applications should show whether a payment is signed, delivered or included, and update that status when the selected branch changes. |
 
+## Rldcoin vs. Bitcoin
+
+This comparison covers Bitcoin’s base layer and the Rldcoin research client at revision d89ac85e. Its non-monetary rehearsal uses proposed rules that differ from the original open-research profile. The first three rows compare technical features. The last describes a design principle.
+
+| Focus | Bitcoin | Rldcoin |
+| --- | --- | --- |
+| Quantum Resistance | Bitcoin uses ECDSA and [Schnorr signatures](https://bips.dev/340/). [BIP 361](https://bips.dev/361/) is a draft migration proposal. | The [rehearsal rules](https://github.com/RunlaiDeng/rldcoin/blob/d89ac85e4f2f84a06a97760f83254361ec83a701/spec/SPENDING.md) accept ML-DSA-65 from block 1 and add SLH-DSA-SHA2-192s at block 3. Owners can start with post-quantum keys. |
+| Ledger Survivability | Bitcoin Core can [rebuild chainstate](https://bitcoincore.org/en/releases/0.13.0/#reindexing-changes) from complete, readable block files. | One complete [archive](https://github.com/RunlaiDeng/rldcoin/blob/d89ac85e4f2f84a06a97760f83254361ec83a701/spec/ARCHIVE.md) can restore the branches it holds. With intact framing, digest and parity, it can repair one damaged logical data page per protected stripe. Wider damage or missing records may prevent recovery. |
+| Independent Verification | A [block header](https://developer.bitcoin.org/reference/block_chain.html#block-headers) commits to transactions. Full nodes validate blocks and track unspent outputs. Bitcoin Core can compute a [hash of that set](https://developer.bitcoin.org/reference/rpc/gettxoutsetinfo.html) locally. | Every block includes a [state root](https://github.com/RunlaiDeng/rldcoin/blob/d89ac85e4f2f84a06a97760f83254361ec83a701/spec/V2.md#account-commitment). A verifier can identify the first block where its calculation of balances, spend numbers and total issuance disagrees with the record. |
+| Radical Simplicity | [Bitcoin Script](https://developer.bitcoin.org/devguide/transactions.html) allows conditions such as requiring multiple signatures to spend an output. | Rldcoin uses one account transfer format. Verifiers need no scripting language. This limits the spending conditions users can specify. The comparison does not measure code size or relative reliability. |
+
+The RLD signatures follow NIST’s [FIPS 204](https://csrc.nist.gov/pubs/fips/204/final) and [FIPS 205](https://csrc.nist.gov/pubs/fips/205/final) and occupy 3,309 and 16,224 bytes respectively. A Bitcoin Schnorr signature occupies 64 bytes. These are raw signature sizes. Larger signatures consume more bandwidth and block space. The standards do not establish the security of the entire implementation.
+
+The [four-node rehearsal](https://rldcoin.com/network#client-trials) used both signature families. A separate calculation reproduced the state root for all nine blocks on the selected branch. An offline replay can check a supplied branch against an expected tip. It cannot establish freshness or finality. When communication resumes, a stronger branch can reverse a payment.
+
 ## Research network profiles
 
-The default `rld network` command reports the open-research network identifier
+For the original review of 53ff90af, the default `rld network` command reports the open-research network identifier
 
 ```text
 85faf483a864762b553692f2d6ab8f08dcbddbb9eb6f23d882552945d0f3e0eb

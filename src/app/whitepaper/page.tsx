@@ -35,6 +35,7 @@ const [heading, author, contact, date, ...content] = readFileSync(
 const [email, site] = contact.split(" · ");
 const title = heading.replace(/^# /, "");
 const earlier = [
+  ["One currency, one ledger", "dff794658e2e4075d09280a16b1ef1efde8b93fc"],
   ["Five payment modes", "5a8fcd0cb6480044890f6594a93d4db5dad728f5"],
   ["Eight design goals", "b674a95bd60f59138de272bd6fecaf658b8e4fde"],
   ["A Digital Mine and Mint", "d92bc1b186da826b710a238237d32cec2ff11edf"],
@@ -52,10 +53,12 @@ function slug(value: string) {
 const sections = [
   { id: "abstract", text: "Abstract" },
   ...content
-    .filter((block) => block.startsWith("## "))
+    .filter(
+      (block) => block.startsWith("## ") || block === "### Rldcoin vs. Bitcoin",
+    )
     .map((block) => {
-      const text = block.substring(3);
-      return { id: slug(text), text };
+      const text = block.replace(/^#{2,3} /, "");
+      return { id: slug(text), text, subsection: block.startsWith("### ") };
     }),
 ];
 
@@ -95,6 +98,7 @@ function DataTable({ value }: { value: string }) {
     <table
       className={amounts ? css.amounts : css.data}
       aria-label={labels.join(", ")}
+      data-columns={labels.length}
     >
       <thead>
         <tr>
@@ -124,7 +128,8 @@ function DataTable({ value }: { value: string }) {
 function Passage({ value, first }: { value: string; first: boolean }) {
   if (value.startsWith("## "))
     return <h2 id={slug(value.slice(3))}>{value.slice(3)}</h2>;
-  if (value.startsWith("### ")) return <h3>{value.slice(4)}</h3>;
+  if (value.startsWith("### "))
+    return <h3 id={slug(value.slice(4))}>{value.slice(4)}</h3>;
   if (value.startsWith("|")) return <DataTable value={value} />;
   const code = /^\x60{3}text\r?\n([\s\S]*?)\r?\n\x60{3}$/.exec(value);
   if (code)

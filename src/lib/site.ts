@@ -11,6 +11,8 @@ export const PROTOCOL_RUN_ID = "52852920966";
 // The paper records the package available at the original technical review.
 export const PAPER_CLIENT_REVISION = "e9510af1ce155a34cb9f7ba550cf5bd3bd2a76f8";
 export const PAPER_RUN_ID = "52808498258";
+// Keep the four-node trial and the comparison independent of future downloads.
+export const COMPARISON_REVISION = "d89ac85e4f2f84a06a97760f83254361ec83a701";
 export const CLIENT_REVISION = release.commit;
 export const CLIENT_DATE = release.date;
 export const RUN_ID = String(release.run);

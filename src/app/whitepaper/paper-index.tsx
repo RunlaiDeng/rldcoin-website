@@ -4,7 +4,7 @@ import { ChevronDown, List } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import css from "./reader.module.css";
 
-type Section = { id: string; text: string };
+type Section = { id: string; text: string; subsection?: boolean };
 
 export function PaperIndex({ sections }: { sections: Section[] }) {
   const [current, setCurrent] = useState(0);
@@ -45,10 +45,11 @@ export function PaperIndex({ sections }: { sections: Section[] }) {
     if (bottom > bounds.bottom) list.scrollTop += bottom - bounds.bottom;
   }, [current]);
 
-  const links = sections.map(({ id, text }, index) => (
+  const links = sections.map(({ id, text, subsection }, index) => (
     <a
       key={id}
       href={"#" + id}
+      className={subsection ? css.subsection : undefined}
       aria-current={current === index ? "location" : undefined}
       onClick={() => {
         if (panel.current) panel.current.open = false;

@@ -16,13 +16,13 @@
   "network_id": "85faf483a864762b553692f2d6ab8f08dcbddbb9eb6f23d882552945d0f3e0eb",
   "canonical_markdown": {
     "path": "public/documents/rldcoin-whitepaper.md",
-    "bytes": 32652,
-    "sha256": "f3214a4eefc89e40922fde3912fc9d4e6429dd1401cae1eb902a4a80fc8f81bf"
+    "bytes": 33819,
+    "sha256": "147a9892e82534db4e2b3c72a2317814f39e1a191222006e5d645e68f894de80"
   },
   "pdf": {
     "path": "public/documents/rldcoin-whitepaper.pdf",
-    "bytes": 109885,
-    "sha256": "1fb1673199935bcb48b7314f64939c7bb205cf4efe1550b08f69cdf05869ef18",
+    "bytes": 113806,
+    "sha256": "0750cc0e4ce4bf33f573fdec543a563f114c004c97bb9e9112c7920e40ed4232",
     "pages": 16
   },
   "figures": [
@@ -40,33 +40,34 @@
   "supporting_documents": [
     {
       "path": "public/documents/rldcoin-overview.md",
-      "bytes": 2917,
-      "sha256": "1c98b64d52606b6559c1772a089e0dd933608e1c406ec2fe80bad2228a0b6c57"
+      "bytes": 3117,
+      "sha256": "d8d0d8fd7768233f447abf439fffccd5957e9a29b4cd3f65b994f88ca1ad3064"
     },
     {
       "path": "public/documents/rldcoin-overview.pdf",
-      "bytes": 24319,
-      "sha256": "f3a11140a8b307f9a171b745b371cb8567d2bcda58d050eea99c24d658dc1a6a",
+      "bytes": 33084,
+      "sha256": "203475adc7dca6ef59a2c2ae02e54a6ef36f9f3271dbf581c2c8b39f334e0f2e",
       "pages": 1
     },
     {
       "path": "public/documents/rldcoin-implementation-status.md",
-      "bytes": 13683,
-      "sha256": "0bde52fd03d28172a05659ea66541d9053d93987d4de379e8981e847442dd5b4"
+      "bytes": 16789,
+      "sha256": "dc3523b1f4556ae9bad0ee468bbcdf37aa6eafead1881d047020dde058437b6a"
     }
   ],
   "predecessor": {
-    "receipt": "archive/whitepaper-history/2026-12-30-payment-modes/documents/rldcoin-whitepaper-release-open-pow.json",
-    "sha256": "47e35be8ff252cbdff5affbc989e543906970ee2010d52e067e537f8006f7096",
-    "canonical_markdown_sha256": "0730e4940dc29a02474d7c94212f56724b96bfeed7c2fc48825d2c497baf45b6",
-    "pdf_sha256": "ee94530741cb2b75c9fa7e47c5643e19d63161dd1c051894f03362171dfd7c83",
+    "receipt": "archive/whitepaper-history/2027-01-01-one-ledger/documents/rldcoin-whitepaper-release-open-pow.json",
+    "sha256": "04a0d87575fc541f4a3f921f24c70e429b605a2ef385b3dfb051b01cbf926105",
+    "canonical_markdown_sha256": "f3214a4eefc89e40922fde3912fc9d4e6429dd1401cae1eb902a4a80fc8f81bf",
+    "pdf_sha256": "1fb1673199935bcb48b7314f64939c7bb205cf4efe1550b08f69cdf05869ef18",
     "protocol_markdown_path": "spec/OPEN_POW.md"
   },
-  "scope": "A peer-to-peer currency for interstellar payments. One currency, one ledger. Rldcoin defines money. Human communications networks carry its messages. This editorial revision describes eight design goals and five optional applications on one RLD network. Wallets and relays can evolve outside the core while the monetary rules stay fixed.",
-  "limitations": "Interstellar payments remain a long-term goal. Long delays can leave nodes following competing branches. Proof-of-work confirmations can reverse. The technical review and client references date to 30 December 2026. Tests ran on individual hosts. No mainnet has launched. Test balances have no monetary value.",
+  "scope": "A peer-to-peer currency for interstellar payments. One currency, one ledger. Rldcoin defines money. Human communications networks carry its messages. Section 12 compares Quantum Resistance, Ledger Survivability and Independent Verification with Bitcoin’s base layer. Radical Simplicity is a design principle. The paper describes eight design goals and five optional applications on one RLD network.",
+  "limitations": "The technical review of 30 December 2026 covers 53ff90af. Section 12 uses the later d89ac85e rehearsal. Signature sizes exclude transaction overhead. Repair of one damaged logical data page per protected stripe depends on intact framing, digest and parity. Offline replay cannot establish freshness or finality. Interstellar payments remain a long-term goal. Proof-of-work confirmations can reverse. Tests ran on individual hosts. No mainnet has launched. Test balances have no monetary value.",
   "downloadable_client": {
     "commit": "e9510af1ce155a34cb9f7ba550cf5bd3bd2a76f8",
     "ci_run": "https://github.com/RunlaiDeng/rldcoin/actions/runs/52808498258",
     "checksums": "/downloads/SHA256SUMS"
-  }
+  },
+  "comparison_revision": "d89ac85e4f2f84a06a97760f83254361ec83a701"
 }
