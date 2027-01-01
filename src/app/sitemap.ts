@@ -1,15 +1,18 @@
 import type { MetadataRoute } from "next";
-import { SITE, REVIEWED, pages } from "@/lib/site";
+import { SITE, CLIENT_DATE, REVIEWED, pages } from "@/lib/site";
 import publication from "../../public/documents/rldcoin-whitepaper-release-open-pow.json";
 
-const revised = new Set([
+const clientPages = new Set([
   "",
-  "about",
-  "whitepaper",
+  "download",
   "network",
   "node-network",
   "developers",
   "faq",
+  "resources",
+  "you-need-to-know",
+  "rld",
+  "whitepaper",
 ]);
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -23,7 +26,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ].map((path) => ({
     url: `${SITE}/${path}`,
     lastModified: new Date(
-      revised.has(path) ? publication.document_date : REVIEWED,
+      clientPages.has(path)
+        ? CLIENT_DATE
+        : path === "about"
+          ? publication.document_date
+          : REVIEWED,
     ),
     changeFrequency: "monthly",
     priority: path ? 0.7 : 1,

@@ -48,9 +48,8 @@ then repeat the rendered audit against `https://rldcoin.com`. Compare the served
 white paper Markdown and PDF with the approved hashes in the publication receipt.
 A build or deployment status alone does not prove that the production alias
 serves the intended content. Check the complete public document/figure inventory,
-including direct URLs outside navigation. Only the archive page carries
-`noindex`. The earlier overview PDF redirects to the current one-page summary.
-Retired diagrams and receipts remain outside the served tree.
+including direct URLs outside navigation. Keep superseded editions, diagrams,
+receipts and client packages outside the served tree.
 
 ## Publication revisions and history
 
@@ -73,8 +72,9 @@ the current paper independently of the archived committee publication.
 For client updates, download the original x64 ZIP archives from the verified
 main workflow and compare both the ZIP digests and every internal SHA256SUMS
 entry. Check that network.json identifies the expected network ID,
-`open-research` and `monetary: false`. Retain the binary archives without
-modification. Update the commit, workflow run, date, test totals, artifact IDs, lengths and
+`open-research` and `monetary: false`. Verify `alpn` is `rld-pow/3` on every
+platform. Retain the binary archives without modification. Update the CLI
+version, commit, workflow run, date, test totals, artifact IDs, lengths and
 digests in `src/lib/release.json`. Replace the three ZIPs and
 `public/downloads/SHA256SUMS` together. Run the site audit after publication
 to compare the served ZIPs with the reviewed bytes.
@@ -84,11 +84,12 @@ to compare the served ZIPs with the reviewed bytes.
 Present Rldcoin’s vision as a peer-to-peer currency for interstellar payments.
 Keep the eight design goals separate from demonstrated capabilities.
 Keep the core protocol frozen. Explain how communications networks could
-carry ordinary payments and blocks for a single ledger. Use the pinned
-source revision for the rules and source-build instructions. Keep the
-downloadable client commit and test run independent of the publication snapshot. The default
-research network differs from the optional testnet profile. Label retail,
-offline cash, AI and interstellar payment programs as future applications.
+carry ordinary payments and blocks for a single ledger. Use the current
+release for source-build instructions, client links and test results. Keep
+the downloadable client commit and test run independent of the publication
+snapshot. The default research network differs from the optional testnet
+profile. Label retail, offline cash, AI and interstellar payment programs as
+future applications.
 
 Distinguish the all-branch recovery backup from a single-branch export.
 Read-only verification proves consistency with an expected tip, without

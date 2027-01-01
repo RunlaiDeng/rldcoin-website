@@ -1,24 +1,25 @@
 {
-  "clientTests": 20,
-  "commit": "d89ac85e4f2f84a06a97760f83254361ec83a701",
-  "date": "2026-12-30",
+  "clientTests": 23,
+  "commit": "69025260d2642c3a0b899b94735929631b00891d",
+  "date": "2027-01-01",
   "files": {
     "linux": {
-      "artifact": 18296675736,
-      "bytes": 3281172,
-      "sha256": "3125b5f7cda1e794060a130fdc0d549188946ae2455242014f2bbfbd0b7f8362"
+      "artifact": 18400185400,
+      "bytes": 3326590,
+      "sha256": "105c3ef8b4d3ef47cc4769bad0e2684cd9387237a411e0e8f7411bb2b1d6472a"
     },
     "macos": {
-      "artifact": 18295194869,
-      "bytes": 3221506,
-      "sha256": "0d68bab7eb796e10d2630d2cf8e1b564a870c8fd94847ee1e1b8a9b537b91c6d"
+      "artifact": 18400565103,
+      "bytes": 3271233,
+      "sha256": "79cde9f0c45953ca8a956979f40a910685582b049a5e7f3460820446cfa08bf2"
     },
     "windows": {
-      "artifact": 18295219590,
-      "bytes": 2735700,
-      "sha256": "1861826cb4c45cdff13eb1b2d250185da8cb8cd3f915caa5ec55d9b63fea912a"
+      "artifact": 18398544117,
+      "bytes": 2794990,
+      "sha256": "fa721410b4a2d9660cccb91c8774238d703a8430a55783be08426939666de81c"
     }
   },
-  "run": 52882786454,
-  "rustTests": 73
+  "run": 53134103468,
+  "rustTests": 93,
+  "version": "0.3.0"
 }

@@ -5,11 +5,17 @@ import { test } from "node:test";
 import release from "../src/lib/release.json";
 import { CI_RESULTS } from "../src/lib/network";
 import { downloads } from "../src/lib/downloads";
-import { CLIENT_REVISION, RUN_ID, sources } from "../src/lib/site";
+import {
+  CLIENT_REVISION,
+  CLIENT_VERSION,
+  RUN_ID,
+  sources,
+} from "../src/lib/site";
 
 test("the visible build details come from one client release record", () => {
   assert.match(CLIENT_REVISION, /^[0-9a-f]{40}$/);
   assert.equal(release.commit, CLIENT_REVISION);
+  assert.match(CLIENT_VERSION, /^\d+\.\d+\.\d+$/);
   assert.equal(String(release.run), RUN_ID);
   assert.match(release.date, /^\d{4}-\d{2}-\d{2}$/);
   assert.deepEqual(Object.keys(release.files).sort(), [

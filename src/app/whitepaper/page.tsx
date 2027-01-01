@@ -1,18 +1,11 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import {
-  ArrowUp,
-  ArrowUpRight,
-  Braces,
-  Download,
-  FileText,
-} from "lucide-react";
+import { ArrowUp, Braces, Download, FileText } from "lucide-react";
 import { TechnicalFigure } from "@/components/technical-figure";
 import {
   CLIENT_REVISION,
   PAPER_CLIENT_REVISION,
   pageMetadata,
-  WEBSITE_REPOSITORY,
   WHITEPAPER_PDF,
   WHITEPAPER_RELEASE,
 } from "@/lib/site";
@@ -34,15 +27,6 @@ const [heading, author, contact, date, ...content] = readFileSync(
   .split(/\r?\n\s*\r?\n/);
 const [email, site] = contact.split(" · ");
 const title = heading.replace(/^# /, "");
-const earlier = [
-  ["One currency, one ledger", "dff794658e2e4075d09280a16b1ef1efde8b93fc"],
-  ["Five payment modes", "5a8fcd0cb6480044890f6594a93d4db5dad728f5"],
-  ["Eight design goals", "b674a95bd60f59138de272bd6fecaf658b8e4fde"],
-  ["A Digital Mine and Mint", "d92bc1b186da826b710a238237d32cec2ff11edf"],
-  ["Open Proof-of-Work Payments", "a4004d85ff77dde46189c830e103b4953b83d671"],
-  ["Before open mining", "a7d7c32a23fa3e3084de58d6d75db5eefc5a0702"],
-];
-
 function slug(value: string) {
   return value
     .toLowerCase()
@@ -220,37 +204,9 @@ export default function Paper() {
               <Passage key={index} first={index === 0} value={value} />
             ))}
           </article>
-          <aside className={css.history} aria-label="Publication history">
-            <div>
-              <strong>Publication history</strong>
-              <a href="#paper-cover">
-                Back to top <ArrowUp size={15} aria-hidden />
-              </a>
-            </div>
-            {earlier.map(([name, sha]) => (
-              <a
-                key={sha}
-                href={
-                  WEBSITE_REPOSITORY +
-                  "/blob/" +
-                  sha +
-                  "/public" +
-                  WHITEPAPER_PDF
-                }
-              >
-                {name}
-                <span>
-                  PDF <ArrowUpRight aria-hidden size={15} />
-                </span>
-              </a>
-            ))}
-            <a href="/whitepaper/2026-10-20">
-              20 October 2026
-              <span>
-                Archive <ArrowUpRight size={15} aria-hidden />
-              </span>
-            </a>
-          </aside>
+          <a className={css.toTop} href="#paper-cover">
+            Back to top <ArrowUp size={15} aria-hidden />
+          </a>
         </div>
       </div>
     </div>

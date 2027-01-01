@@ -50,7 +50,8 @@ cd target/release`}
         </details>
         <p>
           Open two terminals in the folder containing the binary. Run{" "}
-          <code>./rld network</code>. Expect <code>open-research</code>, both{" "}
+          <code>./rld network</code>. Expect <code>open-research</code>,{" "}
+          <code>rld-pow/3</code> in the <code>alpn</code> field, both{" "}
           <code>development</code> and <code>monetary</code> false, and this
           network ID.
         </p>
@@ -204,9 +205,9 @@ printf '%s\\n' "$ALICE" "$BOB" "$MINER"`}
       </Part>
       <Part id="full-recovery" title="Recover every branch">
         <p>
-          The client can save all branches in an unpruned store. Use an empty
-          destination on a filesystem with hard links. Allow space for another
-          database and a backup.
+          The client can save all branches in an unpruned store. Choose a new
+          path that does not yet exist on a filesystem with hard links. Allow
+          space for another database and a backup.
         </p>
         <Command
           label="Terminal A"

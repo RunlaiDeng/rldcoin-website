@@ -11,14 +11,15 @@ export const PROTOCOL_RUN_ID = "52852920966";
 // The paper records the package available at the original technical review.
 export const PAPER_CLIENT_REVISION = "e9510af1ce155a34cb9f7ba550cf5bd3bd2a76f8";
 export const PAPER_RUN_ID = "52808498258";
-// Keep the four-node trial and the comparison independent of future downloads.
+// Historical citation in the published paper. Live pages use CLIENT_REVISION.
 export const COMPARISON_REVISION = "d89ac85e4f2f84a06a97760f83254361ec83a701";
 export const CLIENT_REVISION = release.commit;
+export const CLIENT_VERSION = release.version;
 export const CLIENT_DATE = release.date;
 export const RUN_ID = String(release.run);
 export const NETWORK_ID =
   "85faf483a864762b553692f2d6ab8f08dcbddbb9eb6f23d882552945d0f3e0eb";
-const source = `${REPOSITORY}/blob/${PROTOCOL_REVISION}`;
+const source = `${REPOSITORY}/blob/${CLIENT_REVISION}`;
 export const sources = {
   build: `${source}/README.md`,
   profile: `${source}/spec/OPEN_POW.md`,
@@ -39,7 +40,7 @@ export const sources = {
   peer: `${source}/src/peer.rs`,
   wallet: `${source}/src/wallet.rs`,
   payment: `${source}/src/payment.rs`,
-  revision: `${REPOSITORY}/commit/${PROTOCOL_REVISION}`,
+  revision: `${REPOSITORY}/commit/${CLIENT_REVISION}`,
   verify: `${source}/README.md#reproduce`,
 } as const;
 export const WHITEPAPER_PDF = "/documents/rldcoin-whitepaper.pdf";
@@ -176,8 +177,8 @@ export const faqs = [
     "The miner of the block that includes the payment receives its entire fee. After the last reward, miners can continue earning fees. Running a full node without mining is voluntary. The protocol guarantees no future level of fee income.",
   ],
   [
-    "Can I reuse a wallet from the old committee prototype?",
-    "Create new keys and use a fresh directory for this network. The account model, wallet format and starting state have changed. Keep old files separate for historical verification. There is no balance migration or password reset service.",
+    "How do I check that two nodes can connect?",
+    "Run rld network on each machine. Compare the full network ID and check that both report rld-pow/3 in the alpn field. Keep each ledger in a separate directory and use a reachable peer address.",
   ],
   [
     "Where does Rldcoin use post-quantum cryptography?",

@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import {
   BUDGET,
+  CLIENT_REVISION,
   COMPARISON_REVISION,
   HOME_TITLE,
   NETWORK_ID,
@@ -86,7 +87,7 @@ test("Paper, overview and status agree with the reviewed revision and issuance b
   }
   for (const link of Object.values(sources))
     assert.ok(
-      link.includes(PROTOCOL_REVISION) ||
+      link.includes(CLIENT_REVISION) ||
         link === sources.protocolEvidence ||
         link === sources.evidence,
     );

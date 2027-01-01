@@ -27,6 +27,7 @@ const comparisons = [
     "In the client",
     "ECDSA and Schnorr",
     "BIP 361",
+    "Both clients can reuse transactions",
     "ML-DSA-65 from block 1",
     "SLH-DSA-SHA2-192s from block 3",
   ],
@@ -36,6 +37,8 @@ const comparisons = [
     "Rebuild from block files",
     "Built-in archive repair",
     "single complete archive",
+    "repeated public keys",
+    "keeps every signature",
   ],
   [
     "Independent Verification",
@@ -81,13 +84,8 @@ const urls = [...sitemap.text.matchAll(/<loc>([^<]+)<\/loc>/g)].map(
 );
 const links = new Set();
 const titles = new Set();
-const archive = "/whitepaper/2026-10-20";
 const retired =
   /21,000,000 RLD|21 million RLD|0\.005126953125|EARTH_FRESH_TESTNET|api\.rldcoin\.com|v54 · ORDINARY CYCLE|certified Mint|admitted committee|committee handoff|30 payments|01d3da4ed868b327ae468978a5e3dbf23baeb3d5/i;
-assert(
-  !urls.some((url) => url.pathname === archive),
-  "archive in main sitemap",
-);
 for (const expected of [
   "/",
   "/rld",
@@ -110,9 +108,8 @@ async function preload(paths) {
   for (let i = 0; i < paths.length; i += 4)
     await Promise.all(paths.slice(i, i + 4).map(read));
 }
-const pages = [...urls, new URL(archive, canonicalOrigin)];
-await preload(pages.map((url) => url.pathname));
-for (const url of pages) {
+await preload(urls.map((url) => url.pathname));
+for (const url of urls) {
   const page = await read(url.pathname);
   const visible = page.text.replace(
     /<(script|svg|style)\b[^>]*>[\s\S]*?<\/\1>/gi,
@@ -166,270 +163,231 @@ for (const url of pages) {
     )
       failures.push("White paper: missing or misordered Bitcoin comparison");
   }
-  if (url.pathname === archive) {
-    if (
-      page.indexing !== "noindex" ||
-      !page.text.includes("Historical publication")
+  if (
+    /source locks and finality|credit it only once|funds already assigned|reserve 50 RLD|transfers between networks still need|child[- ]chains?|cross[- ]chain/i.test(
+      pageText,
     )
-      failures.push("Archive labeling or search exclusion missing");
-  } else {
+  )
+    failures.push(`${url.pathname}: retired payment model`);
+  if (
+    url.pathname === "/about" &&
+    !visible.includes("One currency, one ledger.")
+  )
+    failures.push("About: missing the one-ledger principle");
+  if (
+    url.pathname === "/node-network" &&
+    (!visible.includes("Return signal") || !visible.includes('href="/#voyage"'))
+  )
+    failures.push("Node network: missing the message round trip");
+  if (retired.test(page.text))
+    failures.push(`${url.pathname}: retired content`);
+  if (
+    ["/", "/rld", "/whitepaper", "/faq"].includes(url.pathname) &&
+    !page.text.includes("4,096,000,000 RLD")
+  )
+    failures.push(`${url.pathname}: missing issuance budget`);
+  if (
+    url.pathname === "/network" &&
+    (!visible.includes(clientRun) ||
+      !visible.includes("rld-pow/3") ||
+      !visible.includes(client.commit) ||
+      !visible.includes("archive network mismatch") ||
+      !visible.includes("17-atom fee"))
+  )
+    failures.push("Network: missing the reviewed source, trial amount or run");
+  const mast = visible.match(/<header\b[^>]*>([\s\S]*?)<\/header>/)?.[1] ?? "";
+  for (const entry of ["/#goals", "/whitepaper", "/forum"])
+    if (!mast.includes('href="' + entry + '"'))
+      failures.push(url.pathname + ": missing main navigation to " + entry);
+  if (["/", "/forum"].includes(url.pathname)) {
+    for (const entry of [
+      "https://forum.rldcoin.com/",
+      "https://github.com/RunlaiDeng/rldcoin/issues",
+    ])
+      if (!visible.includes('href="' + entry + '"'))
+        failures.push(url.pathname + ": missing community link " + entry);
+  }
+  if (url.pathname === "/") {
+    const mission = "A peer-to-peer currency for interstellar payments";
+    const headline = visible
+      .match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.[1]
+      .replace(/<[^>]*>/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
     if (
-      /source locks and finality|credit it only once|funds already assigned|reserve 50 RLD|transfers between networks still need|child[- ]chains?|cross[- ]chain/i.test(
-        pageText,
+      headline !== mission + "." ||
+      !visible.includes("<title>" + mission + " | Rldcoin</title>") ||
+      !["og:title", "twitter:title"].every((property) =>
+        visible.includes(property + '" content="' + mission + ' | Rldcoin"'),
       )
-    )
-      failures.push(`${url.pathname}: retired payment model`);
-    if (
-      url.pathname === "/about" &&
-      !visible.includes("One currency, one ledger.")
-    )
-      failures.push("About: missing the one-ledger principle");
-    if (
-      url.pathname === "/node-network" &&
-      (!visible.includes("Return signal") ||
-        !visible.includes('href="/#voyage"'))
-    )
-      failures.push("Node network: missing the message round trip");
-    if (retired.test(page.text))
-      failures.push(`${url.pathname}: retired content`);
-    if (
-      ["/", "/rld", "/whitepaper", "/faq"].includes(url.pathname) &&
-      !page.text.includes("4,096,000,000 RLD")
-    )
-      failures.push(`${url.pathname}: missing issuance budget`);
-    if (
-      url.pathname === "/network" &&
-      (!visible.includes(clientRun) ||
-        !visible.includes(publication.ci_run) ||
-        !visible.includes(publication.reviewed_commit) ||
-        !visible.includes(client.commit) ||
-        !visible.includes("archive network mismatch") ||
-        !visible.includes("17-atom fee"))
     )
       failures.push(
-        "Network: missing the reviewed source, trial amount or run",
+        "Homepage: the headline and sharing titles must match the mission",
       );
-    if (url.pathname === "/network") {
-      const relay =
-        visible.split('id="relay-benchmarks"')[1]?.split("</section>")[0] ?? "";
-      if (
-        ![
-          "/commit/7d88901",
-          "/commit/39b6e03",
-          "/commit/5c688a96",
-          "/tools/relay_benchmark.py",
-          'href="#client-trials"',
-          "73.54%",
-          "78.98%",
-          "57.40%",
-          "73.69%",
-          "20.47%",
-          "27.80%",
-          "47.34%",
-          "9.54%",
-          "12 checks",
-        ].every((term) => relay.includes(term))
-      )
-        failures.push("Network: check the relay and recovery measurements");
-    }
-    const mast =
-      visible.match(/<header\b[^>]*>([\s\S]*?)<\/header>/)?.[1] ?? "";
-    for (const entry of ["/#goals", "/whitepaper", "/forum"])
-      if (!mast.includes('href="' + entry + '"'))
-        failures.push(url.pathname + ": missing main navigation to " + entry);
-    if (["/", "/forum"].includes(url.pathname)) {
-      for (const entry of [
-        "https://forum.rldcoin.com/",
-        "https://github.com/RunlaiDeng/rldcoin/issues",
-      ])
-        if (!visible.includes('href="' + entry + '"'))
-          failures.push(url.pathname + ": missing community link " + entry);
-    }
-    if (url.pathname === "/") {
-      const mission = "A peer-to-peer currency for interstellar payments";
-      const headline = visible
-        .match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.[1]
-        .replace(/<[^>]*>/g, "")
-        .replace(/\s+/g, " ")
-        .trim();
-      if (
-        headline !== mission + "." ||
-        !visible.includes("<title>" + mission + " | Rldcoin</title>") ||
-        !["og:title", "twitter:title"].every((property) =>
-          visible.includes(property + '" content="' + mission + ' | Rldcoin"'),
-        )
-      )
-        failures.push(
-          "Homepage: the headline and sharing titles must match the mission",
-        );
-      const vision =
-        visible.split('id="vision"')[1]?.split("</section>")[0] ?? "";
-      const comparison =
-        visible.split('id="bitcoin"')[1]?.split("</section>")[0] ?? "";
-      if (
-        !visible.includes('href="#vision"') ||
-        !visible.includes("human civilization expand beyond Earth") ||
-        !vision.includes("4.24 light-years") ||
-        !vision.includes("One currency, <em>one ledger.</em>") ||
-        !vision.includes("Human communications networks") ||
-        !vision.includes('src="/images/earth-iss-day.jpg"') ||
-        vision.includes("<blockquote") ||
-        !vision.includes('href="#interstellar"')
-      )
-        failures.push("Homepage: missing interstellar vision or its links");
-      const rows = [...comparison.matchAll(/<tr>([\s\S]*?)<\/tr>/g)]
-        .map((match) => match[1])
-        .filter((row) => row.includes('<th scope="row">'));
-      if (
-        rows.length !== comparisons.length ||
-        comparisons.some((terms, i) =>
-          terms.some((term) => !rows[i].includes(term)),
-        )
-      )
-        failures.push(
-          "Homepage: check the four comparison rows and distinguish the design principle",
-        );
-      if (
-        !visible.includes('href="#bitcoin"') ||
-        !comparison
-          .replaceAll("\u00a0", " ")
-          .includes("One Humanity. Many Worlds. One Currency.") ||
-        ![
-          "Bitcoin’s base layer",
-          "one chain by cumulative proof of work",
-          "no live mainnet",
-          "four-node trial",
-          "all nine blocks",
-          "/tools/mainnet_trial.py",
-          "/spec/SPENDING.md",
-          "/spec/ARCHIVE.md#local-protection-rldxor01",
-          "/spec/OPEN_POW.md#payments-and-issuance",
-          "one damaged data page per stripe",
-          "/whitepaper#rldcoin-vs-bitcoin",
-          "https://github.com/bitcoin/bitcoin/blob/v32.1/src/init.cpp#L544-L545",
-          "https://developer.bitcoin.org/devguide/transactions.html",
-          "/spec/V2.md#account-commitment",
-          "/spec/OPEN_POW.md#mining-and-fork-choice",
-          "/whitepaper#13-five-payment-modes",
-          "/whitepaper#14-interstellar-payment-technology",
-          "https://bips.dev/361/",
-          "https://bips.dev/152/",
-          "https://developer.bitcoin.org/devguide/block_chain.html",
-          "https://developer.bitcoin.org/reference/block_chain.html#block-headers",
-          "https://developer.bitcoin.org/reference/rpc/gettxoutsetinfo.html",
-        ].every((term) => comparison.includes(term))
-      )
-        failures.push("Homepage: missing comparison scope or sources");
-      const results =
-        comparison.split('id="benchmarks"')[1]?.split("</aside>")[0] ?? "";
-      if (
-        ![
-          "two versions of Rldcoin",
-          "78.98%",
-          "47.34%",
-          "12 of 12",
-          'href="/network#relay-benchmarks"',
-        ].every((term) => results.replace(/<\/?em>/g, "").includes(term))
-      )
-        failures.push("Homepage: missing benchmark results, baseline or link");
-      const goals =
-        visible.match(
-          /<section\b[^>]*id="goals"[^>]*>([\s\S]*?)<\/section>/,
-        )?.[1] ?? "";
-      const headings = [...goals.matchAll(/<h3>([^<]+)<\/h3>/g)].map(
-        (m) => m[1],
-      );
-      const expected = [
-        "Radical simplicity",
-        "Maximum decentralization",
-        "Minimal node costs",
-        "Maximum data resilience",
-        "A stable economic model",
-        "Post-quantum security",
-        "Independence from the founders",
-        "Freedom to build",
-      ];
-      if (
-        !visible.includes('href="#goals"') ||
-        headings.length !== expected.length ||
-        expected.some((title, index) => headings[index] !== title) ||
-        !goals.includes("cryptographic algorithms to evolve") ||
-        !goals.includes("new payment systems on RLD")
-      )
-        failures.push(
-          "Homepage: missing a design goal or the link to the goals",
-        );
-      const proposal =
-        visible.split('id="interstellar"')[1]?.split('id="community"')[0] ?? "";
-      const modes = [
-        "Local payments",
-        "Direct interstellar transfers",
-        "Preauthorized payments",
-        "AI agent payments",
-        "Travel funds",
-      ];
-      if (
-        !proposal.includes("five proposed payment modes") ||
-        !proposal.includes("Delay-tolerant networking") ||
-        !proposal.includes(
-          'href="/whitepaper#14-interstellar-payment-technology"',
-        ) ||
-        modes.some((mode) => !proposal.includes("<h3>" + mode + "</h3>"))
-      )
-        failures.push(
-          "Homepage: check the proposed payment modes and technologies",
-        );
-      if (
-        !visible.includes("within a single research network") ||
-        !visible.includes("Lifetime issuance limit") ||
-        !visible.includes("The core protocol is frozen.") ||
-        !proposal.includes("Payment journey") ||
-        !proposal.includes("Pay a repair shop near Proxima") ||
-        !proposal.includes("No interstellar payment route is live today.")
-      )
-        failures.push(
-          "Homepage: missing research, issuance or application scope",
-        );
-    }
+    const vision =
+      visible.split('id="vision"')[1]?.split("</section>")[0] ?? "";
+    const comparison =
+      visible.split('id="bitcoin"')[1]?.split("</section>")[0] ?? "";
     if (
-      url.pathname === "/developers" &&
-      (!visible.includes("rld verify-branch") ||
-        !visible.includes("rld recover") ||
-        !visible.includes("--testnet verify-branch") ||
-        !visible.includes("tools/rotation_trial.py") ||
-        !visible.includes("tools/mainnet_trial.py") ||
-        !visible.includes("--example slh_capacity") ||
-        !visible.includes("tools/autonomy_trial.py"))
+      !visible.includes('href="#vision"') ||
+      !visible.includes("human civilization expand beyond Earth") ||
+      !vision.includes("4.24 light-years") ||
+      !vision.includes("One currency, <em>one ledger.</em>") ||
+      !vision.includes("Human communications networks") ||
+      !vision.includes('src="/images/earth-iss-day.jpg"') ||
+      vision.includes("<blockquote") ||
+      !vision.includes('href="#interstellar"')
     )
-      failures.push("Developer guide: missing verifier or archive exercise");
-    if (url.pathname === "/download") {
-      if (
-        !visible.includes(clientRun) ||
-        !visible.includes(publication.reviewed_commit.slice(0, 8)) ||
-        !visible.includes("--rotation") ||
-        !visible.includes("--mainnet-candidate") ||
-        !visible.includes("SLH-DSA-SHA2-192s") ||
-        !visible.includes("Older clients cannot read new fork records") ||
-        !visible.includes("cannot start a monetary mainnet") ||
-        !visible.includes(client.commit.slice(0, 8))
+      failures.push("Homepage: missing interstellar vision or its links");
+    const rows = [...comparison.matchAll(/<tr>([\s\S]*?)<\/tr>/g)]
+      .map((match) => match[1])
+      .filter((row) => row.includes('<th scope="row">'));
+    if (
+      rows.length !== comparisons.length ||
+      comparisons.some((terms, i) =>
+        terms.some((term) => !rows[i].includes(term)),
       )
-        failures.push(
-          "Download: distinguish the ZIP source from the reviewed source",
-        );
-      for (const { sha256 } of Object.values(client.files)) {
-        if (!visible.includes(sha256))
-          failures.push("Download: missing client SHA-256 " + sha256);
-      }
-      for (const name of readdirSync(
-        new URL("../public/downloads/", import.meta.url),
-      )) {
-        if (!visible.includes("/downloads/" + name))
-          failures.push("Download link missing for " + name);
-      }
-    }
-    if (!page.text.includes("No mainnet"))
-      failures.push(`${url.pathname}: missing research status`);
+    )
+      failures.push(
+        "Homepage: check the four comparison rows and distinguish the design principle",
+      );
+    if (
+      !visible.includes('href="#bitcoin"') ||
+      !comparison
+        .replaceAll("\u00a0", " ")
+        .includes("One Humanity. Many Worlds. One Currency.") ||
+      ![
+        "Rldcoin’s advantage in space",
+        "Bitcoin’s base layer",
+        "/spec/OPEN_POW.md#negotiated-relay",
+        "/spec/ARCHIVE.md#local-public-key-references-rldref01",
+        `/commit/${client.commit}`,
+        "one chain by cumulative proof of work",
+        "no live mainnet",
+        "four-node trial",
+        "all nine blocks",
+        "/tools/mainnet_trial.py",
+        "/spec/SPENDING.md",
+        "/spec/ARCHIVE.md#local-protection-rldxor01",
+        "/spec/OPEN_POW.md#payments-and-issuance",
+        "one damaged data page per stripe",
+        "/whitepaper#rldcoin-vs-bitcoin",
+        "https://github.com/bitcoin/bitcoin/blob/v32.1/src/init.cpp#L544-L545",
+        "https://developer.bitcoin.org/devguide/transactions.html",
+        "/spec/V2.md#account-commitment",
+        "/spec/OPEN_POW.md#mining-and-fork-choice",
+        "/whitepaper#13-five-payment-modes",
+        "/whitepaper#14-interstellar-payment-technology",
+        "https://bips.dev/361/",
+        "https://bips.dev/152/",
+        "https://developer.bitcoin.org/devguide/block_chain.html",
+        "https://developer.bitcoin.org/reference/block_chain.html#block-headers",
+        "https://developer.bitcoin.org/reference/rpc/gettxoutsetinfo.html",
+      ].every((term) => comparison.includes(term))
+    )
+      failures.push("Homepage: missing comparison scope or sources");
+    if (
+      comparison.includes("<aside") ||
+      rows.some((row) => !row.includes("<td><strong>"))
+    )
+      failures.push(
+        "Homepage: show the benefit inside each Bitcoin comparison row",
+      );
+    const goals =
+      visible.match(
+        /<section\b[^>]*id="goals"[^>]*>([\s\S]*?)<\/section>/,
+      )?.[1] ?? "";
+    const headings = [...goals.matchAll(/<h3>([^<]+)<\/h3>/g)].map((m) => m[1]);
+    const expected = [
+      "Radical simplicity",
+      "Maximum decentralization",
+      "Minimal node costs",
+      "Maximum data resilience",
+      "A stable economic model",
+      "Post-quantum security",
+      "Independence from the founders",
+      "Freedom to build",
+    ];
+    if (
+      !visible.includes('href="#goals"') ||
+      headings.length !== expected.length ||
+      expected.some((title, index) => headings[index] !== title) ||
+      !goals.includes("cryptographic algorithms to evolve") ||
+      !goals.includes("new payment systems on RLD")
+    )
+      failures.push("Homepage: missing a design goal or the link to the goals");
+    const proposal =
+      visible.split('id="interstellar"')[1]?.split('id="community"')[0] ?? "";
+    const modes = [
+      "Local payments",
+      "Direct interstellar transfers",
+      "Preauthorized payments",
+      "AI agent payments",
+      "Travel funds",
+    ];
+    if (
+      !proposal.includes("five proposed payment modes") ||
+      !proposal.includes("Delay-tolerant networking") ||
+      !proposal.includes(
+        'href="/whitepaper#14-interstellar-payment-technology"',
+      ) ||
+      modes.some((mode) => !proposal.includes("<h3>" + mode + "</h3>"))
+    )
+      failures.push(
+        "Homepage: check the proposed payment modes and technologies",
+      );
+    if (
+      !visible.includes("within a single research network") ||
+      !visible.includes("Lifetime issuance limit") ||
+      !visible.includes("The core protocol is frozen.") ||
+      !proposal.includes("Payment journey") ||
+      !proposal.includes("Pay a repair shop near Proxima") ||
+      !proposal.includes("No interstellar payment route is live today.")
+    )
+      failures.push(
+        "Homepage: missing research, issuance or application scope",
+      );
   }
+  if (
+    url.pathname === "/developers" &&
+    (!visible.includes("rld-pow/3") ||
+      !visible.includes("rld verify-branch") ||
+      !visible.includes("rld recover") ||
+      !visible.includes("--testnet verify-branch") ||
+      !visible.includes("tools/rotation_trial.py") ||
+      !visible.includes("tools/mainnet_trial.py") ||
+      !visible.includes("--example slh_capacity") ||
+      !visible.includes("tools/autonomy_trial.py"))
+  )
+    failures.push("Developer guide: missing verifier or archive exercise");
+  if (url.pathname === "/download") {
+    if (
+      !visible.includes(clientRun) ||
+      !visible.includes("rld-pow/3") ||
+      !visible.includes(client.version) ||
+      !visible.includes("--rotation") ||
+      !visible.includes("--mainnet-candidate") ||
+      !visible.includes("SLH-DSA-SHA2-192s") ||
+      !visible.includes("does not convert unsupported databases") ||
+      !visible.includes("cannot start a monetary mainnet") ||
+      !visible.includes(client.commit.slice(0, 8))
+    )
+      failures.push(
+        "Download: check client source, transport and recovery guidance",
+      );
+    for (const { sha256 } of Object.values(client.files)) {
+      if (!visible.includes(sha256))
+        failures.push("Download: missing client SHA-256 " + sha256);
+    }
+    for (const name of readdirSync(
+      new URL("../public/downloads/", import.meta.url),
+    )) {
+      if (!visible.includes("/downloads/" + name))
+        failures.push("Download link missing for " + name);
+    }
+  }
+  if (!page.text.includes("No mainnet"))
+    failures.push(`${url.pathname}: missing research status`);
   if (page.status !== 200)
     failures.push(`${url.pathname}: HTTP ${page.status}`);
   if ([...page.text.matchAll(/<h1(?:\s|>)/g)].length !== 1)
@@ -501,6 +459,8 @@ for (const path of publicPaths) {
     failures.push(`${path}: wrong indexing`);
 }
 for (const retired of [
+  "/whitepaper/2026-10-20",
+  "/documents/rldcoin-v5-overview.pdf",
   "/diagrams/committee-handoff.svg",
   "/documents/rldcoin-whitepaper-release-2026-12-30.json",
 ]) {

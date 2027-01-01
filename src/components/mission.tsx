@@ -1,10 +1,9 @@
 import { ArrowDown, ArrowUpRight } from "lucide-react";
-import { archive, traffic } from "@/lib/benchmarks";
-import { COMPARISON_REVISION, REPOSITORY } from "@/lib/site";
+import { CLIENT_REVISION, REPOSITORY } from "@/lib/site";
 import s from "@/app/home.module.css";
 import m from "./mission.module.css";
 
-const clientSource = `${REPOSITORY}/blob/${COMPARISON_REVISION}`;
+const clientSource = `${REPOSITORY}/blob/${CLIENT_REVISION}`;
 
 export function Vision() {
   return (
@@ -55,36 +54,39 @@ const directions = [
     stage: "client",
     bitcoin: "ECDSA and Schnorr",
     bitcoinDetail:
-      "BIP 361, a proposal to migrate to post-quantum signatures, is still a draft.",
-    rld: "Post-quantum signatures",
+      "Bitcoin uses classical signatures. BIP 361 proposes a post-quantum migration and remains a draft.",
+    rld: "Two post-quantum options",
     detail:
-      "The proposed rules support ML-DSA-65 from block 1 and add SLH-DSA-SHA2-192s from block 3.",
+      "The rehearsal accepts ML-DSA-65 from block 1 and SLH-DSA-SHA2-192s from block 3.",
+    advantage: "Start the voyage with post-quantum keys.",
     benefit:
-      "A crew could use post-quantum keys from departure and avoid changing key types mid-voyage. The larger signatures take more data to send.",
+      "A crew could avoid switching from classical keys in flight. Both clients can reuse transactions during block relay, so a node need not receive the same large signature twice.",
   },
   {
     feature: "Ledger Survivability",
     stage: "client",
     bitcoin: "Rebuild from block files",
     bitcoinDetail:
-      "Bitcoin Core can reconstruct unspent outputs from a complete set of intact block files.",
+      "Bitcoin Core can rebuild its unspent outputs from intact block files. Damaged data may need a separate copy.",
     rld: "Built-in archive repair",
     detail:
-      "A single complete archive can rebuild every branch it stored. Built-in error correction can repair limited damage offline.",
+      "A single complete archive can repair limited damage offline. It can share repeated public keys across blocks and keeps every signature.",
+    advantage: "Repair a damaged ledger on board.",
     benefit:
-      "Repairing a damaged page on board could save years of waiting for a reply from Earth. A missing block still needs another copy.",
+      "Repairing a page locally could save years of waiting for a reply from Earth. The node can replay every stored branch. A missing block still needs another copy.",
   },
   {
     feature: "Independent Verification",
     stage: "client",
     bitcoin: "Transaction Merkle root",
     bitcoinDetail:
-      "Full nodes check each spend and track unspent outputs. The block header commits to the transactions.",
+      "The header commits to transactions. Bitcoin Core checks each spend and can calculate a hash of unspent outputs locally.",
     rld: "A state root in every block",
     detail:
       "An offline verifier replays the ledger and checks balances, spend counters and total issuance against each block.",
+    advantage: "Find the first block where balances disagree.",
     benefit:
-      "Generations later, engineers rebuilding the software can pinpoint the first block where their calculated balances differ from the recorded state.",
+      "Generations later, engineers rebuilding the software can compare each step of their replay with the state recorded in that block.",
   },
   {
     feature: "Radical Simplicity",
@@ -95,66 +97,19 @@ const directions = [
     rld: "One transfer type",
     detail:
       "The frozen core checks signed transfers between accounts. Wallets and communication links can evolve independently.",
+    advantage: "Rebuild the verifier with fewer rules.",
     benefit:
-      "A future settlement could build a verifier without implementing a scripting language. The trade-off is fewer ways to set spending conditions.",
+      "A distant settlement can verify payments without implementing a scripting language. Users have fewer ways to set spending conditions.",
   },
 ] as const;
-
-function ClientBenchmarks() {
-  return (
-    <aside
-      id="benchmarks"
-      className={m.results}
-      aria-labelledby="results-title"
-    >
-      <h3 id="results-title">How much data can a node save?</h3>
-      <p>
-        These local tests compare two versions of Rldcoin. Both verified the
-        same signed payments and kept the full history.
-      </p>
-      <dl className={m.metrics}>
-        <div>
-          <dt>Less data transferred</dt>
-          <dd>
-            <strong>{traffic[0].batch.difference}</strong>
-            In a four-node test, the sender batched payments and nodes reused
-            transactions they already had. This includes three nodes syncing
-            from scratch.
-          </dd>
-        </div>
-        <div>
-          <dt>Less space on disk</dt>
-          <dd>
-            <strong>{archive.repeated.difference}</strong>
-            Across 130 blocks, 16 senders made 2,048 payments. The archive
-            stored repeated public keys once and kept every signature. Short
-            histories can take more space.
-          </dd>
-        </div>
-        <div>
-          <dt>Successful recovery checks</dt>
-          <dd>
-            <strong>
-              12 <em>of</em> 12
-            </strong>
-            Both versions rebuilt the ledger offline from a single complete
-            archive or a portable backup. Every restored chain tip and state
-            root matched.
-          </dd>
-        </div>
-      </dl>
-      <a href="/network#relay-benchmarks" className={s.inline}>
-        See the measurements and limits <ArrowUpRight size={16} aria-hidden />
-      </a>
-    </aside>
-  );
-}
 
 export function Comparison() {
   return (
     <section id="bitcoin" className={s.core} aria-labelledby="comparison-title">
       <div className="shell">
-        <p className={s.caps}>02 &nbsp; / &nbsp; Four areas of focus</p>
+        <p className={s.caps}>
+          02 &nbsp; / &nbsp; Four design choices for space
+        </p>
         <div className={s.split}>
           <h2 id="comparison-title">
             Rldcoin <em>vs. Bitcoin</em>
@@ -163,8 +118,8 @@ export function Comparison() {
             <strong className={m.motto}>
               One&nbsp;Humanity. Many&nbsp;Worlds. One&nbsp;Currency.
             </strong>
-            What would a crew need to keep using its money decades after leaving
-            Earth?
+            How could a crew keep using and verifying its money decades after
+            leaving Earth?
           </p>
         </div>
         <table className={m.comparison} aria-labelledby="comparison-title">
@@ -173,7 +128,7 @@ export function Comparison() {
               <th scope="col">Focus</th>
               <th scope="col">Bitcoin</th>
               <th scope="col">Rldcoin</th>
-              <th scope="col">What it means in space</th>
+              <th scope="col">Rldcoin’s advantage in space</th>
             </tr>
           </thead>
           <tbody>
@@ -185,6 +140,7 @@ export function Comparison() {
                 bitcoinDetail,
                 rld,
                 detail,
+                advantage,
                 benefit,
               }) => (
                 <tr key={feature}>
@@ -206,7 +162,10 @@ export function Comparison() {
                     {rld}
                     <small>{detail}</small>
                   </td>
-                  <td>{benefit}</td>
+                  <td>
+                    <strong>{advantage}</strong>
+                    <small>{benefit}</small>
+                  </td>
                 </tr>
               ),
             )}
@@ -223,8 +182,8 @@ export function Comparison() {
           <p>
             <strong>Research client.</strong> In a{" "}
             <a href="/network#client-trials">four-node trial</a> with{" "}
-            <a href={`${REPOSITORY}/commit/${COMPARISON_REVISION}`}>
-              build {COMPARISON_REVISION.slice(0, 8)}
+            <a href={`${REPOSITORY}/commit/${CLIENT_REVISION}`}>
+              build {CLIENT_REVISION.slice(0, 8)}
             </a>
             , nodes accepted both signature schemes. An{" "}
             <a href={`${clientSource}/tools/mainnet_trial.py`}>
@@ -299,7 +258,20 @@ export function Comparison() {
             </a>
             . Bitcoin also supports{" "}
             <a href="https://bips.dev/152/">compact block relay</a> to avoid
-            resending transactions. This comparison excludes Lightning and other
+            resending transactions. Rldcoin’s{" "}
+            <a href={`${clientSource}/spec/OPEN_POW.md#negotiated-relay`}>
+              binary relay
+            </a>{" "}
+            reuses known transactions and public keys. The{" "}
+            <a
+              href={`${clientSource}/spec/ARCHIVE.md#local-public-key-references-rldref01`}
+            >
+              archive
+            </a>{" "}
+            can share repeated ML-DSA public keys across blocks. These
+            mechanisms reduce duplication. Total bandwidth and storage have yet
+            to be measured against Bitcoin under the same workload. The
+            comparison covers each base layer and excludes Lightning and other
             payment layers.
           </p>
           <p>
@@ -313,7 +285,6 @@ export function Comparison() {
             signatures alone. Rldcoin still needs independent security review.
           </p>
         </details>
-        <ClientBenchmarks />
         <div className={s.row}>
           <a className={s.inline} href="#goals">
             Explore the eight goals <ArrowDown size={16} />

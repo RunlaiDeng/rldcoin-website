@@ -66,7 +66,7 @@ navigation, keyboard operation, reduced motion and browser errors.
 
 ### Reproduce the local client trials
 
-The two local trials use the [research client and matching Python tools](https://github.com/RunlaiDeng/rldcoin/tree/d89ac85e4f2f84a06a97760f83254361ec83a701).
+The two local trials use the [research client and matching Python tools](https://github.com/RunlaiDeng/rldcoin/tree/69025260d2642c3a0b899b94735929631b00891d).
 From the website root on Linux x64, use a checkout of that revision at
 `../rldcoin` and its unpacked, verified Linux client at `../client/rld`.
 Both trials create temporary wallets on isolated, non-monetary networks.
@@ -83,10 +83,10 @@ bytes in compact JSON. Replay checks that the supplier received 199,998 atoms.
 This compares two Rldcoin payments with different deposit histories. It does
 not measure network traffic or compare fee rates.
 
-The [four-node trial](https://github.com/RunlaiDeng/rldcoin/blob/d89ac85e4f2f84a06a97760f83254361ec83a701/tools/mainnet_trial.py)
+The [four-node trial](https://github.com/RunlaiDeng/rldcoin/blob/69025260d2642c3a0b899b94735929631b00891d/tools/mainnet_trial.py)
 uses both signature families and independently recomputes the state roots of
 all nine blocks on the selected branch. Rerun both trials before updating
-the comparison’s pinned revision and measurements.
+the comparison and current client release record.
 
 ## Repository layout
 
@@ -125,8 +125,7 @@ binds the paper, both figures and the accompanying documents to their hashes.
 The current paper lives in this repository. Check its claims against
 [the protocol rules](https://github.com/RunlaiDeng/rldcoin/blob/53ff90af889679ea5487ca0a2b9e775bc4eff420/spec/OPEN_POW.md)
 and the corresponding client code.
-The [historical reader](https://rldcoin.com/whitepaper/2026-10-20) links to the
-October publication at its original commit. Original bytes are preserved in
+Earlier editions are preserved outside the public site in
 [the archive](archive/whitepaper-history/README.md) and Git.
 
 ### Download provenance

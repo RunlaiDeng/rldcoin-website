@@ -3,7 +3,7 @@ import { downloads } from "@/lib/downloads";
 import {
   CLIENT_DATE,
   CLIENT_REVISION,
-  PROTOCOL_REVISION,
+  CLIENT_VERSION,
   REPOSITORY,
   sources,
   pageMetadata,
@@ -38,9 +38,9 @@ export default function Downloads() {
     >
       <Part title="Choose your system">
         <p>
-          All three ZIPs use{" "}
+          All three ZIPs contain Rldcoin {CLIENT_VERSION}, built from{" "}
           <a href={`${REPOSITORY}/commit/${CLIENT_REVISION}`}>
-            build {CLIENT_REVISION.slice(0, 8)}
+            revision {CLIENT_REVISION.slice(0, 8)}
           </a>{" "}
           dated {CLIENT_DATE}. Each includes the command-line client, an
           optional Chinese desktop console, read-only verification and recovery
@@ -87,43 +87,39 @@ export default function Downloads() {
             Before upgrading, stop the node and back up its entire data
             directory.
           </strong>{" "}
-          Older clients cannot read new fork records. To roll back, restore your
-          previous backup. Keep wallet backups separate.
+          Keep wallet backups separate. This client requires{" "}
+          <code>rld-pow/3</code> on every peer and does not convert unsupported
+          databases. Start with a fresh directory or{" "}
+          <a href="/developers#full-recovery">restore a complete backup</a> into
+          a new one.
         </p>
         <p>
           The default network is <code>open-research</code>. Select{" "}
           <code>--testnet</code> for the separate test network. Keep each
-          network in its own directory. The{" "}
-          <a href={sources.revision}>
-            white paper source {PROTOCOL_REVISION.slice(0, 8)}
-          </a>{" "}
-          remains available for reproducing the published trials.
+          network in its own directory.
         </p>
       </Part>
-      <Part title="What changed">
+      <Part title="What the client supports">
         <p>
-          The{" "}
-          <a href={`${REPOSITORY}/blob/${CLIENT_REVISION}/spec/V2.md`}>
-            mainnet rehearsal
-          </a>{" "}
-          adjusts mining difficulty sooner when blocks are slow. Nodes update
-          the state root using only the affected parts of the account table and
-          exchange smaller history pages. See the{" "}
+          Nodes send signatures in binary, reuse transactions during block relay
+          and share repeated public keys across archived blocks. An unpruned
+          node keeps every signature and can rebuild all stored branches
+          offline. See the{" "}
           <a href="/network#client-trials">local test results</a>.
         </p>
         <p>
-          These ZIPs cannot start a monetary mainnet. To test the rules locally, run the{" "}
-          <a href="/developers#participate">four-node exercise</a> from the
-          source repository. It selects <code>--mainnet-candidate</code> on the
-          command line with a temporary start time, new wallets and an empty
+          These ZIPs cannot start a monetary mainnet. To test the rules locally,
+          run the <a href="/developers#participate">four-node exercise</a> from
+          the source repository. It selects <code>--mainnet-candidate</code> on
+          the command line with a temporary start time, new wallets and an empty
           ledger. No test balances carry over.
         </p>
         <details>
           <summary>Which signing keys can I use?</summary>
           <p>
-            ML-DSA-65 remains the default. From block 3, the rehearsal also accepts
-            SLH-DSA-SHA2-192s signatures. To switch, create a new wallet and
-            transfer funds to its address on the same network. The larger
+            ML-DSA-65 remains the default. From block 3, the rehearsal also
+            accepts SLH-DSA-SHA2-192s signatures. To switch, create a new wallet
+            and transfer funds to its address on the same network. The larger
             signatures leave room for fewer transfers per block.
           </p>
           <p>
@@ -138,8 +134,9 @@ export default function Downloads() {
       <Part title="Check before starting">
         <p>
           Extract the verified ZIP. In that folder, check that the domain is{" "}
-          <code>open-research</code> and the monetary flag is <code>false</code>
-          . Compare the <a href="/developers#install">full network ID</a>.
+          <code>open-research</code>, the monetary flag is <code>false</code>{" "}
+          and the <code>alpn</code> field is <code>rld-pow/3</code>. Compare the{" "}
+          <a href="/developers#install">full network ID</a>.
         </p>
         <Command label="Windows · PowerShell" text={".\\rld.exe network"} />
         <Command label="macOS and Linux" text={"chmod +x rld\n./rld network"} />
