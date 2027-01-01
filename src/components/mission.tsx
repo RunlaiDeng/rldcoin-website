@@ -1,4 +1,10 @@
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowUpRight,
+  Binary,
+  ChevronDown,
+  ShieldCheck,
+} from "lucide-react";
 import { CLIENT_REVISION, REPOSITORY } from "@/lib/site";
 import s from "@/app/home.module.css";
 import m from "./mission.module.css";
@@ -48,241 +54,113 @@ export function Vision() {
   );
 }
 
-const directions = [
-  {
-    feature: "Quantum Resistance",
-    stage: "client",
-    bitcoin: "ECDSA and Schnorr",
-    bitcoinDetail:
-      "Bitcoin uses classical signatures. BIP 361 proposes a post-quantum migration and remains a draft.",
-    rld: "Two post-quantum options",
-    detail:
-      "The rehearsal accepts ML-DSA-65 from block 1 and SLH-DSA-SHA2-192s from block 3.",
-    advantage: "Start the voyage with post-quantum keys.",
-    benefit:
-      "A crew could avoid switching from classical keys in flight. Both clients can reuse transactions during block relay, so a node need not receive the same large signature twice.",
-  },
-  {
-    feature: "Ledger Survivability",
-    stage: "client",
-    bitcoin: "Rebuild from block files",
-    bitcoinDetail:
-      "Bitcoin Core can rebuild its unspent outputs from intact block files. Damaged data may need a separate copy.",
-    rld: "Built-in archive repair",
-    detail:
-      "A single complete archive can repair limited damage offline. It can share repeated public keys across blocks and keeps every signature.",
-    advantage: "Repair a damaged ledger on board.",
-    benefit:
-      "Repairing a page locally could save years of waiting for a reply from Earth. The node can replay every stored branch. A missing block still needs another copy.",
-  },
-  {
-    feature: "Independent Verification",
-    stage: "client",
-    bitcoin: "Transaction Merkle root",
-    bitcoinDetail:
-      "The header commits to transactions. Bitcoin Core checks each spend and can calculate a hash of unspent outputs locally.",
-    rld: "A state root in every block",
-    detail:
-      "An offline verifier replays the ledger and checks balances, spend counters and total issuance against each block.",
-    advantage: "Find the first block where balances disagree.",
-    benefit:
-      "Generations later, engineers rebuilding the software can compare each step of their replay with the state recorded in that block.",
-  },
-  {
-    feature: "Radical Simplicity",
-    stage: "principle",
-    bitcoin: "Programmable spending",
-    bitcoinDetail:
-      "Bitcoin Script lets users set conditions on a payment, such as requiring signatures from multiple people.",
-    rld: "One transfer type",
-    detail:
-      "The frozen core checks signed transfers between accounts. Wallets and communication links can evolve independently.",
-    advantage: "Rebuild the verifier with fewer rules.",
-    benefit:
-      "A distant settlement can verify payments without implementing a scripting language. Users have fewer ways to set spending conditions.",
-  },
-] as const;
-
 export function Comparison() {
   return (
     <section id="bitcoin" className={s.core} aria-labelledby="comparison-title">
       <div className="shell">
-        <p className={s.caps}>
-          02 &nbsp; / &nbsp; Four design choices for space
-        </p>
-        <div className={s.split}>
+        <p className={s.caps}>02 &nbsp; / &nbsp; Payments in deep space</p>
+        <div className={s.split + " " + m.heading}>
           <h2 id="comparison-title">
             Rldcoin <em>vs. Bitcoin</em>
           </h2>
-          <p>
-            <strong className={m.motto}>
-              One&nbsp;Humanity. Many&nbsp;Worlds. One&nbsp;Currency.
-            </strong>
-            How could a crew keep using and verifying its money decades after
-            leaving Earth?
+          <p className={m.motto}>
+            One&nbsp;Humanity. Many&nbsp;Worlds. One&nbsp;Currency.
           </p>
         </div>
-        <table className={m.comparison} aria-labelledby="comparison-title">
-          <thead>
-            <tr>
-              <th scope="col">Focus</th>
-              <th scope="col">Bitcoin</th>
-              <th scope="col">Rldcoin</th>
-              <th scope="col">Rldcoin’s advantage in space</th>
-            </tr>
-          </thead>
-          <tbody>
-            {directions.map(
-              ({
-                feature,
-                stage,
-                bitcoin,
-                bitcoinDetail,
-                rld,
-                detail,
-                advantage,
-                benefit,
-              }) => (
-                <tr key={feature}>
-                  <th scope="row">
-                    {feature}
-                    <span className={m.stage} data-stage={stage}>
-                      {stage === "client"
-                        ? "In the client"
-                        : "Design principle"}
-                    </span>
-                  </th>
-                  <td>
-                    <span aria-hidden="true">Bitcoin</span>
-                    {bitcoin}
-                    <small>{bitcoinDetail}</small>
-                  </td>
-                  <td>
-                    <span aria-hidden="true">Rldcoin</span>
-                    {rld}
-                    <small>{detail}</small>
-                  </td>
-                  <td>
-                    <strong>{advantage}</strong>
-                    <small>{benefit}</small>
-                  </td>
-                </tr>
-              ),
-            )}
-          </tbody>
-        </table>
+        <div className={m.comparison}>
+          <article>
+            <h3>
+              <ShieldCheck aria-hidden /> Post-quantum signatures
+            </h3>
+            <dl>
+              <dt>Rldcoin</dt>
+              <dd>
+                <strong>2 ways</strong> to sign a payment with a
+                quantum-resistant key.
+              </dd>
+              <dt>Bitcoin</dt>
+              <dd>
+                Uses traditional signatures today. A post-quantum upgrade is
+                still a proposal.
+              </dd>
+            </dl>
+          </article>
+          <article>
+            <h3>
+              <Binary aria-hidden /> Compact binary data
+            </h3>
+            <dl>
+              <dt>Rldcoin</dt>
+              <dd>
+                <strong>6 bytes</strong> to reuse a 1,952-byte public key in the
+                same batch of blocks.
+              </dd>
+              <dt>Bitcoin</dt>
+              <dd>
+                Also sends binary data. Its compact blocks can skip transactions
+                a node already has.
+              </dd>
+            </dl>
+          </article>
+        </div>
         <p className={m.limit}>
-          Like Bitcoin’s base layer, Rldcoin’s research client selects one chain
-          by cumulative proof of work. Rldcoin has no live mainnet. Neither
-          system guarantees that payments recorded during isolation will survive
-          reconnection.
+          The 6 bytes cover only the key reference. Rldcoin’s signatures are
+          larger than Bitcoin’s. Rldcoin has no live mainnet.
         </p>
         <details className={m.sources}>
-          <summary>Test results and sources</summary>
+          <summary>
+            How it works and what we tested{" "}
+            <ChevronDown aria-hidden size={16} />
+          </summary>
           <p>
-            <strong>Research client.</strong> In a{" "}
+            <strong>Signing a payment.</strong> In a{" "}
             <a href="/network#client-trials">four-node trial</a> with{" "}
             <a href={`${REPOSITORY}/commit/${CLIENT_REVISION}`}>
-              build {CLIENT_REVISION.slice(0, 8)}
+              Rldcoin {CLIENT_REVISION.slice(0, 8)}
             </a>
-            , nodes accepted both signature schemes. An{" "}
-            <a href={`${clientSource}/tools/mainnet_trial.py`}>
-              independent calculation
+            , the proposed rules allowed{" "}
+            <a href="https://csrc.nist.gov/pubs/fips/204/final">ML-DSA-65</a>{" "}
+            from block 1 and{" "}
+            <a href="https://csrc.nist.gov/pubs/fips/205/final">
+              SLH-DSA-SHA2-192s
             </a>{" "}
-            matched the{" "}
-            <a href={`${clientSource}/spec/V2.md#account-commitment`}>
-              state root
-            </a>{" "}
-            in all nine blocks of the selected chain.
+            from block 3. Their{" "}
+            <a href={`${clientSource}/spec/SPENDING.md`}>signatures</a> take
+            3,309 and 16,224 bytes respectively. Bitcoin uses ECDSA and{" "}
+            <a href="https://bips.dev/340/">64-byte Schnorr signatures</a>. Its{" "}
+            <a href="https://bips.dev/361/">post-quantum migration proposal</a>{" "}
+            is a draft.
           </p>
           <p>
-            <strong>Archive repair.</strong> Bitcoin Core can{" "}
-            <a href="https://github.com/bitcoin/bitcoin/blob/v32.1/src/init.cpp#L544-L545">
-              rebuild its chain state
-            </a>{" "}
-            from block files. Rldcoin groups the data in each block into sets of
-            pages called stripes. Its{" "}
-            <a
-              href={`${clientSource}/spec/ARCHIVE.md#local-protection-rldxor01`}
-            >
-              archive format
-            </a>{" "}
-            can recover one damaged data page per stripe if the framing, digest
-            and parity data remain intact. See the{" "}
-            <a href="/whitepaper#9-recovery-from-one-surviving-archive">
-              recovery procedure
-            </a>
-            .
-          </p>
-          <p>
-            <strong>Design principle.</strong> Rldcoin uses{" "}
-            <a href={`${clientSource}/spec/OPEN_POW.md#payments-and-issuance`}>
-              a fixed set of payment fields
-            </a>
-            . Bitcoin uses{" "}
-            <a href="https://developer.bitcoin.org/devguide/transactions.html">
-              scripts to express spending conditions
-            </a>
-            . Both systems can use new communication links. A smaller set of
-            payment rules alone cannot establish security.
-          </p>
-          <p>
-            <strong>Limits of verification.</strong> Under the{" "}
-            <a href={`${clientSource}/spec/OPEN_POW.md#mining-and-fork-choice`}>
-              current fork rules
-            </a>
-            , a branch with more cumulative work can replace local
-            confirmations. A valid archive can still be out of date. The white
-            paper explains how{" "}
-            <a href="/whitepaper#13-five-payment-modes">wallets</a> could show
-            what they know and how{" "}
-            <a href="/whitepaper#14-interstellar-payment-technology">
-              communication networks
-            </a>{" "}
-            could deliver updates after a long interruption.
-          </p>
-          <p>
-            <strong>Bitcoin.</strong> See the{" "}
-            <a href="https://bips.dev/340/">signature specification</a>,{" "}
-            <a href="https://bips.dev/361/">migration proposal</a>,{" "}
-            <a href="https://developer.bitcoin.org/reference/block_chain.html#block-headers">
-              block header format
-            </a>{" "}
-            and{" "}
-            <a href="https://developer.bitcoin.org/devguide/block_chain.html">
-              chain selection and block rewards
-            </a>
-            . Bitcoin Core can{" "}
-            <a href="https://developer.bitcoin.org/reference/rpc/gettxoutsetinfo.html">
-              compute the unspent set hash locally
-            </a>
-            . Bitcoin also supports{" "}
-            <a href="https://bips.dev/152/">compact block relay</a> to avoid
-            resending transactions. Rldcoin’s{" "}
+            <strong>Sending a key once.</strong> When a spacecraft downloads a
+            batch of blocks, the first block to include an ML-DSA-65 public key
+            sends all 1,952 bytes. A later block in that batch can use a{" "}
+            <a href={`${clientSource}/src/peer/wire.rs`}>6-byte reference</a>{" "}
+            for that key. Four bytes give its position and two identify the key.
+            Each block using references adds one byte to count them. The node{" "}
             <a href={`${clientSource}/spec/OPEN_POW.md#negotiated-relay`}>
-              binary relay
+              reconstructs each payment
             </a>{" "}
-            reuses known transactions and public keys. The{" "}
-            <a
-              href={`${clientSource}/spec/ARCHIVE.md#local-public-key-references-rldref01`}
-            >
-              archive
-            </a>{" "}
-            can share repeated ML-DSA public keys across blocks. These
-            mechanisms reduce duplication. Total bandwidth and storage have yet
-            to be measured against Bitcoin under the same workload. The
-            comparison covers each base layer and excludes Lightning and other
-            payment layers.
+            and verifies every signature. The next batch starts fresh.
           </p>
           <p>
-            <strong>Signature sizes.</strong> Rldcoin’s{" "}
-            <a href={`${clientSource}/spec/SPENDING.md`}>spending rules</a> use
-            two NIST signature standards,{" "}
-            <a href="https://csrc.nist.gov/pubs/fips/204/final">ML-DSA</a> and{" "}
-            <a href="https://csrc.nist.gov/pubs/fips/205/final">SLH-DSA</a>. The
-            chosen signatures occupy 3,309 and 16,224 bytes respectively. A
-            Bitcoin Schnorr signature takes 64 bytes. These figures cover
-            signatures alone. Rldcoin still needs independent security review.
+            <strong>What the numbers mean.</strong> Bitcoin also{" "}
+            <a href="https://developer.bitcoin.org/reference/transactions.html#raw-transaction-format">
+              transmits transactions as bytes
+            </a>{" "}
+            and supports <a href="https://bips.dev/152/">compact block relay</a>
+            . We have no direct comparison of total bandwidth on the same
+            workload. The Rldcoin client still needs independent security
+            review.
+          </p>
+          <p>
+            <strong>After a long disconnect.</strong> Neither system guarantees
+            that a local payment will survive reconnection. A competing chain
+            with{" "}
+            <a href={`${clientSource}/spec/OPEN_POW.md#mining-and-fork-choice`}>
+              more cumulative work
+            </a>{" "}
+            can replace it.
           </p>
         </details>
         <div className={s.row}>

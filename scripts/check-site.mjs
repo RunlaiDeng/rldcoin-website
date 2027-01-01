@@ -21,41 +21,29 @@ const client = JSON.parse(
 const clientRun = `https://github.com/RunlaiDeng/rldcoin/actions/runs/${client.run}`;
 const documents = new Map();
 const failures = [];
+const paperTopics = [
+  "Quantum Resistance",
+  "Ledger Survivability",
+  "Independent Verification",
+  "Radical Simplicity",
+];
 const comparisons = [
   [
-    "Quantum Resistance",
-    "In the client",
-    "ECDSA and Schnorr",
-    "BIP 361",
-    "Both clients can reuse transactions",
-    "ML-DSA-65 from block 1",
-    "SLH-DSA-SHA2-192s from block 3",
+    "Post-quantum signatures",
+    "2 ways",
+    "quantum-resistant key",
+    "traditional signatures",
+    "proposal",
   ],
   [
-    "Ledger Survivability",
-    "In the client",
-    "Rebuild from block files",
-    "Built-in archive repair",
-    "single complete archive",
-    "repeated public keys",
-    "keeps every signature",
-  ],
-  [
-    "Independent Verification",
-    "In the client",
-    "Transaction Merkle root",
-    "A state root in every block",
-    "offline verifier",
-  ],
-  [
-    "Radical Simplicity",
-    "Design principle",
-    "Bitcoin Script",
-    "One transfer type",
-    "scripting language",
+    "Binary data",
+    "6 bytes",
+    "1,952-byte public key",
+    "same batch of blocks",
+    "also sends binary data",
+    "compact blocks",
   ],
 ];
-
 async function read(path) {
   if (!documents.has(path)) {
     documents.set(
@@ -158,8 +146,8 @@ for (const url of urls) {
     if (
       !visible.includes('href="#rldcoin-vs-bitcoin"') ||
       !comparison.includes('aria-label="Focus, Bitcoin, Rldcoin"') ||
-      headings.length !== comparisons.length ||
-      comparisons.some(([heading], i) => heading !== headings[i])
+      headings.length !== paperTopics.length ||
+      paperTopics.some((heading, i) => heading !== headings[i])
     )
       failures.push("White paper: missing or misordered Bitcoin comparison");
   }
@@ -239,60 +227,58 @@ for (const url of urls) {
       !vision.includes('href="#interstellar"')
     )
       failures.push("Homepage: missing interstellar vision or its links");
-    const rows = [...comparison.matchAll(/<tr>([\s\S]*?)<\/tr>/g)]
-      .map((match) => match[1])
-      .filter((row) => row.includes('<th scope="row">'));
+    const highlights = comparison.split("<details")[0];
+    const cards = [
+      ...highlights.matchAll(/<article>([\s\S]*?)<\/article>/g),
+    ].map((m) => m[1]);
     if (
-      rows.length !== comparisons.length ||
-      comparisons.some((terms, i) =>
-        terms.some((term) => !rows[i].includes(term)),
-      )
+      cards.length !== comparisons.length ||
+      cards.some((card, i) => {
+        const words = card
+          .replace(/<[^>]*>/g, " ")
+          .replace(/\s+/g, " ")
+          .trim()
+          .toLowerCase();
+        return (
+          !card.includes("<dt>Rldcoin</dt>") ||
+          !card.includes("<dt>Bitcoin</dt>") ||
+          comparisons[i].some((term) => !words.includes(term.toLowerCase())) ||
+          words.split(" ").length > 50
+        );
+      }) ||
+      /<table|<aside|[0-9]%|ML-DSA|SLH-DSA/.test(highlights)
     )
       failures.push(
-        "Homepage: check the four comparison rows and distinguish the design principle",
+        "Homepage: keep both comparisons short, with the technical detail in the disclosure",
       );
     if (
       !visible.includes('href="#bitcoin"') ||
-      !comparison
+      !highlights
         .replaceAll("\u00a0", " ")
         .includes("One Humanity. Many Worlds. One Currency.") ||
+      !highlights.includes("only the key reference") ||
+      !highlights.includes("larger than Bitcoin’s") ||
+      !highlights.includes("no live mainnet") ||
       ![
-        "Rldcoin’s advantage in space",
-        "Bitcoin’s base layer",
         "/spec/OPEN_POW.md#negotiated-relay",
-        "/spec/ARCHIVE.md#local-public-key-references-rldref01",
+        "/src/peer/wire.rs",
         `/commit/${client.commit}`,
-        "one chain by cumulative proof of work",
-        "no live mainnet",
         "four-node trial",
-        "all nine blocks",
-        "/tools/mainnet_trial.py",
         "/spec/SPENDING.md",
-        "/spec/ARCHIVE.md#local-protection-rldxor01",
-        "/spec/OPEN_POW.md#payments-and-issuance",
-        "one damaged data page per stripe",
+        "ML-DSA-65",
+        "SLH-DSA-SHA2-192s",
+        "from block 1",
+        "from block 3",
+        "no direct comparison of total bandwidth",
         "/whitepaper#rldcoin-vs-bitcoin",
-        "https://github.com/bitcoin/bitcoin/blob/v32.1/src/init.cpp#L544-L545",
-        "https://developer.bitcoin.org/devguide/transactions.html",
-        "/spec/V2.md#account-commitment",
         "/spec/OPEN_POW.md#mining-and-fork-choice",
-        "/whitepaper#13-five-payment-modes",
-        "/whitepaper#14-interstellar-payment-technology",
+        "https://bips.dev/340/",
         "https://bips.dev/361/",
         "https://bips.dev/152/",
-        "https://developer.bitcoin.org/devguide/block_chain.html",
-        "https://developer.bitcoin.org/reference/block_chain.html#block-headers",
-        "https://developer.bitcoin.org/reference/rpc/gettxoutsetinfo.html",
+        "https://developer.bitcoin.org/reference/transactions.html#raw-transaction-format",
       ].every((term) => comparison.includes(term))
     )
       failures.push("Homepage: missing comparison scope or sources");
-    if (
-      comparison.includes("<aside") ||
-      rows.some((row) => !row.includes("<td><strong>"))
-    )
-      failures.push(
-        "Homepage: show the benefit inside each Bitcoin comparison row",
-      );
     const goals =
       visible.match(
         /<section\b[^>]*id="goals"[^>]*>([\s\S]*?)<\/section>/,
