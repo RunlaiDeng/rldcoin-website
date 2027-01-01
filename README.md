@@ -10,8 +10,7 @@ transfers and independent ledger verification small so anyone can build on RLD.
 
 The homepage explores how trade could support human civilization beyond Earth.
 It compares Bitcoin’s base layer with Rldcoin’s research rules and isolated
-trial, with sources for each design choice. The Chinese inscription links to
-the proposed genesis rules, which postdate the downloadable client.
+trial, with sources for each design choice.
 
 The [five proposed payment modes](https://rldcoin.com/#interstellar) cover local
 payments, direct interstellar transfers, preauthorization, AI agents and travel

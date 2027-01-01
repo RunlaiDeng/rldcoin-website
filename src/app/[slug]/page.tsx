@@ -575,8 +575,8 @@ function Credits() {
     >
       <Part title="Earth from orbit">
         <p>
-          The genesis inscription panel, the social preview and the Earth marker
-          in the voyage illustration use a frame from{" "}
+          The vision section, social preview and Earth marker in the voyage
+          illustration use a frame from{" "}
           <a href="https://commons.wikimedia.org/wiki/File:Earth_Views_from_the_International_Space_Station.webm">
             NASA’s Earth Views from the International Space Station
           </a>

@@ -177,7 +177,8 @@ for (const url of pages) {
         !visible.includes('href="#vision"') ||
         !visible.includes("human civilization expand beyond Earth") ||
         !vision.includes("4.24 light-years") ||
-        !vision.includes("愿有一天，地球二字不再多余") ||
+        !vision.includes('src="/images/earth-iss-day.jpg"') ||
+        vision.includes("<blockquote") ||
         !vision.includes('href="#interstellar"')
       )
         failures.push("Homepage: missing interstellar vision or its links");

@@ -1,6 +1,6 @@
 # Website imagery
 
-The hero image at `public/images/rings.webp` is an AI-generated illustration of a fictional ringed planet. The voyage map illustrates a proposed payment flow. Its Earth marker, the genesis inscription panel and the social preview use images from NASA’s [Earth Views from the International Space Station](https://commons.wikimedia.org/wiki/File:Earth_Views_from_the_International_Space_Station.webm).
+The hero image at `public/images/rings.webp` is an AI-generated illustration of a fictional ringed planet. The voyage map illustrates a proposed payment flow. Its Earth marker, the vision section and the social preview use images from NASA’s [Earth Views from the International Space Station](https://commons.wikimedia.org/wiki/File:Earth_Views_from_the_International_Space_Station.webm).
 
 ## Earlier website assets
 

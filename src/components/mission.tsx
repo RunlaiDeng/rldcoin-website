@@ -3,10 +3,6 @@ import { CLIENT_REVISION, REPOSITORY, sources } from "@/lib/site";
 import s from "@/app/home.module.css";
 import m from "./mission.module.css";
 
-// The inscription was added after the downloadable research build.
-const inscription =
-  REPOSITORY +
-  "/blob/e78f2b08b8822bc868e372204bc75df987a0698f/spec/V2.md#genesis-inscription";
 const candidate = `${REPOSITORY}/blob/${CLIENT_REVISION}/spec/V2.md`;
 
 export function Vision() {
@@ -40,30 +36,14 @@ export function Vision() {
           Explore five ways to pay <ArrowDown size={16} />
         </a>
       </div>
-      <figure className={m.inscription}>
-        <img
-          src="/images/earth-iss-day.jpg"
-          width="1280"
-          height="720"
-          alt=""
-          loading="lazy"
-        />
-        <blockquote cite={inscription} lang="zh-Hans">
-          铸造于地球
-          <br />
-          愿有一天，地球二字不再多余
-        </blockquote>
-        <figcaption>
-          <p>
-            Minted on Earth.
-            <br />
-            May we one day need to say which world.
-          </p>
-          <a href={inscription}>
-            Proposed genesis inscription <ArrowUpRight size={15} />
-          </a>
-        </figcaption>
-      </figure>
+      <img
+        className={m.earth}
+        src="/images/earth-iss-day.jpg"
+        width="1280"
+        height="720"
+        alt="Earth’s horizon seen from the International Space Station"
+        loading="lazy"
+      />
     </section>
   );
 }
@@ -113,8 +93,8 @@ export function Comparison() {
           <p>
             Both use proof of work. These four design choices could benefit
             communities far from Earth. We compare Bitcoin’s base layer with
-            Rldcoin’s research network and isolated trial. Lightning and
-            other payment layers are outside this comparison.
+            Rldcoin’s research network and isolated trial. Lightning and other
+            payment layers are outside this comparison.
           </p>
         </div>
         <table className={m.comparison} aria-labelledby="comparison-title">
