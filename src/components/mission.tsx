@@ -61,45 +61,15 @@ const differences = [
       "NIST has standardized both signature algorithms. Using them from the outset avoids a later mass migration of balances from traditional keys.",
   },
   {
-    feature: "Ledger recovery",
-    bitcoin: "Rebuild from block files",
+    feature: "A minimal core for interstellar payments",
+    bitcoin: "Bitcoin Script",
     bitcoinDetail:
-      "Bitcoin Core can reconstruct the ledger from a complete set of intact blocks.",
-    rld: "Compressed archives with built-in error correction",
+      "Each output carries a script that sets the rules for spending it.",
+    rld: "Simple signed transfers",
     detail:
-      "Operators can restore and verify all stored history offline from one complete archive node or a separate backup.",
+      "Nodes check issuance, signatures and balances. Developers can build payment apps separately.",
     benefit:
-      "A settlement could repair one damaged data page per stripe without contacting Earth. The block framing, digest and parity must remain intact.",
-  },
-  {
-    feature: "Recovery after a drop in mining power",
-    bitcoin: "Difficulty review every 2,016 blocks",
-    bitcoinDetail: "Slower blocks can delay the next difficulty adjustment.",
-    rld: "Difficulty review every 8 blocks",
-    detail:
-      "Difficulty also halves for every full minute between block timestamps, down to a minimum of 1.",
-    benefit:
-      "If a settlement lost 99% of its mining power, the remaining miners could keep producing blocks at lower difficulty. Stability and security still need testing at that scale.",
-  },
-  {
-    feature: "Miner subsidy duration",
-    bitcoin: "About 132 years",
-    bitcoinDetail:
-      "The subsidy halves every 210,000 blocks. The target interval is 10 minutes.",
-    rld: "About 1,300 years",
-    detail:
-      "Assumes 1 RLD per accepted block at the 10-second target until the supply cap is reached.",
-    benefit:
-      "Miners could earn subsidies for many more generations before relying on fees alone. New coins would also enter circulation for longer.",
-  },
-  {
-    feature: "Payment precision",
-    bitcoin: "10⁻⁸ BTC",
-    bitcoinDetail: "One satoshi",
-    rld: "10⁻²⁴ RLD",
-    detail: "One atom",
-    benefit:
-      "One RLD divides into 10¹⁶ times as many units as one BTC. An AI agent could pay a relay by the byte. Fees and network costs still determine whether such small payments are practical.",
+      "A distant port could build an app that pays for cargo on arrival from a preapproved local budget, without waiting years for a reply from Earth.",
   },
 ] as const;
 
@@ -107,16 +77,15 @@ export function Comparison() {
   return (
     <section id="bitcoin" className={s.core} aria-labelledby="comparison-title">
       <div className="shell">
-        <p className={s.caps}>02 &nbsp; / &nbsp; Five design advantages</p>
+        <p className={s.caps}>02 &nbsp; / &nbsp; Two design advantages</p>
         <div className={s.split}>
           <h2 id="comparison-title">
             Rldcoin <em>vs. Bitcoin</em>
           </h2>
           <p>
-            How could a settlement light-years from Earth protect savings and
-            keep trading through a crisis? We compare Rldcoin’s proposed mainnet
-            rules and archive tools with Bitcoin’s base layer and Bitcoin Core.
-            This comparison excludes Lightning and other payment layers.
+            A mint doesn’t need a map of the stars. Rldcoin keeps the rules for
+            money simple so future generations can build payment systems for
+            worlds we have yet to reach.
           </p>
         </div>
         <table className={m.comparison} aria-labelledby="comparison-title">
@@ -150,51 +119,38 @@ export function Comparison() {
           </tbody>
         </table>
         <p className={m.limit}>
-          Rldcoin has no live mainnet. Its candidate rules have run in an
-          isolated trial. Standardized signatures alone cannot establish the
-          security of the whole system.
+          This comparison covers Bitcoin’s base layer and Rldcoin’s proposed
+          mainnet rules. Rldcoin has no live mainnet. Interstellar payments
+          remain a research goal.
         </p>
         <details className={m.sources}>
           <summary>Sources and scope</summary>
           <p>
             Rldcoin ·{" "}
             <a href={`${clientSource}/spec/SPENDING.md`}>Spending keys</a>,{" "}
-            <a href={sources.archiveSpec}>archive recovery</a>,{" "}
-            <a href={`${clientSource}/spec/V2.md#work-and-timestamp`}>
-              candidate difficulty rules
+            <a href={sources.applications}>independent applications</a> and{" "}
+            <a href="/whitepaper#14-interstellar-payment-technology">
+              interstellar settlement research
             </a>
-            , <a href={sources.issuance}>issuance and units</a> and{" "}
-            <a href="/rld">issuance simulator</a>. The{" "}
-            <a href={sources.profile}>research network</a> still adjusts every
-            32 blocks. The eight-block rule applies to the{" "}
-            <a href="/network#client-trials">candidate trial</a>.
+            . The candidate rules have run in an{" "}
+            <a href="/network#client-trials">isolated trial</a>. Moving funds
+            between worlds would require proof that the same money cannot be
+            spent twice.
           </p>
           <p>
             Bitcoin · <a href="https://bips.dev/340/">Signature schemes</a>,{" "}
-            <a href="https://bips.dev/361/">migration proposal</a>,{" "}
-            <a href="https://github.com/bitcoin/bitcoin/blob/v32.1/src/init.cpp#L544-L545">
-              reindexing
+            <a href="https://bips.dev/361/">migration proposal</a> and{" "}
+            <a href="https://developer.bitcoin.org/devguide/transactions.html">
+              spending conditions
             </a>
-            ,{" "}
-            <a href="https://developer.bitcoin.org/devguide/block_chain.html">
-              difficulty adjustment
-            </a>
-            ,{" "}
-            <a href="https://developer.bitcoin.org/reference/block_chain.html#serialized-blocks">
-              block subsidy
-            </a>{" "}
-            and <a href="https://bitcoin.org/en/faq">satoshis</a>.
-          </p>
-          <p>
-            Subsidy estimates assume both chains sustain their target block
-            intervals. Bitcoin allows a subsidy for the first 6,930,000 blocks.
-            Rldcoin allows up to 4,096,000,000 one-RLD subsidies. Actual timing
-            depends on block production.
+            . The comparison excludes Lightning and other payment layers.
           </p>
           <p>
             NIST signature standards ·{" "}
             <a href="https://csrc.nist.gov/pubs/fips/204/final">ML-DSA</a> and{" "}
             <a href="https://csrc.nist.gov/pubs/fips/205/final">SLH-DSA</a>.
+            These standards cover the signature algorithms. The security of the
+            full system still needs independent review.
           </p>
         </details>
         <div className={s.row}>

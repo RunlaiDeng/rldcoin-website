@@ -194,15 +194,11 @@ for (const url of pages) {
           "SLH-DSA-SHA2-192s",
         ],
         [
-          "Bitcoin Core",
-          "error correction",
-          "backup",
-          "offline",
-          "one damaged data page per stripe",
+          "A minimal core for interstellar payments",
+          "Bitcoin Script",
+          "Simple signed transfers",
+          "local budget",
         ],
-        ["2,016 blocks", "every 8 blocks", "full minute", "99%"],
-        ["210,000 blocks", "1,300 years", "1 RLD", "10-second target"],
-        ["10⁻⁸ BTC", "10⁻²⁴ RLD", "10¹⁶", "Fees"],
       ];
       if (
         rows.length !== comparisons.length ||
@@ -211,19 +207,19 @@ for (const url of pages) {
         )
       )
         failures.push(
-          "Homepage: check the five comparison rows and their order",
+          "Homepage: check the two comparison rows and their order",
         );
       if (
         !visible.includes('href="#bitcoin"') ||
         ![
           "Bitcoin’s base layer",
           "isolated trial",
-          "32 blocks",
           "no live mainnet",
-          "/spec/V2.md",
-          "/spec/ARCHIVE.md",
+          "/spec/SPENDING.md",
+          "#independent-applications",
+          "/whitepaper#14-interstellar-payment-technology",
           "https://bips.dev/361/",
-          "https://developer.bitcoin.org/devguide/block_chain.html",
+          "https://developer.bitcoin.org/devguide/transactions.html",
         ].every((term) => comparison.includes(term))
       )
         failures.push("Homepage: missing comparison scope or sources");
