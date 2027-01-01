@@ -194,10 +194,18 @@ for (const url of pages) {
           "SLH-DSA-SHA2-192s",
         ],
         [
-          "A minimal core for interstellar payments",
-          "Bitcoin Script",
-          "Simple signed transfers",
-          "local budget",
+          "Spending 100 deposits",
+          "100 inputs",
+          "separate unspent outputs",
+          "One account debit",
+          "no bytes",
+        ],
+        [
+          "Checking the ledger after a delay",
+          "Transaction Merkle root",
+          "A state root in every block",
+          "spend counters",
+          "verify each transaction",
         ],
       ];
       if (
@@ -207,7 +215,7 @@ for (const url of pages) {
         )
       )
         failures.push(
-          "Homepage: check the two comparison rows and their order",
+          "Homepage: check the three comparison rows and their order",
         );
       if (
         !visible.includes('href="#bitcoin"') ||
@@ -215,11 +223,17 @@ for (const url of pages) {
           "Bitcoin’s base layer",
           "isolated trial",
           "no live mainnet",
+          "10,823 bytes in compact JSON",
+          "all nine blocks",
+          "/scripts/receipt_trial.py",
+          "/tools/mainnet_trial.py",
           "/spec/SPENDING.md",
-          "#independent-applications",
-          "/whitepaper#14-interstellar-payment-technology",
+          "/src/payment.rs",
+          "/spec/V2.md#account-commitment",
           "https://bips.dev/361/",
-          "https://developer.bitcoin.org/devguide/transactions.html",
+          "https://developer.bitcoin.org/reference/transactions.html",
+          "https://developer.bitcoin.org/reference/block_chain.html#block-headers",
+          "https://developer.bitcoin.org/reference/rpc/gettxoutsetinfo.html",
         ].every((term) => comparison.includes(term))
       )
         failures.push("Homepage: missing comparison scope or sources");

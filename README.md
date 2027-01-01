@@ -9,9 +9,9 @@ acts as a digital mine and mint. It keeps the rules for mining, issuance, signed
 transfers and independent ledger verification small so anyone can build on RLD.
 
 The homepage explores how trade could support human civilization beyond Earth.
-It compares Bitcoin’s base layer with two choices in Rldcoin’s proposed
-rules. Rldcoin uses native post-quantum signatures and keeps its core small
-so future developers can build interstellar payment applications.
+It compares Bitcoin’s base layer with Rldcoin’s proposed rules for spending
+keys, paying from an account after many deposits and checking the resulting
+ledger state against each block.
 
 The [five proposed payment modes](https://rldcoin.com/#interstellar) cover local
 payments, direct interstellar transfers, preauthorization, AI agents and travel
@@ -60,6 +60,30 @@ Unit tests cover amount formatting, issuance timing and document consistency.
 The rendered-site audit checks sitemap pages, headings, titles, canonical URLs,
 local links, anchors, publication scope, document hashes and a missing-page response. For page changes, also check desktop and mobile
 navigation, keyboard operation, reduced motion and browser errors.
+
+### Reproduce the Bitcoin comparison
+
+The two local trials use the [research client and matching Python tools](https://github.com/RunlaiDeng/rldcoin/tree/d89ac85e4f2f84a06a97760f83254361ec83a701).
+From the website root on Linux x64, use a checkout of that revision at
+`../rldcoin` and its unpacked, verified Linux client at `../client/rld`.
+Both trials create temporary wallets on isolated, non-monetary networks.
+
+```sh
+PYTHONPATH=../rldcoin/tools python3 -B scripts/receipt_trial.py --binary ../client/rld
+python3 -B ../rldcoin/tools/mainnet_trial.py --binary ../client/rld
+```
+
+The [receipt trial](scripts/receipt_trial.py) sends 100,000 atoms to one account
+and 100 payments of 1,000 atoms to another. Each pays 99,999 atoms plus a
+one-atom fee with its first ML-DSA-65 payment. Both payments measure 10,823
+bytes in compact JSON. Replay checks that the supplier received 199,998 atoms.
+This compares two Rldcoin payments with different deposit histories. It does
+not measure network traffic or compare fee rates.
+
+The [four-node trial](https://github.com/RunlaiDeng/rldcoin/blob/d89ac85e4f2f84a06a97760f83254361ec83a701/tools/mainnet_trial.py)
+uses both signature families and independently recomputes the state roots of
+all nine blocks on the selected branch. Rerun both trials before updating
+the comparison’s pinned revision and measurements.
 
 ## Repository layout
 

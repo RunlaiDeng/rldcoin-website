@@ -1,9 +1,11 @@
 import { ArrowDown, ArrowUpRight } from "lucide-react";
-import { CLIENT_REVISION, REPOSITORY, sources } from "@/lib/site";
+import { REPOSITORY, WEBSITE_REPOSITORY } from "@/lib/site";
 import s from "@/app/home.module.css";
 import m from "./mission.module.css";
 
-const clientSource = `${REPOSITORY}/blob/${CLIENT_REVISION}`;
+// Keep the measurements tied to the tested build when new downloads ship.
+const trialRevision = "d89ac85e4f2f84a06a97760f83254361ec83a701";
+const clientSource = `${REPOSITORY}/blob/${trialRevision}`;
 
 export function Vision() {
   return (
@@ -53,23 +55,33 @@ const differences = [
     feature: "Native post-quantum signatures",
     bitcoin: "ECDSA and Schnorr",
     bitcoinDetail:
-      "The post-quantum migration proposal, BIP 361, is still a draft.",
+      "BIP 361, a proposal to migrate to post-quantum signatures, is still a draft.",
     rld: "ML-DSA-65 from block 1",
-    detail:
-      "ML-DSA uses lattices. Block 3 adds a hash-based option, SLH-DSA-SHA2-192s.",
+    detail: "Block 3 adds a hash-based alternative, SLH-DSA-SHA2-192s.",
     benefit:
-      "NIST has standardized both signature algorithms. Using them from the outset avoids a later mass migration of balances from traditional keys.",
+      "The port can protect its reserves with post-quantum keys from day one. That avoids a future switch from classical keys, at the cost of larger signatures.",
   },
   {
-    feature: "A minimal core for interstellar payments",
-    bitcoin: "Bitcoin Script",
+    feature: "Spending 100 deposits",
+    bitcoin: "100 inputs",
     bitcoinDetail:
-      "Each output carries a script that sets the rules for spending it.",
-    rld: "Simple signed transfers",
+      "One transaction can spend all 100 separate unspent outputs. It must reference each one.",
+    rld: "One account debit",
     detail:
-      "Nodes check issuance, signatures and balances. Developers can build payment apps separately.",
+      "The port collects all 100 fees at one address and signs one payment from that balance.",
     benefit:
-      "A distant port could build an app that pays for cargo on arrival from a preapproved local budget, without waiting years for a reply from Earth.",
+      "Extra deposits add no bytes to the supplier payment. The wallet skips coin selection and change outputs, but must number outgoing payments in order.",
+  },
+  {
+    feature: "Checking the ledger after a delay",
+    bitcoin: "Transaction Merkle root",
+    bitcoinDetail:
+      "Nodes track unspent outputs. The block header has no separate hash of the resulting set.",
+    rld: "A state root in every block",
+    detail:
+      "Each block records a hash of all resulting balances, spend counters and total issuance.",
+    benefit:
+      "After an outage, the port can pinpoint the first block where its calculations diverge from the recorded balances. It still needs to verify each transaction.",
   },
 ] as const;
 
@@ -77,15 +89,15 @@ export function Comparison() {
   return (
     <section id="bitcoin" className={s.core} aria-labelledby="comparison-title">
       <div className="shell">
-        <p className={s.caps}>02 &nbsp; / &nbsp; Two design advantages</p>
+        <p className={s.caps}>02 &nbsp; / &nbsp; Three design advantages</p>
         <div className={s.split}>
           <h2 id="comparison-title">
             Rldcoin <em>vs. Bitcoin</em>
           </h2>
           <p>
-            A mint doesn’t need a map of the stars. Rldcoin keeps the rules for
-            money simple so future generations can build payment systems for
-            worlds we have yet to reach.
+            Imagine a spaceport that keeps reserves for years, collects 100
+            docking fees and occasionally loses contact with the network. What
+            changes if it uses Rldcoin?
           </p>
         </div>
         <table className={m.comparison} aria-labelledby="comparison-title">
@@ -124,33 +136,71 @@ export function Comparison() {
           remain a research goal.
         </p>
         <details className={m.sources}>
-          <summary>Sources and scope</summary>
+          <summary>Test results and sources</summary>
           <p>
-            Rldcoin ·{" "}
-            <a href={`${clientSource}/spec/SPENDING.md`}>Spending keys</a>,{" "}
-            <a href={sources.applications}>independent applications</a> and{" "}
-            <a href="/whitepaper#14-interstellar-payment-technology">
-              interstellar settlement research
+            <strong>One deposit vs. 100.</strong> In an{" "}
+            <a
+              href={`${WEBSITE_REPOSITORY}/blob/main/scripts/receipt_trial.py`}
+            >
+              isolated trial
+            </a>{" "}
+            with{" "}
+            <a href={`${REPOSITORY}/commit/${trialRevision}`}>
+              build {trialRevision.slice(0, 8)}
             </a>
-            . The candidate rules have run in an{" "}
-            <a href="/network#client-trials">isolated trial</a>. Moving funds
-            between worlds would require proof that the same money cannot be
-            spent twice.
+            , two accounts received the same total. Both then paid the same
+            supplier with ML-DSA-65. We held the amount, fee and spend number
+            constant. Both signed payments measured 10,823 bytes in compact
+            JSON. This tests how the{" "}
+            <a href={`${clientSource}/src/payment.rs`}>payment format</a>{" "}
+            handles repeated deposits. It does not establish lower fees or
+            smaller transactions than Bitcoin.
+          </p>
+          <p>
+            <strong>Four local nodes.</strong> A separate{" "}
+            <a href="/network#client-trials">trial</a> exercised both signature
+            schemes. An{" "}
+            <a href={`${clientSource}/tools/mainnet_trial.py`}>
+              independent calculation
+            </a>{" "}
+            matched the{" "}
+            <a href={`${clientSource}/spec/V2.md#account-commitment`}>
+              state root
+            </a>{" "}
+            in all nine blocks of the selected chain. A node could still be
+            missing newer blocks.{" "}
+            <a
+              href={`${WEBSITE_REPOSITORY}/blob/main/README.md#reproduce-the-bitcoin-comparison`}
+            >
+              Reproduce both trials
+            </a>
+            .
           </p>
           <p>
             Bitcoin · <a href="https://bips.dev/340/">Signature schemes</a>,{" "}
-            <a href="https://bips.dev/361/">migration proposal</a> and{" "}
-            <a href="https://developer.bitcoin.org/devguide/transactions.html">
-              spending conditions
+            <a href="https://bips.dev/361/">migration proposal</a>,{" "}
+            <a href="https://developer.bitcoin.org/reference/transactions.html#outpoint-the-specific-part-of-a-specific-output">
+              transaction inputs
+            </a>{" "}
+            and{" "}
+            <a href="https://developer.bitcoin.org/reference/block_chain.html#block-headers">
+              block headers
+            </a>
+            . Bitcoin Core can{" "}
+            <a href="https://developer.bitcoin.org/reference/rpc/gettxoutsetinfo.html">
+              compute the unspent set hash locally
             </a>
             . The comparison excludes Lightning and other payment layers.
           </p>
           <p>
-            NIST signature standards ·{" "}
+            Rldcoin’s{" "}
+            <a href={`${clientSource}/spec/SPENDING.md`}>spending rules</a> use
+            two NIST signature standards,{" "}
             <a href="https://csrc.nist.gov/pubs/fips/204/final">ML-DSA</a> and{" "}
-            <a href="https://csrc.nist.gov/pubs/fips/205/final">SLH-DSA</a>.
-            These standards cover the signature algorithms. The security of the
-            full system still needs independent review.
+            <a href="https://csrc.nist.gov/pubs/fips/205/final">SLH-DSA</a>. The
+            chosen signatures occupy 3,309 and 16,224 bytes respectively. A
+            Bitcoin Schnorr signature takes 64 bytes. These figures cover
+            signatures alone. Rldcoin still needs independent security review.
           </p>
         </details>
         <div className={s.row}>
