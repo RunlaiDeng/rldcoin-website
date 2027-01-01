@@ -59,33 +59,33 @@ const principles = [
 const modes = [
   [
     "Local payments",
-    "Pay a repair shop aboard a ship. The shop could buy parts with the proceeds while Earth is out of contact.",
-    "Local settlement",
-    "A functioning local ledger would confirm payments from funds already allocated to the ship.",
+    "Pay a nearby repair shop. The shop can see your signed payment before a miner includes it in a block.",
+    "Confirmation",
+    "The shop’s wallet would show the block and later confirmations. A local payment can still be reversed if the network splits.",
   ],
   [
     "Direct interstellar transfers",
-    "Choose a distant recipient and follow a transfer from reservation to confirmation. Every new instruction takes time to reach the destination.",
+    "Use a distant shop’s usual RLD address. The same signed payment could travel by radio, laser or a ship carrying a file.",
     "Delay-tolerant networking",
-    "Relays could store, forward and resume signed messages. The destination would verify a final lock at the source, then credit each transfer ID only once.",
+    "Relays could store messages until a link opens. The recipient checks the transaction in the ledger history it receives.",
   ],
   [
     "Preauthorized payments",
-    "Arrange for a supplier to be paid locally after a delivery passes inspection, even if the link to Earth goes down.",
-    "Conditional authorization",
-    "The destination needs the budget in advance. A local verifier would check the payee, amount, delivery evidence and remaining allowance.",
+    "Before leaving Earth, sign a payment to a particular supplier for an agreed amount. Send it when the parts arrive.",
+    "Delayed broadcast",
+    "Whoever holds the signed transaction can broadcast it. The network still checks the balance and spending sequence when it processes the payment.",
   ],
   [
     "AI agent payments",
-    "Let a destination agent compare offers and book a room before you arrive. Give it a spending limit and keep a record of every order.",
+    "Let an assistant compare offers and prepare an order for your approval.",
     "Independent signing",
-    "A separate signer would enforce the budget and merchant restrictions across restarts. The AI model would never hold the spending keys.",
+    "Your wallet would display the recipient, amount and fee for you to check before signing. The assistant would never need your spending keys.",
   ],
   [
     "Travel funds",
-    "Divide a budget between home, a vessel and a destination. See exactly which part is available in each place.",
+    "Take your wallet on board. During the voyage, see the last balance you verified and which payments are still pending.",
     "Receipts and reconciliation",
-    "A wallet would distinguish message delivery from a ledger credit, reconcile receipts and keep disputed funds unavailable. A missing reply alone would never trigger a refund.",
+    "When contact returns, the wallet would check the new blocks and update the payment history. A delivery receipt alone cannot change a balance.",
   ],
 ] as const;
 
@@ -125,9 +125,9 @@ export default function Home() {
               <em>interstellar payments.</em>
             </h1>
             <p className={s.lead}>
-              Rldcoin aims to help human civilization expand beyond Earth. We’re
-              exploring how people could trade locally and send money between
-              worlds, even when messages take years to arrive.
+              Rldcoin aims to help human civilization expand beyond Earth. Our
+              goal is to use the same currency and the same payment rules as
+              human communication reaches other worlds.
             </p>
             <div className={s.actions}>
               <a href="#vision" className={s.primary}>
@@ -143,7 +143,7 @@ export default function Home() {
               Research network only. No mainnet. Test RLD has no monetary value.
             </p>
             <a href="#voyage">
-              <Orbit size={17} strokeWidth={1.5} /> Simulate a voyage{" "}
+              <Orbit size={17} strokeWidth={1.5} /> Follow a payment{" "}
               <ArrowDownRight size={16} />
             </a>
           </div>
@@ -191,11 +191,10 @@ export default function Home() {
               Why keep the <em>core small?</em>
             </h2>
             <p>
-              Every full node checks the same rules for mining, issuance and
-              signed transfers. A developer can verify the ledger without a
-              wallet and build an application without requiring everyone else to
-              install it. Today, transfers work within a single research
-              network.
+              The core protocol is frozen. Every full node checks the same rules
+              for mining, issuance and signed transfers. Today, payments work
+              within a single research network. Future communication links can
+              carry those messages without changing how a node verifies money.
             </p>
           </div>
           <div className={s.facts}>
@@ -249,13 +248,13 @@ export default function Home() {
         <p className={s.caps}>05 &nbsp; / &nbsp; Future applications</p>
         <div className={s.split}>
           <h2 id="future-title">
-            Five ways to pay <em>across worlds.</em>
+            Five ways to use <em>one ledger.</em>
           </h2>
           <p>
-            A settlement that once bought parts from Earth might one day supply
-            the next ship. These five proposed payment modes explore how that
-            trade could work. Transfers between networks still need compatible
-            settlement rules. No interstellar payment route is live today.
+            These five proposed payment modes use ordinary RLD transfers.
+            Wallets can help people decide when to sign. Communication networks
+            can carry what they sign. Only a valid transaction in the selected
+            history moves funds. No interstellar payment route is live today.
           </p>
         </div>
         <Voyage />
@@ -305,8 +304,8 @@ export default function Home() {
               <FileText />
               <h3>White paper</h3>
               <p>
-                Follow one RLD from issuance to payment. Explore what a future
-                interstellar network would have to prove.
+                Follow one RLD from issuance to payment. See what a distant
+                recipient can verify when a signal arrives.
               </p>
               <a href="/whitepaper">
                 Read online <ArrowUpRight size={17} />

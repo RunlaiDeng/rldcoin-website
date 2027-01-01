@@ -1,7 +1,8 @@
 {
   "format": "RLDCOIN-WHITEPAPER-RESEARCH-REVISION-RECORD",
   "status": "RESEARCH_PUBLICATION",
-  "document_date": "2026-12-30",
+  "document_date": "2027-01-01",
+  "reviewed_date": "2026-12-30",
   "publication_version_label": null,
   "title": "Rldcoin: A Peer-to-Peer Currency for Interstellar Payments",
   "author": "Runlai Deng",
@@ -15,13 +16,13 @@
   "network_id": "85faf483a864762b553692f2d6ab8f08dcbddbb9eb6f23d882552945d0f3e0eb",
   "canonical_markdown": {
     "path": "public/documents/rldcoin-whitepaper.md",
-    "bytes": 33259,
-    "sha256": "0730e4940dc29a02474d7c94212f56724b96bfeed7c2fc48825d2c497baf45b6"
+    "bytes": 32652,
+    "sha256": "f3214a4eefc89e40922fde3912fc9d4e6429dd1401cae1eb902a4a80fc8f81bf"
   },
   "pdf": {
     "path": "public/documents/rldcoin-whitepaper.pdf",
-    "bytes": 110568,
-    "sha256": "ee94530741cb2b75c9fa7e47c5643e19d63161dd1c051894f03362171dfd7c83",
+    "bytes": 109885,
+    "sha256": "1fb1673199935bcb48b7314f64939c7bb205cf4efe1550b08f69cdf05869ef18",
     "pages": 16
   },
   "figures": [
@@ -39,30 +40,30 @@
   "supporting_documents": [
     {
       "path": "public/documents/rldcoin-overview.md",
-      "bytes": 2990,
-      "sha256": "d5b94c5e6b596c291b8bcc2a8167ef2128b1f4bc4204a1d0cc7c7d399d4e86cc"
+      "bytes": 2917,
+      "sha256": "1c98b64d52606b6559c1772a089e0dd933608e1c406ec2fe80bad2228a0b6c57"
     },
     {
       "path": "public/documents/rldcoin-overview.pdf",
-      "bytes": 24107,
-      "sha256": "fff1afd07d476273c2512b1d6b4e1b56981917b951c68f2282f4fc831c910301",
+      "bytes": 24319,
+      "sha256": "f3a11140a8b307f9a171b745b371cb8567d2bcda58d050eea99c24d658dc1a6a",
       "pages": 1
     },
     {
       "path": "public/documents/rldcoin-implementation-status.md",
-      "bytes": 14287,
-      "sha256": "ecdfaf2eed6331a73a150ed01c4f9ea8f5aee22b972e9fec299d9cacb06f443c"
+      "bytes": 13683,
+      "sha256": "0bde52fd03d28172a05659ea66541d9053d93987d4de379e8981e847442dd5b4"
     }
   ],
   "predecessor": {
-    "receipt": "archive/whitepaper-history/2026-12-30-design-goals/documents/rldcoin-whitepaper-release-open-pow.json",
-    "sha256": "722e80f029253873c8d92d6a49542ccb06ef2a1072fedd7f3d74644231ad5ac3",
-    "canonical_markdown_sha256": "6c28cec446654c6c1a0bc3a90a1190c172ef9f6397f37fc9713624b2793f68c6",
-    "pdf_sha256": "8c59797a915ab775ce7a1d60579904c436abef1d6e38e0f7ae42d258cdc21c16",
+    "receipt": "archive/whitepaper-history/2026-12-30-payment-modes/documents/rldcoin-whitepaper-release-open-pow.json",
+    "sha256": "47e35be8ff252cbdff5affbc989e543906970ee2010d52e067e537f8006f7096",
+    "canonical_markdown_sha256": "0730e4940dc29a02474d7c94212f56724b96bfeed7c2fc48825d2c497baf45b6",
+    "pdf_sha256": "ee94530741cb2b75c9fa7e47c5643e19d63161dd1c051894f03362171dfd7c83",
     "protocol_markdown_path": "spec/OPEN_POW.md"
   },
-  "scope": "A peer-to-peer currency for interstellar payments. The paper describes a small base protocol and eight design goals. Sections 13 and 14 explore five future payment modes, delay-tolerant relays, evidence of source locks, one-time credits, delegated spending and reconciliation across independent networks. The downloadable client predates the new archive and verifier features.",
-  "limitations": "Interstellar settlement is a long-term goal. The research client supports transfers within one network only. Recovery covers the history retained in a readable archive. The reported tests ran on single hosts. No mainnet, independent audit or completed migration between signature algorithms is claimed.",
+  "scope": "A peer-to-peer currency for interstellar payments. One currency, one ledger. Rldcoin defines money. Human communications networks carry its messages. This editorial revision describes eight design goals and five optional applications on one RLD network. Wallets and relays can evolve outside the core while the monetary rules stay fixed.",
+  "limitations": "Interstellar payments remain a long-term goal. Long delays can leave nodes following competing branches. Proof-of-work confirmations can reverse. The technical review and client references date to 30 December 2026. Tests ran on individual hosts. No mainnet has launched. Test balances have no monetary value.",
   "downloadable_client": {
     "commit": "e9510af1ce155a34cb9f7ba550cf5bd3bd2a76f8",
     "ci_run": "https://github.com/RunlaiDeng/rldcoin/actions/runs/52808498258",

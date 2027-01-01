@@ -17,22 +17,22 @@ export function Vision() {
       <div>
         <p className={s.caps}>01 &nbsp; / &nbsp; The vision</p>
         <h2 id="vision-title">
-          Payday near <em>Proxima Centauri.</em>
+          One currency, <em>one ledger.</em>
         </h2>
         <p>
-          Imagine you repair a ship and want to buy dinner with your wages.
-          Earth is{" "}
+          Rldcoin defines the rules of money. Human communications networks
+          carry its messages. A payment can cross an ocean today without the
+          currency knowing which cable carried it. We want the same simplicity
+          when a signal crosses the space between stars.
+        </p>
+        <p>
+          Imagine paying a repair shop near Proxima Centauri,{" "}
           <a href="https://science.nasa.gov/sun/facts/">
             4.24 light-years away
           </a>
-          . Even at light speed, a request for payment approval and the reply
-          would take nearly eight and a half years.
-        </p>
-        <p>
-          What if the ship sent its repair budget ahead? Under Rldcoin’s
-          proposal, a local ledger could pay you that afternoon. A new transfer
-          from Earth would still take years to arrive. The local network would
-          need proof that the same funds could no longer be spent on Earth.
+          . You could sign an ordinary RLD payment on Earth. Even at light
+          speed, the shop would wait over four years to see the transaction and
+          you would wait as long again for its reply.
         </p>
         <a href="#interstellar" className={s.inline}>
           Explore five ways to pay <ArrowDown size={16} />
@@ -76,16 +76,16 @@ const directions = [
       "A ship can pinpoint the first block where its calculations disagree with the record, even without a live link. It may still be missing newer blocks.",
   },
   {
-    feature: "Economic Autonomy",
-    stage: "goal",
+    feature: "Loss of Contact",
+    stage: "client",
     bitcoin: "One shared chain",
     bitcoinDetail:
       "Isolated miners can keep producing blocks. Local confirmations can be reversed when contact resumes.",
-    rld: "Local settlement",
+    rld: "Delayed verification",
     detail:
-      "A station could confirm payments from funds already assigned to it, even during years of silence.",
+      "A node can check a branch delivered years later, verify its network ID and compare its cumulative work with the history it holds.",
     benefit:
-      "A mechanic could spend today’s wages on supplies without waiting for Earth. The station would need proof that nobody could spend those funds elsewhere.",
+      "A crew can check the records a passing ship brings. Until more records arrive, no one on board can know whether a stronger branch exists elsewhere.",
   },
   {
     feature: "One Currency Across the Stars",
@@ -93,11 +93,11 @@ const directions = [
     bitcoin: "One history of issuance",
     bitcoinDetail:
       "Only the accepted chain’s block subsidies add new BTC. Competing branches do not merge.",
-    rld: "One supply across worlds",
+    rld: "One set of rules",
     detail:
-      "The goal is to enforce a single issuance limit and preserve valid local payments when communities reconnect.",
+      "The aim is to use ordinary RLD addresses and a single issuance limit wherever human communications reach.",
     benefit:
-      "A traveler could divide 100 RLD among Earth, a ship and a distant port. Even if a transfer message arrived twice, the port would credit it only once.",
+      "A repair shop could give a customer on Earth its usual address. The shop would verify the same payment on the same ledger, even if the signal took years.",
   },
 ] as const;
 
@@ -163,9 +163,9 @@ export function Comparison() {
         </table>
         <p className={m.limit}>
           Like Bitcoin’s base layer, Rldcoin’s research client selects one chain
-          by cumulative proof of work. Rldcoin has no live mainnet. Local
-          settlement during prolonged isolation and transfers between worlds
-          remain research goals.
+          by cumulative proof of work. Rldcoin has no live mainnet. Neither
+          system guarantees that payments recorded during isolation will survive
+          reconnection.
         </p>
         <details className={m.sources}>
           <summary>Test results and sources</summary>
@@ -186,19 +186,18 @@ export function Comparison() {
             in all nine blocks of the selected chain.
           </p>
           <p>
-            <strong>Open questions.</strong> Under the{" "}
+            <strong>Limits of verification.</strong> Under the{" "}
             <a href={`${clientSource}/spec/OPEN_POW.md#mining-and-fork-choice`}>
               current fork rules
             </a>
             , a branch with more cumulative work can replace local
-            confirmations. The white paper describes how{" "}
-            <a href="/whitepaper#13-five-payment-modes">local payments</a> could
-            work and what{" "}
+            confirmations. The white paper explains how{" "}
+            <a href="/whitepaper#13-five-payment-modes">wallets</a> could show
+            what they know and how{" "}
             <a href="/whitepaper#14-interstellar-payment-technology">
-              interstellar settlement
+              communication networks
             </a>{" "}
-            would still require. A new instruction from Earth must physically
-            reach the recipient before they can act on it.
+            could deliver updates after a long interruption.
           </p>
           <p>
             <strong>Bitcoin.</strong> See the{" "}

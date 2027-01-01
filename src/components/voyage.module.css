@@ -81,7 +81,7 @@
     0 0 34px 8px #f28c40c7,
     0 0 100px 25px #f28c4040;
 }
-.map .ship {
+.map .signal {
   left: 50%;
   top: 19%;
   background: #18181b;
@@ -91,6 +91,21 @@
   place-items: center;
   border-radius: 50%;
   border: 1px solid #a3957a;
+}
+.signal svg {
+  transition: transform 0.5s ease;
+}
+.signal[data-return="true"] {
+  border-color: #98ceff;
+}
+.signal[data-return="true"] svg {
+  transform: rotate(180deg);
+}
+.signal[data-return="true"] path:first-child {
+  fill: #bcdfff;
+}
+.signal[data-return="true"] path:last-child {
+  fill: #4e7394;
 }
 .map .left,
 .map .right {
@@ -162,7 +177,7 @@
   color: #b4b4be;
 }
 .snapshot dd {
-  font: 500 23px/1.45 var(--display);
+  font: 500 clamp(17px, 1.75vw, 23px)/1.45 var(--display);
   font-variant-numeric: tabular-nums;
 }
 .snapshot small {
@@ -210,11 +225,11 @@
     right: 0;
     transform: translateY(-50%);
   }
-  .map .ship {
+  .map .signal {
     width: 36px;
     height: 36px;
   }
-  .map .ship svg {
+  .map .signal svg {
     width: 24px;
   }
   .map .left,
@@ -227,8 +242,11 @@
     margin-top: 24px;
     gap: 18px;
   }
+  .snapshot dl {
+    gap: 12px;
+  }
   .snapshot dd {
-    font-size: 20px;
+    font-size: clamp(16px, 4.5vw, 20px);
   }
   .next {
     margin-top: 20px;

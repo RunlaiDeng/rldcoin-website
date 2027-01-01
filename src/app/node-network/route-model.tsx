@@ -36,7 +36,7 @@ export function BranchComparison() {
         />
         <p>
           {!height
-            ? "Reject the file before replay. A branch from another network cannot assign RLD here."
+            ? "Reject the file before replay. Its network ID differs from the one this node uses."
             : work > 140
               ? "Switch to the shorter branch. Its final two blocks add eight units each, putting it four units ahead."
               : "Keep the local branch. The last four incoming blocks add just two units each, leaving that branch four units behind."}
@@ -49,23 +49,28 @@ export function BranchComparison() {
 const stations = [
   [
     "Earth",
-    "The sender would sign a message and identify the destination. The source ledger would need to reserve the funds.",
+    "The team signs a single payment to the observatory’s RLD address. A miner includes it in a block. Full nodes on Earth check the block and compare branches.",
+    "Block checked on Earth",
   ],
   [
     "Station",
-    "A deep-space station could keep the message until the next communication window.",
+    "A relay station stores the block and forwards it when a link opens. It can retry delivery without asking the team to sign another payment.",
+    "Ready to forward",
   ],
   [
     "Proxima Centauri",
-    "A regional relay could check the copy it received and forward it when a ship is in contact.",
+    "The observatory’s full node checks the incoming history for the same network. It sees the payment if the selected branch includes that block.",
+    "Checked at Proxima",
   ],
   [
-    "Vessel",
-    "A carrier could retain the message during a long voyage and deliver it to another network.",
+    "Return signal",
+    "The observatory sends back the payment ID and the block it saw. The confirmation takes years to reach Earth, even at light speed.",
+    "Reply in transit",
   ],
   [
-    "Andromeda",
-    "The recipient’s network would check finality and the transfer ID before crediting the funds exactly once.",
+    "Earth check",
+    "The team compares the reply with the branch its node now follows. A different branch may have won while the signal was travelling.",
+    "Reply received on Earth",
   ],
 ] as const;
 
@@ -109,17 +114,21 @@ export function RelayRoute() {
         ))}
       </svg>
       <Choices
-        label="Inspect a stop"
+        label="Explore a step"
         names={stations.map(([name]) => name)}
         value={stop}
         change={select}
       />
       <div aria-live="polite" aria-atomic="true">
-        <p>{stations[stop][1]}</p>
+        <p>
+          {paused && stop > 0
+            ? "The first link is down. The team can still check the block on Earth. The observatory has yet to receive it, so there is no reply."
+            : stations[stop][1]}
+        </p>
         <Facts
           items={[
             ["Station link", paused ? "Offline" : "Available"],
-            ["Message", paused ? "Waiting on Earth" : "Ready to forward"],
+            ["Message", paused ? "Waiting on Earth" : stations[stop][2]],
           ]}
         />
       </div>

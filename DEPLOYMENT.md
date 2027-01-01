@@ -82,16 +82,17 @@ to compare the served ZIPs with the reviewed bytes.
 ## Public claims
 
 Present Rldcoin’s vision as a peer-to-peer currency for interstellar payments.
-Keep the eight design goals separate from demonstrated capabilities. Use the
-digital mine and mint analogy for the base protocol. Use the pinned source revision for
-the rules and source-build instructions. Keep the downloadable client commit
-and test run independent of the publication snapshot. The default
+Keep the eight design goals separate from demonstrated capabilities.
+Keep the core protocol frozen. Explain how communications networks could
+carry ordinary payments and blocks for a single ledger. Use the pinned
+source revision for the rules and source-build instructions. Keep the
+downloadable client commit and test run independent of the publication snapshot. The default
 research network differs from the optional testnet profile. Label retail,
 offline cash, AI and interstellar payment programs as future applications.
 
 Distinguish the all-branch recovery backup from a single-branch export.
 Read-only verification proves consistency with an expected tip, without
-establishing freshness, finality or cross-network spending rights.
+establishing freshness or finality.
 
 Describe the pinned source revision and verified trials. Distinguish
 low-cost development tests from the default research parameters. A block
@@ -99,9 +100,8 @@ reward uses at most one open slot. Relay acknowledgments are provisional,
 and a competing valid history can reverse a prior payment.
 
 A same-network branch archive can travel offline. The recipient verifies
-blocks from genesis and compares cumulative work. A file cannot transfer
-spending rights between networks. The Earth, Proxima Centauri and Andromeda
-diagram illustrates a future route. No operational cross-network or
+blocks from genesis and compares cumulative work. The Earth to Proxima
+Centauri example shows a payment followed by a reply. No operational
 interstellar payment route exists.
 
 Diagrams show conceptual local networks joined by adjacent relays, including

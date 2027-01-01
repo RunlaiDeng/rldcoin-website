@@ -4,15 +4,15 @@ Runlai Deng
 
 dengrunlai@gmail.com · rldcoin.com
 
-30 December 2026
+1 January 2027
 
-**Abstract.** Rldcoin keeps its base protocol small so anyone can build payment systems on RLD. The long-term goal is to let people on distant worlds pay one another directly. The base defines how to issue, transfer and verify RLD. Independent applications could add local spending, interstellar transfers, preauthorization, AI agents and travel funds.
+**Abstract.** One currency, one ledger. Rldcoin defines money. Human communications networks carry its messages. As human civilization expands beyond Earth, the aim is for people on distant worlds to use one RLD network and one set of rules for issuing, transferring and verifying RLD.
 
 Anyone can mine. Each full node independently checks the lifetime limit of 4,096,000,000 RLD. We trace a payment of 0.25 RLD and show how a competing history can reverse it.
 
-One complete archive can preserve a history for independent verification. Transferring value across independent networks requires additional evidence. Sections 13 and 14 follow a traveler’s 100 RLD from Earth to a ship and a distant settlement. They describe how future applications could handle delays, duplicate messages and missing receipts.
+The core protocol is frozen. Sections 13 and 14 follow a traveler who takes one wallet aboard a ship. As communications links mature, developers could adapt wallets and relays outside the core. Even a complete archive cannot show a passenger what happened after the last transmission.
 
-**Research status.** The client supports transfers within a single research network. Digital cash and interstellar settlement remain long-term goals. No mainnet has launched. Test balances have no monetary value.
+**Research status.** Digital cash for interstellar use remains a long-term goal. No mainnet has launched. Test balances have no monetary value. This editorial revision retains the source, client references and test evidence reviewed on 30 December 2026.
 
 ## Eight design goals
 
@@ -25,9 +25,9 @@ A payment system intended to outlive its original developers must let a new comm
 | Minimal node costs | People can run a full node on ordinary hardware. Operators can measure storage, bandwidth, memory and processing time as the ledger grows. |
 | Maximum data resilience | One complete, readable archive lets a new node reconstruct every stored branch and its balances offline. |
 | A stable economic model | Issuance remains predictable over the long term. Fees give miners an incentive to continue after the last subsidy. |
-| Post-quantum security | Spending uses post-quantum signatures. Future operators can adopt new cryptographic algorithms while retaining the ability to verify earlier records. |
+| Post-quantum security | Spending uses post-quantum signatures. Future operators can still verify earlier records from the published rules and test examples. |
 | Independence from the founders | If the founders leave, participants can keep producing and checking blocks, recover the ledger and maintain compatible software themselves. |
-| Freedom to build | Anyone can create new payment systems on RLD and independently verify the history those systems use. |
+| Freedom to build | Anyone can develop wallets, relays or other applications and independently verify the same RLD ledger. |
 
 ### A trade-off every operator faces
 
@@ -35,7 +35,7 @@ Keeping every block makes recovery possible. Discarding old block bodies reduces
 
 ### What distance changes
 
-Two communities can follow the same rules and still see different histories for years. A payment application must tell its users which evidence it has received, what it can verify locally and which decisions must wait for a reply.
+Two communities can follow the same rules and still see different histories for years. A wallet should show the last block it checked, when it last heard from peers and which payments still await confirmation.
 
 ## 1. Who can issue RLD?
 
@@ -53,7 +53,7 @@ Suppose eleven slots have opened and one has been used. The next valid block mus
 
 ### The ledger records who can spend
 
-A signed transfer changes account balances. Its fee moves to the miner. Only the subsidy increases the sum of balances on that branch. This gives a reader a direct test of the history, expressed here in atomic units.
+A transfer changes account balances when a node applies the block that includes it. Its fee moves to the miner. Only the subsidy increases the sum of balances on that branch. This gives a reader a direct test of the history, expressed here in atomic units.
 
 ```text
 sum(balances after block) = prior issuance + block subsidy
@@ -82,7 +82,7 @@ The default open-research profile counts issuance slots from Unix second 1798588
 85faf483a864762b553692f2d6ab8f08dcbddbb9eb6f23d882552945d0f3e0eb
 ```
 
-The reviewed source also offers the open-testnet-1 profile with the --testnet option. Its [genesis ID](https://github.com/RunlaiDeng/rldcoin/blob/53ff90af889679ea5487ca0a2b9e775bc4eff420/spec/OPEN_POW.md#public-profiles-and-upgrade-procedure) differs from open-research. Balances do not migrate between the two. Software for the same network must agree on every state transition, including which inputs to reject.
+The reviewed source also offers the open-testnet-1 profile with the --testnet option. Its [genesis ID](https://github.com/RunlaiDeng/rldcoin/blob/53ff90af889679ea5487ca0a2b9e775bc4eff420/spec/OPEN_POW.md#public-profiles-and-upgrade-procedure) differs from open-research to keep test data from different experiments apart. Software for the same network must agree on every state transition, including which inputs to reject.
 
 ### Participation without a roster
 
@@ -241,7 +241,7 @@ Wallet secrets, pending transfers and blocks that never reached the node are out
 
 A [branch export](https://github.com/RunlaiDeng/rldcoin/blob/53ff90af889679ea5487ca0a2b9e775bc4eff420/src/archive.rs) instead carries one selected history as a sequence of JSON records. The recipient checks the network and expected tip, verifies every block from genesis and compares the branch with local alternatives. A stronger history can displace earlier transfers. Copying the file twice cannot create a second credit.
 
-A separate application can check a branch with the [read-only verifier](https://github.com/RunlaiDeng/rldcoin/blob/53ff90af889679ea5487ca0a2b9e775bc4eff420/src/branch.rs) without importing it. A verified branch grants no right to issue, unlock or refund funds on another network.
+An application can check a branch with the [read-only verifier](https://github.com/RunlaiDeng/rldcoin/blob/53ff90af889679ea5487ca0a2b9e775bc4eff420/src/branch.rs) without importing it. The result describes the balances at the tip of that branch.
 
 ## 10. What the tests establish
 
@@ -265,7 +265,7 @@ cargo test --release --locked --test archive_storage
 
 ### Sources and limits of the evidence
 
-The [downloadable ZIPs](https://rldcoin.com/download) come from the earlier [source e9510af1](https://github.com/RunlaiDeng/rldcoin/tree/e9510af1ce155a34cb9f7ba550cf5bd3bd2a76f8) and [run 52808498258](https://github.com/RunlaiDeng/rldcoin/actions/runs/52808498258). They support the transfer example in section 7. Use the newer source for compact storage, all-branch recovery and the separate testnet profile.
+The [downloadable ZIPs](https://rldcoin.com/download) available on 30 December 2026 came from the earlier [source e9510af1](https://github.com/RunlaiDeng/rldcoin/tree/e9510af1ce155a34cb9f7ba550cf5bd3bd2a76f8) and [run 52808498258](https://github.com/RunlaiDeng/rldcoin/actions/runs/52808498258). They support the transfer example in section 7. Use the reviewed source for compact storage, all-branch recovery and the separate testnet profile.
 
 The automated network trials use reduced work costs and local connections. They do not measure sustained public throughput or demonstrate agreement between independently developed implementations.
 
@@ -300,66 +300,66 @@ The report lists the tip, state root, total work and issuance. An optional addre
 
 ## 12. Where payment applications begin
 
-Keeping the base small lets an operator verify RLD without running a shop, routing messages between stars or trusting an AI agent. Developers can use the read-only verifier today. They can change their own applications independently. Changes to the rules that nodes use to accept a block require agreement among operators.
+The core defines who can spend RLD, how much a block may issue and which history a node follows. A wallet helps its owner decide what to sign. A communications service carries the signed instruction to a node. A shop decides when it has enough evidence to hand over the goods. Each can improve its own tools while the rules for accepting a block stay fixed.
 
-### What separate programs would need to establish
+### What an application can tell its users
 
-| Question | Responsibility of a future application |
+| Question | What the application can check |
 | --- | --- |
-| Can a shop release goods? | Match an invoice to the correct network, address and amount. Distinguish a pending transfer from inclusion on a branch. Decide how to handle a later reversal. |
-| Can digital cash circulate offline? | Explain how a receiver can detect conflicting claims and who bears a loss. Two isolated devices cannot establish a unique spend from signatures alone. |
-| What may an AI agent spend? | Limit the funds and actions it controls. Define how the owner reviews spending and how a change of authority reaches a disconnected agent. |
-| Can another planet credit RLD? | Establish that the source funds are no longer spendable, verify the decision remotely and prevent duplicate credits or refunds despite delays and reorganizations. |
+| What did I authorize? | Display the network, sender, recipient, amount, fee and spend number before signing. Keep a copy of the signed instruction. |
+| Did my message arrive? | A relay can acknowledge a particular message. Its last contact time tells the sender how old that information is. |
+| Did the payment enter the ledger? | Find the exact payment in a validated block on the node’s selected branch. Show the block, the number of confirmations and the tip used for the check. |
+| Can the result change? | If the node switches branches, check the payment again. Report whether it remains included, returns to the queue or can no longer execute. |
 
 ### A ship carries a copy of the ledger
 
-A ship leaves Earth with a verified record of Alice’s 1 RLD balance. Alice signs a payment to Bob aboard the ship. Back on Earth, another payment from the same balance may already be confirmed. Bob can verify the signature and replay the history aboard the ship. He cannot see what happened on Earth after departure.
+A ship leaves Earth with a verified history showing that Alice has 1 RLD. Aboard the ship, Alice signs a payment to Bob. He can check her signature and the balance at departure. He cannot see blocks that miners have produced since the ship lost contact.
 
-One future design could reserve the funds on Earth before departure. Bob would need evidence that the reservation is final and can be redeemed only once. A lost receipt could leave Earth uncertain whether Bob received the funds. A refund based only on silence could let both parties spend the same RLD. Enforcing a safe reservation and refund rule may require a protocol upgrade adopted by node operators.
+At the next contact, Bob learns that another payment from Alice has already used the same spend number. His copy of her signature is still valid. On the branch his node now follows, the payment to Bob cannot execute. A wallet that showed the date and block of its last check would have made that risk visible when Bob received the message.
 
 ### Current priorities
 
-The [implementation status](https://rldcoin.com/documents/rldcoin-implementation-status.md) tracks public observation, independent review and recovery at scale. No mainnet has launched. No application can convert research balances into monetary RLD.
+The [implementation status](https://rldcoin.com/documents/rldcoin-implementation-status.md) tracks public observation, independent review and recovery at scale. No mainnet has launched. Research balances have no monetary value.
 
 ## 13. Five payment modes
 
-Imagine a traveler with 100 RLD, a ship bound for Proxima Centauri and a supplier waiting at the destination. The traveler needs to know where each unit can be spent, who may authorize a purchase and which payments still depend on a message in flight. These are proposed applications for future networks.
+Imagine a traveler bound for Proxima Centauri. The traveler uses one wallet throughout the voyage. A shop, a supplier and an automated assistant can each work with the same ordinary RLD payment. These five examples describe optional applications on one network.
 
 | Payment mode | What a future wallet could offer |
 | --- | --- |
-| Local payments | Pay an onboard repair shop from a balance already assigned to the ship. Once the local network confirms the payment, the shop could buy parts without waiting for Earth. |
-| Direct interstellar transfers | Choose a distant recipient and send funds. Show the source reservation, delivery progress and destination credit separately. A new instruction must reach the destination before it can act. |
-| Preauthorized payments | Place funds, a payee, an amount and a delivery condition at the destination in advance. A local inspection could release payment without another round trip to Earth. |
-| AI agent payments | Allow an agent to compare suppliers and book a room. An independent signer would enforce the budget and merchant restrictions. The model would have no access to spending keys. |
-| Travel funds | Divide one existing balance among home, the vessel and the destination. Show each allocation, funds in transit, fees and the most recent confirmation from each network. |
+| Local payments | Scan an invoice at a nearby shop, check the amount and sign. The shop can check inclusion and decide how many confirmations to wait for. |
+| Direct interstellar transfers | Send a signed payment to a distant supplier’s RLD address. Track the delivery of the message and the inclusion of the payment separately. |
+| Preauthorized payments | Sign a specific amount for a known payee in advance. Anyone with the signed instruction can submit it. The protocol sets no release date or delivery condition. |
+| AI agent payments | Ask an agent to compare prices and prepare a purchase. The wallet checks the merchant and budget before the owner approves the payment. |
+| Travel funds | Carry one wallet and keep the same account on Earth, aboard the ship and at the destination. Show the last verified balance alongside pending payments. |
 
 ### One voyage, one balance
 
-Suppose 20 RLD stays on Earth, 30 has already reached the ship and 50 is reserved for the destination. Ignoring fees, the traveler can spend 20 on Earth and 30 aboard. The remaining 50 is in transit. After the destination accepts it, the traveler has 20, 30 and 50 in the three places, still 100 in total.
+The traveler’s node last reported 100 RLD. During the voyage a supplier quotes 6 RLD for a repair. The traveler signs a payment of 6 RLD plus a fee of 17 atoms. While the ship is out of contact, the wallet shows the signed instruction beside the earlier balance. The act of signing changes no balance.
 
-If a lodging agent can spend up to 8 of the destination’s 50 RLD, that authority creates no additional money. A 6 RLD booking leaves 44 at the destination and a remaining allowance of 2. Retrying the same booking must return its earlier result without a second debit.
+At the next contact, a relay forwards the message. Suppose the payment appears in a block on the selected branch and the account has no other activity. The supplier receives 6 RLD, the miner receives the fee and the traveler has 94 RLD less 17 atoms. The wallet can show this result once its node verifies the block.
 
-### Local decisions during silence
+### When a reply goes missing
 
-A preauthorized supplier can act locally only when the funds and rules are already present. A last-minute change from Earth must travel to the supplier. Until a receipt returns, Earth may have to show the outcome as unknown.
+After reconnecting, the traveler can look up the original payment identifier before trying again. Signing a second instruction with the next spend number could pay the supplier twice.
 
 ## 14. Interstellar payment technology
 
-The present node can replay an exported branch from the same network, check its history against an expected tip and recover stored records. The following technologies would extend that foundation. None of them currently moves an RLD balance between independent networks.
+Rldcoin’s long-term aim is to let people trade as human civilization expands beyond Earth. The core already specifies the messages a node can verify. As communications links mature, developers could adapt the software that carries those messages while keeping the monetary rules fixed.
 
-| Proposed technology | What the system would need to verify |
+| Proposed technology | How it could serve one RLD network |
 | --- | --- |
-| Local settlement | Each community would run a ledger for its own allocated funds. Local confirmation would require a functioning local network even when distant links are down. |
-| Source locks and finality | Reserve a specific amount for one destination and recipient. The destination needs evidence that the source can no longer spend it, including after a change of branch. The present proof-of-work rule alone cannot guarantee this. |
-| Delay-tolerant networking | Stations and ships could store signed messages, forward them during contact windows and resume interrupted deliveries. Receivers would check integrity and identify missing parts. |
-| Duplicate prevention | Bind each transfer ID to its source, destination, amount and payee. Record the accepted ID and credit together so repeated delivery or a restart cannot create a second credit. |
-| Conditional authorization | Store a funded spending limit, permitted actions and evidence of fulfillment locally. Enforce the remaining budget across retries, restarts and changes of agent. |
-| Receipts and reconciliation | Distinguish a relay receipt from a ledger credit. A refund needs verifiable evidence that redemption is no longer possible. Silence leaves the transfer unresolved. |
+| Delay-tolerant networking | Store signed payments and blocks between contact windows. A relay could forward them by radio, optical link or a file carried aboard a ship. |
+| Resuming an interrupted transfer | Track which parts of a file arrived intact. Request missing parts when contact resumes, then verify the complete record before relying on it. |
+| Duplicate prevention | Retain the original signed payment for retries. A node checks the sender’s next spend number, so the same instruction cannot execute twice on one branch. |
+| Receipts and reconciliation | Record which relay received the message and when. Check for the payment in the selected history after each synchronization and report any reversal. |
 
-### What must change in the protocol
+### Proof of work across distance
 
-Wallets, route planning and agent decisions can evolve independently. If a reservation or refund changes which balances a node may spend, all participating ledgers must enforce compatible rules. The finality and cancellation rules remain open research questions.
+The research network targets one block every ten seconds. A message between stars can take years. During that interval, miners who cannot hear one another may extend competing branches. Each group may see many confirmations before it learns of the other history.
 
-### A test before deployment
+Once nodes see the same valid alternatives, they select the branch with the greatest cumulative work and apply the tie rule in section 5. A payment can disappear from the selected history. More bandwidth lets a relay send more blocks in each contact window. Even at the speed of light, a report from four light-years away is at least four years old when it arrives.
 
-Disconnect Earth after reserving the traveler’s 50 RLD. Deliver the same message twice, restart the destination and withhold its receipt. Try a conflicting source history. A viable design must preserve the 100 RLD total, credit the destination at most once and keep disputed funds unavailable until the conflict is resolved.
+### A test for future communications links
+
+Send the traveler’s payment twice, interrupt a block transfer and reconnect after a stronger branch appears. Check that the wallet records each delivery, counts the payment at most once on the selected branch and corrects its display if that branch changes. The trials in section 10 ran on individual computers. Interstellar operation remains untested.

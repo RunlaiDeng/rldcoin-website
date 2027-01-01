@@ -47,3 +47,10 @@ identifies protocol revision `53ff90af`. All six documents and both figures
 match [website commit b674a95b](https://github.com/RunlaiDeng/rldcoin-website/tree/b674a95bd60f59138de272bd6fecaf658b8e4fde/public).
 For verification, replace the `public/` prefix in the record paths with
 `2026-12-30-design-goals/` and compare the lengths and SHA-256 digests.
+
+The [payment modes edition](2026-12-30-payment-modes/documents/rldcoin-whitepaper.md)
+and its [publication record](2026-12-30-payment-modes/documents/rldcoin-whitepaper-release-open-pow.json)
+preserve the proposal superseded on 1 January 2027. All six documents and
+both figures match [website commit 5a8fcd0c](https://github.com/RunlaiDeng/rldcoin-website/tree/5a8fcd0cb6480044890f6594a93d4db5dad728f5/public).
+For verification, replace the `public/` prefix in the record paths with
+`2026-12-30-payment-modes/` and compare the lengths and SHA-256 digests.

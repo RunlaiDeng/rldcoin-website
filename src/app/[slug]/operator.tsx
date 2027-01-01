@@ -159,7 +159,8 @@ printf '%s\\n' "$ALICE" "$BOB" "$MINER"`}
       <Part id="recovery" title="Replay one branch">
         <p>
           Keep both nodes stopped. Record B’s last block ID, called the tip. For
-          a remote check, obtain this ID independently of the file.
+          a remote check, obtain this ID independently of the file. Keep the
+          sender and receiver on the same network.
         </p>
         <Command
           label="A · Record and export"
@@ -187,6 +188,19 @@ printf '%s\\n' "$ALICE" "$BOB" "$MINER"`}
             './rld verify-branch --input "$LAB/branch.jsonl" --expected-tip "$TIP" --address "$BOB"'
           }
         />
+        <h3 id="network-check">Check network isolation</h3>
+        <p>
+          Run the read-only check again with the separate testnet profile.
+          Expect the command to exit with <code>archive network mismatch</code>.
+          The file still belongs to the original research network.
+        </p>
+        <Command
+          label="Terminal A · Expect rejection"
+          text={
+            './rld --testnet verify-branch --input "$LAB/branch.jsonl" --expected-tip "$TIP"'
+          }
+        />
+        <a href="/network#network-isolation">See the rehearsal result</a>
       </Part>
       <Part id="full-recovery" title="Recover every branch">
         <p>

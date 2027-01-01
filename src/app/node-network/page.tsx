@@ -4,7 +4,7 @@ import { BranchComparison, RelayRoute } from "./route-model";
 
 export const metadata = pageMetadata(
   "Nodes and relays",
-  "Compare competing histories, see what one surviving archive can recover and explore how a future interstellar message could travel.",
+  "Compare branches of one ledger, verify a backup and follow a hypothetical payment from Earth to Proxima Centauri and the reply back to Earth.",
   "/node-network",
 );
 
@@ -13,7 +13,7 @@ export default function Nodes() {
     <Guide
       category="Nodes and relays"
       title="Which history counts?"
-      intro="A full node checks every block it receives. When two histories pass those checks, the branch with the most accumulated work wins."
+      intro="Full nodes on the same network can receive blocks at different times. Each node checks the blocks it has and selects the valid branch with the most accumulated work."
       links={[
         ["Compare branches", "#offline-history"],
         ["Recover a ledger", "#full-archive"],
@@ -53,6 +53,12 @@ export default function Nodes() {
           exist elsewhere.
         </p>
         <p>
+          A node on the same network can import this file and compare it with
+          the branches it already has. In a{" "}
+          <a href="/network#network-isolation">local trial</a>, the verifier
+          rejected the same file when the operator selected a different network.
+        </p>
+        <p>
           <strong>Every stored branch.</strong> The{" "}
           <a href="/download">downloadable client</a> can rebuild the ledger
           from one complete, readable database or portable backup. With intact
@@ -65,19 +71,24 @@ export default function Nodes() {
           <a href="/developers#full-recovery">Try an offline recovery</a>.
         </p>
       </Part>
-      <Part id="relay-atlas" title="A message between stars">
+      <Part id="relay-atlas" title="One payment, two journeys">
         <p>
-          Imagine a payment instruction travelling between communities. Select a
-          stop to see its role, or interrupt the first link. The route is
-          hypothetical and distances are schematic.
+          Imagine a team on Earth paying an observatory near Proxima Centauri.
+          The payment record travels out and a confirmation travels back. Choose
+          a step or pause the first link to explore this hypothetical route.
         </p>
         <RelayRoute />
         <p>
-          Each relay could acknowledge delivery. The destination would still
-          need evidence that the source funds can no longer be spent, even after
-          a branch change. No interstellar settlement route operates today.
+          A relay can report that a message arrived. Only a node checking the
+          ledger can tell whether the payment appears on its selected branch.
+          New blocks can still change that answer.
         </p>
-        <a href="/#interstellar">Explore the five proposed payment modes</a>
+        <p>
+          Future communications software could carry these messages outside the
+          frozen core protocol. Neither leg can outrun light.{" "}
+          <a href="/#voyage">Explore the round trip</a> or see{" "}
+          <a href="/#interstellar">five proposed payment modes</a>.
+        </p>
       </Part>
     </Guide>
   );

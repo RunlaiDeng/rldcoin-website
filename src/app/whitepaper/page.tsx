@@ -21,7 +21,7 @@ import css from "./reader.module.css";
 
 export const metadata = pageMetadata(
   "White paper · A peer-to-peer currency for interstellar payments",
-  "Read the Rldcoin white paper. Explore a small base protocol, eight design goals and the technology behind five proposed payment modes.",
+  "One currency, one ledger. Read how Rldcoin verifies payments and how future communications networks could carry them between worlds.",
   "/whitepaper",
 );
 
@@ -35,6 +35,7 @@ const [heading, author, contact, date, ...content] = readFileSync(
 const [email, site] = contact.split(" · ");
 const title = heading.replace(/^# /, "");
 const earlier = [
+  ["Five payment modes", "5a8fcd0cb6480044890f6594a93d4db5dad728f5"],
   ["Eight design goals", "b674a95bd60f59138de272bd6fecaf658b8e4fde"],
   ["A Digital Mine and Mint", "d92bc1b186da826b710a238237d32cec2ff11edf"],
   ["Open Proof-of-Work Payments", "a4004d85ff77dde46189c830e103b4953b83d671"],
@@ -151,7 +152,7 @@ function Passage({ value, first }: { value: string; first: boolean }) {
           profile.
         </p>
         <details>
-          <summary>Package information at publication</summary>
+          <summary>Package reviewed on 30 December 2026</summary>
           <p>{richText(value)}</p>
         </details>
       </>

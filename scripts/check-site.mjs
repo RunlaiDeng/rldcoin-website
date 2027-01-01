@@ -61,6 +61,8 @@ for (const expected of [
   "/rld",
   "/whitepaper",
   "/network",
+  "/about",
+  "/node-network",
   "/faq",
   "/developers",
   "/download",
@@ -99,7 +101,9 @@ for (const url of pages) {
       !visible.includes('id="13-five-payment-modes"') ||
       !visible.includes('id="14-interstellar-payment-technology"') ||
       !visible.includes("Delay-tolerant networking") ||
-      !visible.includes("Source locks and finality") ||
+      !visible.includes("Proof of work across distance") ||
+      !visible.includes("One currency, one ledger.") ||
+      !visible.includes("The core protocol is frozen.") ||
       !visible.includes("749999999999999999999983") ||
       !visible.includes("10²⁴") ||
       !visible.includes("Argon2id") ||
@@ -121,6 +125,23 @@ for (const url of pages) {
     )
       failures.push("Archive labeling or search exclusion missing");
   } else {
+    if (
+      /source locks and finality|credit it only once|funds already assigned|reserve 50 RLD|transfers between networks still need|child[- ]chains?|cross[- ]chain/i.test(
+        pageText,
+      )
+    )
+      failures.push(`${url.pathname}: retired payment model`);
+    if (
+      url.pathname === "/about" &&
+      !visible.includes("One currency, one ledger.")
+    )
+      failures.push("About: missing the one-ledger principle");
+    if (
+      url.pathname === "/node-network" &&
+      (!visible.includes("Return signal") ||
+        !visible.includes('href="/#voyage"'))
+    )
+      failures.push("Node network: missing the message round trip");
     if (retired.test(page.text))
       failures.push(`${url.pathname}: retired content`);
     if (
@@ -134,6 +155,7 @@ for (const url of pages) {
         !visible.includes(publication.ci_run) ||
         !visible.includes(publication.reviewed_commit) ||
         !visible.includes(client.commit) ||
+        !visible.includes("archive network mismatch") ||
         !visible.includes("17-atom fee"))
     )
       failures.push(
@@ -177,6 +199,8 @@ for (const url of pages) {
         !visible.includes('href="#vision"') ||
         !visible.includes("human civilization expand beyond Earth") ||
         !vision.includes("4.24 light-years") ||
+        !vision.includes("One currency, <em>one ledger.</em>") ||
+        !vision.includes("Human communications networks") ||
         !vision.includes('src="/images/earth-iss-day.jpg"') ||
         vision.includes("<blockquote") ||
         !vision.includes('href="#interstellar"')
@@ -202,18 +226,18 @@ for (const url of pages) {
           "offline verifier",
         ],
         [
-          "Economic Autonomy",
-          "Research goal",
+          "Loss of Contact",
+          "In the client",
           "Local confirmations can be reversed",
-          "Local settlement",
-          "funds already assigned",
+          "Delayed verification",
+          "verify its network ID",
         ],
         [
           "One Currency Across the Stars",
           "Research goal",
           "One history of issuance",
           "single issuance limit",
-          "credit it only once",
+          "same payment on the same ledger",
         ],
       ];
       if (
@@ -299,7 +323,10 @@ for (const url of pages) {
       if (
         !visible.includes("within a single research network") ||
         !visible.includes("Lifetime issuance limit") ||
-        !visible.includes("Voyage simulation")
+        !visible.includes("The core protocol is frozen.") ||
+        !proposal.includes("Payment journey") ||
+        !proposal.includes("Pay a repair shop near Proxima") ||
+        !proposal.includes("No interstellar payment route is live today.")
       )
         failures.push(
           "Homepage: missing research, issuance or application scope",
@@ -309,6 +336,7 @@ for (const url of pages) {
       url.pathname === "/developers" &&
       (!visible.includes("rld verify-branch") ||
         !visible.includes("rld recover") ||
+        !visible.includes("--testnet verify-branch") ||
         !visible.includes("tools/rotation_trial.py") ||
         !visible.includes("tools/mainnet_trial.py") ||
         !visible.includes("--example slh_capacity") ||

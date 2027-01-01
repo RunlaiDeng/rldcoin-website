@@ -31,6 +31,10 @@ test("Paper, overview and status agree with the reviewed revision and issuance b
       BUDGET,
       PROTOCOL_REVISION,
       CONTENT_REVIEW_DATE,
+      "1 January 2027",
+      "One currency, one ledger.",
+      "Rldcoin defines money. Human communications networks carry its messages.",
+      "The core protocol is frozen.",
       "65,536 KiB",
       "Argon2id",
       "17 atoms",
@@ -54,6 +58,11 @@ test("Paper, overview and status agree with the reviewed revision and issuance b
     assert.doesNotMatch(
       document,
       /certified Mint|30 payments|validator handoff/i,
+    );
+    assert.doesNotMatch(
+      document,
+      /source locks and finality|verify a final lock|child[- ]chains?|cross[- ]chain|credit each transfer ID/i,
+      file,
     );
     for (const link of document.matchAll(
       /\]\((https:\/\/github\.com\/RunlaiDeng\/rldcoin\/[^)]+)\)/g,
@@ -138,7 +147,7 @@ test("the publication matches its source, PDF, figures and related documents", (
   for (const mode of modes)
     assert.ok(status.includes("| " + mode + " |"), mode);
   assert.ok(source.includes("## 14. Interstellar payment technology"));
-  assert.ok(source.includes("Source locks and finality"));
+  assert.ok(source.includes("Proof of work across distance"));
   assert.ok(source.includes("Duplicate prevention"));
   assert.ok(source.includes("Receipts and reconciliation"));
   assert.ok(source.startsWith(`# ${receipt.title}\n`));

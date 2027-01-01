@@ -61,7 +61,7 @@ function About() {
     <Guide
       category="About"
       title="What is Rldcoin?"
-      intro="Rldcoin aims to help human civilization expand beyond Earth by enabling trade between distant communities. Today, anyone can mine test RLD and verify transfers within a single network."
+      intro="One currency, one ledger. Rldcoin defines the rules for money. Human communications networks carry its messages."
       links={[
         ["The vision", "/#vision"],
         ["Rldcoin vs. Bitcoin", "/#bitcoin"],
@@ -69,6 +69,19 @@ function About() {
         ["White paper", "/whitepaper"],
       ]}
     >
+      <Part title="What would people share across the stars?">
+        <p>
+          Imagine a research team on Earth paying an observatory near Proxima
+          Centauri. Both could use the same currency and check the same ledger.
+          Because light takes years to cross that distance, the two teams could
+          see the ledger at different points in its history.
+        </p>
+        <p>
+          That is the <a href="/#vision">long-term vision</a>. Today, anyone can
+          mine test RLD and verify transfers on a research network. No mainnet
+          has launched.
+        </p>
+      </Part>
       <Part title="Who issues RLD?">
         <p>
           Anyone can propose a block by doing the computational work of mining.
@@ -95,16 +108,19 @@ function About() {
       </Part>
       <Part id="future-applications" title="What would a ship need?">
         <p>
-          Imagine boarding a starship with a copy of Earth’s ledger. You could
-          check your balance at departure. Spending that balance aboard the ship
-          would require a way to stop anyone spending the same RLD back on
-          Earth.
+          A crew could take an exported branch aboard and check the balances at
+          departure. To see later payments, the crew would need more blocks from
+          the same network. A missing signal tells them nothing about what
+          changed back home.
         </p>
         <p>
-          The <a href="/#interstellar">five proposed payment modes</a> explore
-          that problem. They would run in separate applications. Accepting
-          transfer evidence from another ledger could also require new protocol
-          rules.
+          The core protocol is frozen. As new ways to communicate become
+          available, software outside the core could carry signed payments and
+          blocks over those links. Full nodes would still check the same rules.
+        </p>
+        <p>
+          <a href="/#voyage">Follow one payment and the reply</a> or explore{" "}
+          <a href="/#interstellar">five ideas for payment applications</a>.
         </p>
       </Part>
     </Guide>
@@ -201,8 +217,14 @@ function Transfer() {
       <Part id="receiving-capacity" title="After a long silence">
         <p>
           Alice can sign while offline. Her signature alone cannot tell Bob
-          whether she already spent those funds on another branch. A
-          disconnected node must compare histories after it reconnects.
+          whether she already spent those funds on another branch. When Bob
+          reconnects, his node checks new blocks from the same network and
+          compares the work behind each valid history.
+        </p>
+        <p>
+          If Bob sends Alice a confirmation, the reply takes time to reach her.
+          It describes the branch Bob saw at that moment. A later branch change
+          can still reverse the payment.
         </p>
         <a href="/node-network#offline-history">Compare two branches</a>
       </Part>
@@ -335,9 +357,9 @@ function Trials() {
         </p>
         <p>
           With one million synthetic accounts and 64 changes, the median time to
-          update the state root was 4.85 ms. Recomputing it from a fresh
-          sorted table took 134.10 ms. Memory use after loading rose by 8.8%
-          compared with the previous build. These timings cover only the root
+          update the state root was 4.85 ms. Recomputing it from a fresh sorted
+          table took 134.10 ms. Memory use after loading rose by 8.8% compared
+          with the previous build. These timings cover only the root
           calculation.
         </p>
         <p>
@@ -399,11 +421,38 @@ function Trials() {
           text="./rld status --peer 127.0.0.1:9736"
         />
       </Part>
+      <Part
+        title="What happens when an archive travels?"
+        id="network-isolation"
+      >
+        <p>
+          In the four-node rehearsal, a node exported a branch and another
+          imported it on the same network. Later, the read-only verifier
+          replayed the selected nine-block history from genesis and matched the
+          recorded account state.
+        </p>
+        <p>
+          The same file failed verification under <code>--testnet</code> with{" "}
+          <code>archive network mismatch</code>. The verifier requires the
+          archive to match the network the operator selected.
+        </p>
+        <Links
+          items={[
+            [
+              "Check the rehearsal script",
+              `${REPOSITORY}/blob/${CLIENT_REVISION}/tools/mainnet_trial.py`,
+            ],
+            ["Try the network check", "/developers#network-check"],
+          ]}
+        />
+      </Part>
       <Part title="Still to verify" id="next-steps">
         <p>
           Public operation across independent hosts, a 30-day observation,
           agreement with a separately written client and an independent audit
-          remain open. These trials establish no cross-network settlement route.
+          remain open. The local trials do not demonstrate interstellar
+          communication or predict how often distant nodes would change
+          branches.
         </p>
         <a href={sources.scope}>Read the evidence and limits</a>
       </Part>
@@ -457,6 +506,7 @@ function Resources() {
             ["Issuance timeline", "/rld"],
             ["Transfer walkthrough", "/how-it-works"],
             ["Branch selection and relays", "/node-network"],
+            ["A payment to Proxima Centauri", "/#voyage"],
             ["Five proposed payment modes", "/#interstellar"],
             ["Consensus rules", sources.profile],
             ["Complete archive recovery", sources.archiveSpec],

@@ -4,24 +4,23 @@
 
 [The vision](https://rldcoin.com/#vision) · [Rldcoin vs. Bitcoin](https://rldcoin.com/#bitcoin) · [Project goals](https://rldcoin.com/#goals) · [White paper](https://rldcoin.com/whitepaper) · [Forum](https://rldcoin.com/forum)
 
-This repository powers [rldcoin.com](https://rldcoin.com). The [base protocol](https://github.com/RunlaiDeng/rldcoin)
-acts as a digital mine and mint. It keeps the rules for mining, issuance, signed
-transfers and independent ledger verification small so anyone can build on RLD.
+**One currency, one ledger.** Rldcoin defines money. Human communications networks
+carry its messages. The [core protocol](https://github.com/RunlaiDeng/rldcoin)
+is frozen. It covers mining, issuance, signed transfers, verification and
+chain selection. Future links can carry ordinary transactions and blocks.
+Communication delays still apply, and a stronger branch can replace local
+confirmations after an interruption.
 
 The homepage explores how trade could support human civilization beyond Earth.
-The Bitcoin comparison covers four directions. Quantum Resistance and
-Independent Verification describe capabilities tested in the research client.
-Economic Autonomy and One Currency Across the Stars describe research goals.
-The current client still selects one chain by cumulative proof of work.
-
-The [five proposed payment modes](https://rldcoin.com/#interstellar) cover local
-payments, direct interstellar transfers, preauthorization, AI agents and travel
-funds. The [voyage simulation](https://rldcoin.com/#voyage) follows a budget of
-100 RLD across Earth, a ship and a distant destination.
+The Bitcoin comparison covers post-quantum signatures, independent verification,
+loss of contact and the long-term goal of using one currency across the stars.
+The [five proposed payment modes](https://rldcoin.com/#interstellar) illustrate
+how wallets and relays could use the same ledger. The [payment journey](https://rldcoin.com/#voyage)
+follows a single 1 RLD payment from Earth to a repair shop near Proxima Centauri.
 
 Anyone can start the [open research client](https://rldcoin.com/download),
 run a full node and mine to a public address. Each node validates proof of work
-and checks payments locally. Cross-network transfers are outside the protocol.
+and checks payments locally against the selected history.
 No mainnet has launched. Research balances have no monetary value.
 The website does not collect wallet details or process payments.
 
@@ -91,7 +90,7 @@ the comparison’s pinned revision and measurements.
 | Path                                             | Purpose                                                            |
 | ------------------------------------------------ | ------------------------------------------------------------------ |
 | [src/app](src/app)                               | Pages, shared layout, styles, metadata and sitemap                 |
-| [src/components](src/components)                 | Interactive voyage and white paper figures                         |
+| [src/components](src/components)                 | Payment journey and white paper figures                            |
 | [src/lib](src/lib)                               | Shared content, evidence links and amount formatting               |
 | [public](public)                                 | Published documents, diagrams, brand assets, photographs and video |
 | [tests](tests)                                   | Focused website tests                                              |
@@ -132,7 +131,7 @@ October publication at its original commit. Original bytes are preserved in
 The [download page](src/app/download/page.tsx) serves original x64 client ZIPs.
 The [client release record](src/lib/release.json) identifies the commit, workflow
 run, test counts, publication date and three artifact digests. The white paper
-retains the package reference from its publication date.
+retains the package reference from its original technical review.
 Preserve the ZIP bytes. Check the workflow source revision and artifact digests
 before updating the client release record, the files in
 [public/downloads](public/downloads) and the checksums. The tests compare

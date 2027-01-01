@@ -6,51 +6,53 @@ import s from "./voyage.module.css";
 
 const phases = [
   {
-    label: "Before departure",
-    balances: [70, 30, 0, 0],
-    title: "A budget of 100 RLD",
+    label: "Sign",
+    status: ["Signed", "Unseen", "0 years"],
+    title: "Pay a repair shop near Proxima",
     detail:
-      "You have already moved 30 RLD aboard your ship. Of the 70 still available on Earth, you plan to send 50 ahead to Proxima Centauri.",
-    action: "Reserve 50 RLD",
+      "On Earth, you sign a payment of 1 RLD to the shop’s address and broadcast it. Your signature authorizes the payment. It has yet to enter a block.",
+    action: "Include in a block",
   },
   {
-    label: "In transit",
-    balances: [20, 30, 0, 50],
-    title: "The 50 RLD is locked",
+    label: "Record",
+    status: ["In a block", "Unseen", "In transit"],
+    title: "Earth sees the payment",
     detail:
-      "Earth has reserved the funds. The ship can still spend its own 30 RLD. A relay can carry the proof, but the 50 remains unavailable until the destination verifies it.",
-    action: "Verify at destination",
+      "A miner includes your payment in a block. Nodes on Earth verify it and select a history that contains it. A relay sends the block and earlier records toward Proxima.",
+    action: "Follow the signal",
   },
   {
-    label: "Local credit",
-    balances: [20, 30, 50, 0],
-    title: "The destination credits 50 RLD",
+    label: "Verify",
+    status: ["Recorded", "Verified", "4.24 years"],
+    title: "The shop checks the same payment",
     detail:
-      "Assume the destination can verify a final lock and reject repeat deliveries. Its local ledger now credits 50 RLD. Earth has yet to receive the acknowledgement.",
-    action: "Return the receipt",
+      "The shop’s node verifies the history it received and finds your payment on the branch it selects. The shop now has a dated view of the ledger. Newer blocks may still be on the way.",
+    action: "Send a reply",
   },
   {
-    label: "Receipt returned",
-    balances: [20, 30, 50, 0],
-    title: "The same 100 RLD, accounted for",
+    label: "Reply",
+    status: ["Reply received", "Replied", "8.48 years"],
+    title: "A reply reaches Earth",
     detail:
-      "The receipt tells Earth that the transfer succeeded. It creates no additional credit. Without that receipt, a delay alone would never justify a refund.",
+      "The shop tells you which block it saw. Your wallet checks that block against the history it follows today. A stronger branch could have replaced it. The reply moves no money.",
     action: "Start again",
   },
 ] as const;
-const places = ["Earth", "Ship", "Proxima", "In transit"];
+const labels = ["Earth", "Proxima", "Signal time"];
 export function Voyage() {
   const [index, setIndex] = useState(0);
   const phase = phases[index];
   return (
     <section
       id="voyage"
-      aria-label="Illustrative 100 RLD voyage"
+      aria-label="One RLD payment from Earth to Proxima Centauri"
       className={s.voyage}
     >
       <div className={s.legend}>
-        <span>Voyage simulation</span>
-        <span>Illustration only · Fees excluded</span>
+        <span>Payment journey</span>
+        <span>
+          Illustration · Light-speed signals · Waiting times and fees excluded
+        </span>
       </div>
       <div className={s.map} aria-hidden>
         <svg viewBox="0 0 1000 130" preserveAspectRatio="none" fill="none">
@@ -68,10 +70,18 @@ export function Voyage() {
             strokeDashoffset={[100, 50, 0, 0][index]}
             className={s.path}
           />
+          <path
+            d="M 885 89 Q 500 -40 115 89"
+            stroke="#98ceff"
+            pathLength="100"
+            strokeDasharray="100"
+            strokeDashoffset={index === 3 ? 0 : 100}
+            className={s.path}
+          />
         </svg>
         <span className={s.earth} />
         <span className={s.star} />
-        <span className={s.ship}>
+        <span className={s.signal} data-return={index === 3}>
           <svg viewBox="0 0 42 42" width="32" height="32">
             <path fill="#ffe4b8" d="M4 10 39 21 4 32 13 21Z" />
             <path fill="#8a6647" d="M13 21 39 21 4 32Z" />
@@ -80,7 +90,7 @@ export function Voyage() {
         <span className={s.left}>Earth</span>
         <span className={s.right}>Proxima Centauri</span>
       </div>
-      <div className={s.steps} role="group" aria-label="Voyage stage">
+      <div className={s.steps} role="group" aria-label="Payment stage">
         {phases.map((step, n) => (
           <button
             key={step.label}
@@ -98,12 +108,16 @@ export function Voyage() {
           <p>{phase.detail}</p>
         </div>
         <dl>
-          {places.map((place, i) => (
-            <div key={place}>
-              <dt>{place}</dt>
-              <dd>
-                {phase.balances[i]} <small>RLD</small>
-              </dd>
+          <div>
+            <dt>Payment</dt>
+            <dd>
+              1 <small>RLD</small>
+            </dd>
+          </div>
+          {labels.map((label, i) => (
+            <div key={label}>
+              <dt>{label}</dt>
+              <dd>{phase.status[i]}</dd>
             </div>
           ))}
         </dl>
@@ -114,7 +128,11 @@ export function Voyage() {
         onClick={() => setIndex((index + 1) % phases.length)}
       >
         {phase.action}{" "}
-        {index < 3 ? <ArrowRight size={17} /> : <RotateCcw size={15} />}
+        {index < phases.length - 1 ? (
+          <ArrowRight size={17} />
+        ) : (
+          <RotateCcw size={15} />
+        )}
       </button>
     </section>
   );

@@ -8,7 +8,7 @@ export const WEBSITE_REPOSITORY =
   "https://github.com/RunlaiDeng/rldcoin-website";
 export const PROTOCOL_REVISION = "53ff90af889679ea5487ca0a2b9e775bc4eff420";
 export const PROTOCOL_RUN_ID = "52852920966";
-// The paper records the package available on its publication date.
+// The paper records the package available at the original technical review.
 export const PAPER_CLIENT_REVISION = "e9510af1ce155a34cb9f7ba550cf5bd3bd2a76f8";
 export const PAPER_RUN_ID = "52808498258";
 export const CLIENT_REVISION = release.commit;
@@ -57,7 +57,7 @@ export const CONTENT_REVIEW_DATE = new Date(REVIEWED).toLocaleDateString(
 export const BUDGET = `${SUPPLY_CAP.toLocaleString("en-US")} RLD`;
 export const HOME_TITLE = "A peer-to-peer currency for interstellar payments";
 export const INTRO =
-  "Explore Rldcoin’s research into interstellar payments, how it compares with Bitcoin and how trade could help human civilization expand beyond Earth.";
+  "One currency, one ledger. Explore Rldcoin’s vision for interstellar payments, how it compares with Bitcoin and how trade could help human civilization expand beyond Earth.";
 
 export function pageMetadata(
   title: string,
@@ -92,7 +92,7 @@ export function pageMetadata(
 export const pages = {
   about: [
     "About Rldcoin",
-    "Explore Rldcoin’s vision for interstellar payments, how the base protocol issues RLD and what future payment systems would need.",
+    "How Rldcoin issues money, how full nodes check one shared ledger and how future communications networks could carry RLD payments between stars.",
   ],
   rld: [
     "RLD & issuance",
@@ -194,19 +194,19 @@ export const faqs = [
     "Yes. A program can verify an exported branch against the intended network and an independently obtained tip ID. The read-only verifier checks the work, signatures and issuance from the beginning without a database or peers. Its report describes that branch only. Another branch may have more work.",
   ],
   [
-    "Does offline signing work like cash?",
-    "An offline signature authorizes a transfer. The receiver still needs to check that the selected ledger includes it. Two isolated devices cannot rule out a conflicting spend simply by comparing signatures.",
+    "Does signing a payment offline change a balance?",
+    "No. A signature authorizes the instruction. The recipient needs to check that a valid block on the selected branch includes the payment. An isolated node can miss a competing branch with more work.",
   ],
   [
     "Can I send RLD between star systems today?",
-    "No. Interstellar payments are a long-term goal. The research client only transfers RLD between addresses on the same network. A copy of the ledger lets someone verify its history, but it cannot move funds to another network.",
+    "No. Interstellar payments remain a long-term goal. People on Earth and near Proxima Centauri would use one ledger. A message would take years to reach the other star system, and the reply would face the same delay. Each full node would verify the blocks it received for the same network.",
   ],
   [
-    "Where do future payment systems fit?",
-    "Rldcoin keeps its core small so others can build wallets and payment systems independently. Proposed uses include local payments, direct interstellar transfers, preauthorized payments, AI agent payments and travel funds. Today an archive carries history within one network only. Moving value between independent ledgers would require rules for locking funds, verifying finality and preventing duplicate credits. Some of those rules could require a protocol upgrade.",
+    "Would a new communications link change the rules for RLD?",
+    "The core protocol is frozen. Software outside the core could adapt to new links as needed. Wallets and other applications could use those links to carry signed instructions and blocks. Every full node would still check the same rules for issuance, ownership and transfers.",
   ],
   [
     "What has been tested?",
-    "In a local trial, three nodes agreed on a signed payment, the miner’s fee and the resulting balances after a restart. A fourth node introduced a competing branch in a separate low-cost test. A separate recovery test rebuilt a ledger with competing branches from one unpruned copy. These local trials leave long-term public operation and independent review open.",
+    "In a local trial, three nodes agreed on a signed payment, the miner’s fee and the resulting balances after a restart. A fourth node introduced a competing branch in a separate low-cost test. A recovery test rebuilt a ledger with competing branches from one unpruned copy. Nodes also exchanged a branch file on the same network. The verifier rejected it under a different network ID. Long-term public operation and independent review remain open.",
   ],
 ] as const;
