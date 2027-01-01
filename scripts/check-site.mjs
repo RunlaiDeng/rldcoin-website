@@ -29,19 +29,28 @@ const paperTopics = [
 ];
 const comparisons = [
   [
-    "Post-quantum signatures",
-    "2 ways",
-    "quantum-resistant key",
+    "Post-quantum keys",
+    "2 options",
+    "resist quantum attacks",
+    "first block",
     "traditional signatures",
     "proposal",
   ],
   [
-    "Binary data",
-    "6 bytes",
-    "1,952-byte public key",
-    "same batch of blocks",
-    "also sends binary data",
-    "compact blocks",
+    "Offline repair",
+    "1 archive",
+    "limited damage",
+    "error correction",
+    "intact block files",
+    "another copy",
+  ],
+  [
+    "Balance checks",
+    "Every block",
+    "fingerprint of all balances",
+    "first mismatch",
+    "transactions",
+    "unspent funds",
   ],
 ];
 async function read(path) {
@@ -246,18 +255,18 @@ for (const url of urls) {
           words.split(" ").length > 50
         );
       }) ||
-      /<table|<aside|[0-9]%|ML-DSA|SLH-DSA/.test(highlights)
+      /<table|<aside|[0-9]%|ML-DSA|SLH-DSA|6[ -]bytes?/.test(highlights)
     )
       failures.push(
-        "Homepage: keep both comparisons short, with the technical detail in the disclosure",
+        "Homepage: keep the three comparisons short, with the technical detail in the disclosure",
       );
     if (
       !visible.includes('href="#bitcoin"') ||
       !highlights
         .replaceAll("\u00a0", " ")
         .includes("One Humanity. Many Worlds. One Currency.") ||
-      !highlights.includes("only the key reference") ||
-      !highlights.includes("larger than Bitcoin’s") ||
+      !highlights.includes("proposed rules") ||
+      !highlights.includes("research client") ||
       !highlights.includes("no live mainnet") ||
       ![
         "/spec/OPEN_POW.md#negotiated-relay",
@@ -269,6 +278,20 @@ for (const url of urls) {
         "SLH-DSA-SHA2-192s",
         "from block 1",
         "from block 3",
+        "one damaged data page per group",
+        "balances and both branches offline",
+        "all nine blocks",
+        "larger than Bitcoin’s",
+        "6-byte reference",
+        "1,952-byte ML-DSA-65 public key",
+        "only the reference",
+        "/tests/archive_storage.rs",
+        "/spec/ARCHIVE.md#local-protection-rldxor01",
+        "/spec/V2.md#account-commitment",
+        "/tools/mainnet_trial.py",
+        "https://developer.bitcoin.org/reference/block_chain.html#block-headers",
+        "https://bitcoincore.org/en/doc/31.0.0/rpc/blockchain/gettxoutsetinfo/",
+        "https://github.com/bitcoin/bitcoin/blob/v32.1/src/init.cpp#L544-L545",
         "no direct comparison of total bandwidth",
         "/whitepaper#rldcoin-vs-bitcoin",
         "/spec/OPEN_POW.md#mining-and-fork-choice",

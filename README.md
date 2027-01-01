@@ -12,11 +12,15 @@ Communication delays still apply, and a stronger branch can replace local
 confirmations after an interruption.
 
 The homepage explores how trade could support human civilization beyond Earth.
-The homepage compares Rldcoin and Bitcoin on post-quantum signatures and
-binary transmission. Its 6-byte example describes one repeated ML-DSA-65
-public key reference within a sync page. Both networks use binary data.
-No relative bandwidth saving has been measured. The [white paper](https://rldcoin.com/whitepaper#rldcoin-vs-bitcoin)
-also covers ledger recovery, independent verification and simplicity.
+It compares the proposed rules and research client with Bitcoin
+on three points. Rldcoin supports post-quantum signatures, repairs limited
+archive damage offline and checks the resulting balances in every block.
+The examples link to the trial, recovery test and Bitcoin references.
+The 6-byte public key reference applies within one sync page. Both networks
+use binary data. We have no direct bandwidth comparison. The
+[white paper](https://rldcoin.com/whitepaper#rldcoin-vs-bitcoin) also covers
+the trade-offs of keeping payment rules simple.
+
 The [five proposed payment modes](https://rldcoin.com/#interstellar) illustrate
 how wallets and relays could use the same ledger. The [payment journey](https://rldcoin.com/#voyage)
 follows a single 1 RLD payment from Earth to a repair shop near Proxima Centauri.

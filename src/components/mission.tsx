@@ -1,8 +1,9 @@
 import {
   ArrowDown,
   ArrowUpRight,
-  Binary,
   ChevronDown,
+  DatabaseBackup,
+  ListChecks,
   ShieldCheck,
 } from "lucide-react";
 import { CLIENT_REVISION, REPOSITORY } from "@/lib/site";
@@ -70,42 +71,61 @@ export function Comparison() {
         <div className={m.comparison}>
           <article>
             <h3>
-              <ShieldCheck aria-hidden /> Post-quantum signatures
+              <ShieldCheck aria-hidden /> Post-quantum keys
             </h3>
             <dl>
               <dt>Rldcoin</dt>
               <dd>
-                <strong>2 ways</strong> to sign a payment with a
-                quantum-resistant key.
+                <strong>2 options</strong> Both signature types are designed to
+                resist quantum attacks. One works from the first block.
               </dd>
               <dt>Bitcoin</dt>
               <dd>
-                Uses traditional signatures today. A post-quantum upgrade is
+                Uses traditional signatures. A move to post-quantum keys is
                 still a proposal.
               </dd>
             </dl>
           </article>
           <article>
             <h3>
-              <Binary aria-hidden /> Compact binary data
+              <DatabaseBackup aria-hidden /> Offline repair
             </h3>
             <dl>
               <dt>Rldcoin</dt>
               <dd>
-                <strong>6 bytes</strong> to reuse a 1,952-byte public key in the
-                same batch of blocks.
+                <strong>1 archive</strong> Built-in error correction lets a crew
+                repair limited damage without waiting years for a new copy from
+                Earth.
               </dd>
               <dt>Bitcoin</dt>
               <dd>
-                Also sends binary data. Its compact blocks can skip transactions
-                a node already has.
+                Bitcoin Core can rebuild from intact block files. Damaged blocks
+                may need another copy.
+              </dd>
+            </dl>
+          </article>
+          <article>
+            <h3>
+              <ListChecks aria-hidden /> Balance checks
+            </h3>
+            <dl>
+              <dt>Rldcoin</dt>
+              <dd>
+                <strong>Every block</strong> A fingerprint of all balances helps
+                you find the first mismatch when you replay the ledger years
+                later.
+              </dd>
+              <dt>Bitcoin</dt>
+              <dd>
+                The block header summarizes transactions. Each node checks
+                spending and tracks unspent funds locally.
               </dd>
             </dl>
           </article>
         </div>
         <p className={m.limit}>
-          The 6 bytes cover only the key reference. Rldcoin’s signatures are
-          larger than Bitcoin’s. Rldcoin has no live mainnet.
+          Rldcoin has no live mainnet. This comparison covers its proposed rules
+          and research client alongside Bitcoin’s base layer and Bitcoin Core.
         </p>
         <details className={m.sources}>
           <summary>
@@ -118,40 +138,74 @@ export function Comparison() {
             <a href={`${REPOSITORY}/commit/${CLIENT_REVISION}`}>
               Rldcoin {CLIENT_REVISION.slice(0, 8)}
             </a>
-            , the proposed rules allowed{" "}
+            , we verified payments using both{" "}
+            <a href={`${clientSource}/spec/SPENDING.md`}>signature types</a>.
+            The proposed rules allow lattice-based{" "}
             <a href="https://csrc.nist.gov/pubs/fips/204/final">ML-DSA-65</a>{" "}
-            from block 1 and{" "}
+            from block 1 and hash-based{" "}
             <a href="https://csrc.nist.gov/pubs/fips/205/final">
               SLH-DSA-SHA2-192s
             </a>{" "}
-            from block 3. Their{" "}
-            <a href={`${clientSource}/spec/SPENDING.md`}>signatures</a> take
-            3,309 and 16,224 bytes respectively. Bitcoin uses ECDSA and{" "}
-            <a href="https://bips.dev/340/">64-byte Schnorr signatures</a>. Its{" "}
+            from block 3. Bitcoin uses ECDSA and{" "}
+            <a href="https://bips.dev/340/">Schnorr</a>. Its{" "}
             <a href="https://bips.dev/361/">post-quantum migration proposal</a>{" "}
-            is a draft.
+            is a draft. Rldcoin still needs independent security review.
           </p>
           <p>
-            <strong>Sending a key once.</strong> When a spacecraft downloads a
-            batch of blocks, the first block to include an ML-DSA-65 public key
-            sends all 1,952 bytes. A later block in that batch can use a{" "}
-            <a href={`${clientSource}/src/peer/wire.rs`}>6-byte reference</a>{" "}
-            for that key. Four bytes give its position and two identify the key.
-            Each block using references adds one byte to count them. The node{" "}
+            <strong>Repairing a damaged archive.</strong> In a{" "}
+            <a href={`${clientSource}/tests/archive_storage.rs#L80-L154`}>
+              local test
+            </a>
+            , we damaged a signed block and a public key. One complete, readable
+            archive restored the balances and both branches offline. Rldcoin’s{" "}
+            <a
+              href={`${clientSource}/spec/ARCHIVE.md#local-protection-rldxor01`}
+            >
+              built-in error correction
+            </a>{" "}
+            can repair one damaged data page per group when the record header,
+            checksum and recovery data are intact. Missing records may still
+            require a backup. Bitcoin Core can{" "}
+            <a href="https://github.com/bitcoin/bitcoin/blob/v32.1/src/init.cpp#L544-L545">
+              rebuild from local block files
+            </a>
+            .
+          </p>
+          <p>
+            <strong>Checking the ledger years later.</strong> Rldcoin’s{" "}
+            <a href={`${clientSource}/spec/V2.md#account-commitment`}>
+              state root
+            </a>{" "}
+            covers balances, spending counters and total issuance. An
+            independent{" "}
+            <a href={`${clientSource}/tools/mainnet_trial.py#L20-L75`}>
+              calculation
+            </a>{" "}
+            matched the state roots of all nine blocks in our trial. Bitcoin’s{" "}
+            <a href="https://developer.bitcoin.org/reference/block_chain.html#block-headers">
+              block header
+            </a>{" "}
+            commits to transactions. Bitcoin Core can calculate a{" "}
+            <a href="https://bitcoincore.org/en/doc/31.0.0/rpc/blockchain/gettxoutsetinfo/">
+              local hash of unspent outputs
+            </a>
+            .
+          </p>
+          <p>
+            <strong>Sending large keys over a slow link.</strong> Rldcoin’s
+            post-quantum signatures are larger than Bitcoin’s. Within one{" "}
             <a href={`${clientSource}/spec/OPEN_POW.md#negotiated-relay`}>
-              reconstructs each payment
-            </a>{" "}
-            and verifies every signature. The next batch starts fresh.
-          </p>
-          <p>
-            <strong>What the numbers mean.</strong> Bitcoin also{" "}
+              batch of blocks
+            </a>
+            , a later block can reuse a 1,952-byte ML-DSA-65 public key through
+            a <a href={`${clientSource}/src/peer/wire.rs`}>6-byte reference</a>.
+            That figure covers only the reference. Both systems send{" "}
             <a href="https://developer.bitcoin.org/reference/transactions.html#raw-transaction-format">
-              transmits transactions as bytes
-            </a>{" "}
-            and supports <a href="https://bips.dev/152/">compact block relay</a>
-            . We have no direct comparison of total bandwidth on the same
-            workload. The Rldcoin client still needs independent security
-            review.
+              binary data
+            </a>
+            . Bitcoin also supports{" "}
+            <a href="https://bips.dev/152/">compact block relay</a>. We have no
+            direct comparison of total bandwidth on the same workload.
           </p>
           <p>
             <strong>After a long disconnect.</strong> Neither system guarantees
