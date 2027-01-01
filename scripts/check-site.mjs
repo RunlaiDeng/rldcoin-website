@@ -182,25 +182,51 @@ for (const url of pages) {
         !vision.includes('href="#interstellar"')
       )
         failures.push("Homepage: missing interstellar vision or its links");
+      const rows = [...comparison.matchAll(/<tr>([\s\S]*?)<\/tr>/g)]
+        .map((match) => match[1])
+        .filter((row) => row.includes('<th scope="row">'));
+      const comparisons = [
+        [
+          "ECDSA and Schnorr",
+          "BIP 361",
+          "ML-DSA-65 from block 1",
+          "Block 3",
+          "SLH-DSA-SHA2-192s",
+        ],
+        [
+          "Bitcoin Core",
+          "error correction",
+          "backup",
+          "offline",
+          "one damaged data page per stripe",
+        ],
+        ["2,016 blocks", "every 8 blocks", "full minute", "99%"],
+        ["210,000 blocks", "1,300 years", "1 RLD", "10-second target"],
+        ["10⁻⁸ BTC", "10⁻²⁴ RLD", "10¹⁶", "Fees"],
+      ];
+      if (
+        rows.length !== comparisons.length ||
+        comparisons.some((terms, i) =>
+          terms.some((term) => !rows[i].includes(term)),
+        )
+      )
+        failures.push(
+          "Homepage: check the five comparison rows and their order",
+        );
       if (
         !visible.includes('href="#bitcoin"') ||
-        (comparison.match(/<th scope="row">/g) || []).length !== 4 ||
         ![
           "Bitcoin’s base layer",
           "isolated trial",
-          "10 minutes",
-          "10 seconds",
-          "2,016 blocks",
           "32 blocks",
-          "ML-DSA-65",
-          "10⁸ satoshis",
-          "10²⁴ atoms",
           "no live mainnet",
           "/spec/V2.md",
+          "/spec/ARCHIVE.md",
+          "https://bips.dev/361/",
           "https://developer.bitcoin.org/devguide/block_chain.html",
         ].every((term) => comparison.includes(term))
       )
-        failures.push("Homepage: missing comparison, scope or sources");
+        failures.push("Homepage: missing comparison scope or sources");
       const goals =
         visible.match(
           /<section\b[^>]*id="goals"[^>]*>([\s\S]*?)<\/section>/,

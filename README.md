@@ -9,8 +9,9 @@ acts as a digital mine and mint. It keeps the rules for mining, issuance, signed
 transfers and independent ledger verification small so anyone can build on RLD.
 
 The homepage explores how trade could support human civilization beyond Earth.
-It compares Bitcoin’s base layer with Rldcoin’s research rules and isolated
-trial, with sources for each design choice.
+It compares Bitcoin’s base layer and Bitcoin Core with Rldcoin’s proposed
+mainnet rules and archive tools. The five topics are post-quantum signatures,
+ledger recovery, loss of mining power, subsidy duration and payment precision.
 
 The [five proposed payment modes](https://rldcoin.com/#interstellar) cover local
 payments, direct interstellar transfers, preauthorization, AI agents and travel
