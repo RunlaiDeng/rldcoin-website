@@ -12,7 +12,8 @@ export default function Nodes() {
   return (
     <Guide
       category="Nodes and relays"
-      title="Which history counts?"
+      image="mars"
+      title="When nodes disagree"
       intro="Full nodes on the same network can receive blocks at different times. Each node checks the blocks it has and selects the valid branch with the most accumulated work."
       links={[
         ["Compare branches", "#offline-history"],
@@ -40,8 +41,26 @@ export default function Nodes() {
           It can learn additional contacts from peers and save them for later.
         </p>
         <p>
-          Sessions use TLS 1.3 with X25519MLKEM768 and temporary ML-DSA-65 keys.
-          Each node still checks received blocks independently.
+          Both peers must agree on <code>rld-pow/3</code>. Sessions use TLS 1.3
+          with X25519MLKEM768 and temporary ML-DSA-65 keys. Each node still
+          checks received blocks independently.
+        </p>
+        <h3>What crosses the link?</h3>
+        <p>
+          Suppose Bob’s node already has Alice’s signed payment. When a block
+          arrives, the sender can give Bob its position in the block and its
+          32-byte ID. Bob’s node fills in the payment from its own pending pool
+          and checks it again. A new node needs the full payment, including the
+          signature.
+        </p>
+        <p>
+          The sender transmits new signatures as binary data. If later blocks in
+          the same group reuse an ML-DSA public key, a six-byte reference can
+          stand in for the key. The next group starts fresh.{" "}
+          <a href={`${sources.profile}#negotiated-relay`}>
+            Read the relay specification
+          </a>
+          .
         </p>
       </Part>
       <Part id="full-archive" title="Recover from one copy">
@@ -87,7 +106,7 @@ export default function Nodes() {
           Future communications software could carry these messages outside the
           frozen core protocol. Neither leg can outrun light.{" "}
           <a href="/#voyage">Explore the round trip</a> or see{" "}
-          <a href="/#interstellar">five proposed payment modes</a>.
+          <a href="/#interstellar">future payment scenarios</a>.
         </p>
       </Part>
     </Guide>

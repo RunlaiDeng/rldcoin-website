@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useId } from "react";
+import { Check, Copy } from "lucide-react";
 import {
   atTarget,
   blockSubsidy,
@@ -31,6 +32,11 @@ export function Command({ label, text }: { label: string; text: string }) {
           aria-live="polite"
           onBlur={() => setState("Copy")}
         >
+          {state === "Copied" ? (
+            <Check size={14} aria-hidden />
+          ) : (
+            <Copy size={14} aria-hidden />
+          )}{" "}
           {state}
         </button>
       </div>
@@ -79,7 +85,7 @@ export function Issuance() {
   const opened = openedSlots(years);
   const mined = atTarget(years);
   return (
-    <>
+    <div className={s.demo}>
       <label className={s.slider}>
         Year {years.toLocaleString("en-US")}
         <input
@@ -127,7 +133,7 @@ export function Issuance() {
             "The remaining rewards come from fees alone."}
         </p>
       </div>
-    </>
+    </div>
   );
 }
 
@@ -157,7 +163,7 @@ const steps = [
 export function Payment() {
   const [step, change] = useState(0);
   return (
-    <>
+    <div className={s.demo}>
       <Choices
         label="Follow the transfer"
         names={steps.map(([name]) => name)}
@@ -181,7 +187,7 @@ export function Payment() {
         />
         <p>{steps[step][1]}</p>
       </div>
-    </>
+    </div>
   );
 }
 
@@ -196,7 +202,7 @@ export function Reward() {
   const [, slots, issued] = cases[index];
   const subsidy = blockSubsidy(slots, issued);
   return (
-    <>
+    <div className={s.demo}>
       <Choices
         label="Example block with a 17-atom fee"
         names={cases.map(([name]) => name)}
@@ -216,6 +222,6 @@ export function Reward() {
           ]}
         />
       </div>
-    </>
+    </div>
   );
 }

@@ -1,51 +1,64 @@
-import { ArrowUpRight, MessagesSquare, MessageSquareCode } from "lucide-react";
-import { pageMetadata, REPOSITORY, WEBSITE_REPOSITORY } from "@/lib/site";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import {
+  pageMetadata,
+  FORUM,
+  REPOSITORY,
+  WEBSITE_REPOSITORY,
+} from "@/lib/site";
 import s from "../home.module.css";
+
 export const metadata = pageMetadata(
   "Forum",
-  "Join the Rldcoin forum or open a discussion about protocol research and the website on GitHub.",
+  "Join the Rldcoin forum or ask a question about the research node on GitHub.",
   "/forum",
 );
+
 export default function Forum() {
   return (
-    <section className={"shell " + s.forum}>
-      <p className={s.caps}>Rldcoin &nbsp; / &nbsp; Community</p>
-      <h1>Forum</h1>
-      <p>
-        Talk with other Rldcoin contributors. If the forum is unavailable, use
-        GitHub Issues to ask a question or report a problem.
-      </p>
-      <div className={s.shelf}>
-        <div>
-          <MessagesSquare />
-          <h2>Rldcoin forum</h2>
-          <p>
-            Community conversations about currency design, node operation and
-            future payment systems.
+    <>
+      <section className={s.forum}>
+        <div className={"shell " + s.block}>
+          <p className={s.caps}>Community</p>
+          <h1>
+            Rldcoin <em>Forum</em>
+          </h1>
+          <p className={s.lead}>
+            Ask how to run a node, share a test or discuss a proposal. If the
+            forum is unavailable, the same project accepts questions on GitHub.
           </p>
-          <a href="https://forum.rldcoin.com/">
-            forum.rldcoin.com <ArrowUpRight size={18} />
-          </a>
+          <div className={s.actions}>
+            <a className={s.primary} href={FORUM}>
+              forum.rldcoin.com <ArrowUpRight size={17} />
+            </a>
+            <a className={s.secondary} href={REPOSITORY + "/issues"}>
+              GitHub Issues <ArrowUpRight size={17} />
+            </a>
+          </div>
         </div>
-        <div>
-          <MessageSquareCode />
-          <h2>GitHub Issues</h2>
+      </section>
+      <div className={"shell " + s.help}>
+        <section>
+          <h2>Testing a node?</h2>
           <p>
-            Use the protocol repository for node questions and proposals, or the
-            website repository for corrections to these pages.
+            Include your operating system, client version and the steps you
+            took. Posts are public. Keep private keys, wallet files, backups and
+            passwords out of your report.
           </p>
-          <a href={REPOSITORY + "/issues"}>
-            Protocol <ArrowUpRight size={18} />
+          <a className={s.inline} href="/developers">
+            Run through the guide <ArrowRight size={16} />
           </a>
-          <a href={WEBSITE_REPOSITORY + "/issues"}>
-            Website <ArrowUpRight size={18} />
+        </section>
+        <section>
+          <h2>Found a mistake?</h2>
+          <p>
+            For a broken link or correction to the white paper, send the page
+            address or section number to the website project.
+          </p>
+          <a className={s.inline} href={WEBSITE_REPOSITORY + "/issues"}>
+            Report a website issue <ArrowUpRight size={16} />
           </a>
-        </div>
+        </section>
       </div>
-      <p>
-        Posts are public. Keep private keys, wallet files and passwords out of
-        your reports.
-      </p>
-    </section>
+    </>
   );
 }

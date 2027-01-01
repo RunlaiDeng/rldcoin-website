@@ -21,12 +21,6 @@ const client = JSON.parse(
 const clientRun = `https://github.com/RunlaiDeng/rldcoin/actions/runs/${client.run}`;
 const documents = new Map();
 const failures = [];
-const paperTopics = [
-  "Quantum Resistance",
-  "Ledger Survivability",
-  "Independent Verification",
-  "Radical Simplicity",
-];
 const comparisons = [
   {
     heading: "Built-in post-quantum signatures",
@@ -56,6 +50,7 @@ const comparisons = [
     ],
   },
 ];
+const paperTopics = comparisons.map(({ heading }) => heading);
 async function read(path) {
   if (!documents.has(path)) {
     documents.set(
@@ -157,6 +152,9 @@ for (const url of urls) {
     ].map((match) => match[1]);
     if (
       !visible.includes('href="#rldcoin-vs-bitcoin"') ||
+      !visible.includes('src="/images/whitepaper-cover.webp"') ||
+      !visible.includes('href="#abstract"') ||
+      visible.includes("Package reviewed on 30 December 2026") ||
       !comparison.includes('aria-label="Focus, Bitcoin, Rldcoin"') ||
       headings.length !== paperTopics.length ||
       paperTopics.some((heading, i) => heading !== headings[i])
@@ -224,6 +222,19 @@ for (const url of urls) {
       failures.push(
         "Homepage: the headline and sharing titles must match the mission",
       );
+    const hero = visible.split('id="mission"')[1]?.split("</section>")[0] ?? "";
+    if (
+      !visible.includes('src="/images/probe.webp"') ||
+      !hero.includes('href="/whitepaper"') ||
+      !hero.includes('href="#voyage"') ||
+      !hero.includes("Test RLD has no monetary value.") ||
+      !visible.includes(client.version) ||
+      !visible.includes(clientRun) ||
+      !visible.includes('href="/#bitcoin"')
+    )
+      failures.push(
+        "Homepage: missing mission artwork, test status, research build or shortcuts",
+      );
     const vision =
       visible.split('id="vision"')[1]?.split("</section>")[0] ?? "";
     const comparison =
@@ -270,7 +281,7 @@ for (const url of urls) {
         "Homepage: name each benefit in its heading and keep the comparisons brief",
       );
     if (
-      !visible.includes('href="#bitcoin"') ||
+      !visible.includes('href="/#bitcoin"') ||
       !highlights
         .replaceAll("\u00a0", " ")
         .includes("One Humanity. Many Worlds. One Currency.") ||
@@ -453,7 +464,9 @@ for (const link of links) {
 }
 // Compare the served bytes with the reviewed checkout, including all current publications.
 const publicPaths = [
+  "images/probe.webp",
   "images/rings.webp",
+  "images/whitepaper-cover.webp",
   "documents/rldcoin-overview.md",
   "documents/rldcoin-implementation-status.md",
   "documents/rldcoin-overview.pdf",

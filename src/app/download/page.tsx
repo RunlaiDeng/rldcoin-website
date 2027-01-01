@@ -1,4 +1,4 @@
-import { Download } from "lucide-react";
+import { Download, Monitor, Laptop, Terminal } from "lucide-react";
 import { downloads } from "@/lib/downloads";
 import {
   CLIENT_DATE,
@@ -18,6 +18,8 @@ export const metadata = pageMetadata(
   "/download",
 );
 
+const systems = { windows: Monitor, macos: Laptop, linux: Terminal };
+
 const hashCommands = {
   windows: "Get-FileHash -Algorithm SHA256",
   macos: "shasum -a 256",
@@ -27,61 +29,72 @@ const hashCommands = {
 export default function Downloads() {
   return (
     <Guide
-      category="Downloads"
-      title="Get the research client"
-      intro="Run a full node on your own computer. You can verify blocks without a wallet. No mainnet has launched and test RLD has no monetary value."
+      category="Download"
+      image="earth"
+      title={`Rldcoin ${CLIENT_VERSION}`}
+      intro="Run a research node and check every block without a wallet. No mainnet has launched. Test RLD has no monetary value."
       links={[
         ["All checksums", "/downloads/SHA256SUMS"],
         ["Build logs", sources.evidence],
         ["Operator guide", "/developers"],
       ]}
     >
-      <Part title="Choose your system">
+      <Part title="Choose your system" id="packages">
+        <div className={s.packages}>
+          {downloads.map(({ label, platform, arch, path, bytes, sha256 }) => {
+            const System = systems[platform];
+            return (
+              <div key={platform}>
+                <div className={s.package}>
+                  <System
+                    className={s.os}
+                    size={28}
+                    strokeWidth={1.4}
+                    aria-hidden
+                  />
+                  <div>
+                    <h3>{label}</h3>
+                    <span>
+                      {arch} · ZIP · {(bytes / 1_000_000).toFixed(2)} MB
+                    </span>
+                  </div>
+                  <a
+                    download
+                    href={path}
+                    aria-label={`Download Rldcoin for ${label} ${arch}`}
+                  >
+                    Download <Download size={16} aria-hidden />
+                  </a>
+                </div>
+                <details>
+                  <summary>
+                    Verify SHA-256<span className={s.sr}> for {label}</span>
+                  </summary>
+                  <p>
+                    In the download folder, run the command below. Compare all
+                    64 characters with the expected digest before extracting. If
+                    they differ, stop.
+                  </p>
+                  <Command
+                    label={platform === "windows" ? "PowerShell" : "Terminal"}
+                    text={hashCommands[platform] + " " + path.split("/").pop()}
+                  />
+                  <Command label="Expected digest" text={sha256} />
+                </details>
+              </div>
+            );
+          })}
+        </div>
         <p>
-          All three ZIPs contain Rldcoin {CLIENT_VERSION}, built from{" "}
+          All three packages come from{" "}
           <a href={`${REPOSITORY}/commit/${CLIENT_REVISION}`}>
             revision {CLIENT_REVISION.slice(0, 8)}
           </a>{" "}
-          dated {CLIENT_DATE}. Each includes the command-line client, an
-          optional Chinese desktop console, read-only verification and recovery
-          from a complete archive.
+          dated {CLIENT_DATE}. Each ZIP includes the command-line client and an
+          optional Chinese desktop console.
         </p>
-        <div className={s.packages}>
-          {downloads.map(({ label, platform, arch, path, bytes, sha256 }) => (
-            <div key={platform}>
-              <div className={s.package}>
-                <div>
-                  <h3>{label}</h3>
-                  <span>
-                    {arch} · ZIP · {(bytes / 1_000_000).toFixed(2)} MB
-                  </span>
-                </div>
-                <a
-                  download
-                  href={path}
-                  aria-label={`Download Rldcoin for ${label} ${arch}`}
-                >
-                  Download <Download size={16} aria-hidden />
-                </a>
-              </div>
-              <details>
-                <summary>
-                  Verify SHA-256<span className={s.sr}> for {label}</span>
-                </summary>
-                <p>
-                  In the download folder, run the command below. Compare all 64
-                  characters with the expected digest before extracting. If they
-                  differ, stop.
-                </p>
-                <Command
-                  label={platform === "windows" ? "PowerShell" : "Terminal"}
-                  text={hashCommands[platform] + " " + path.split("/").pop()}
-                />
-                <Command label="Expected digest" text={sha256} />
-              </details>
-            </div>
-          ))}
-        </div>
+      </Part>
+      <Part title="Prepare your node">
         <p>
           <strong>
             Before upgrading, stop the node and back up its entire data
@@ -99,7 +112,7 @@ export default function Downloads() {
           network in its own directory.
         </p>
       </Part>
-      <Part title="What the client supports">
+      <Part title="What you can test">
         <p>
           Nodes send signatures in binary, reuse transactions during block relay
           and share repeated public keys across archived blocks. An unpruned

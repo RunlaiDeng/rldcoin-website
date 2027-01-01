@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowRight, RotateCcw } from "lucide-react";
+import { ArrowRight, RotateCcw, GitFork } from "lucide-react";
 import s from "./voyage.module.css";
 
 const phases = [
@@ -34,14 +34,28 @@ const phases = [
     status: ["Reply received", "Replied", "8.48 years"],
     title: "A reply reaches Earth",
     detail:
-      "The shop tells you which block it saw. Your wallet checks that block against the history it follows today. A stronger branch could have replaced it. The reply moves no money.",
+      "The shop tells you which block it saw. In this example your wallet finds the block in the history it follows today. The reply moves no money. A branch with more work could still replace that block.",
     action: "Start again",
   },
 ] as const;
+// The alternative view illustrates the same branch-selection rule exercised
+// by the local fork test. It does not simulate a live network or wallet.
+const reversal = {
+  title: "The reply describes an older history",
+  detail:
+    "While the signal travelled, nodes on Earth selected a branch with more work. It leaves out your payment. The shop’s reply proves what it saw, but Earth’s ledger no longer shows the transfer. The shop learns of the change only when newer blocks arrive.",
+  status: ["Reversed", "Older view", "8.48 years"],
+};
 const labels = ["Earth", "Proxima", "Signal time"];
 export function Voyage() {
   const [index, setIndex] = useState(0);
-  const phase = phases[index];
+  const [fork, setFork] = useState(false);
+  const step = phases[index];
+  const phase = index === 3 && fork ? reversal : step;
+  function selectStage(next: number) {
+    setIndex(next);
+    setFork(false);
+  }
   return (
     <section
       id="voyage"
@@ -49,10 +63,8 @@ export function Voyage() {
       className={s.voyage}
     >
       <div className={s.legend}>
-        <span>Payment journey</span>
-        <span>
-          Illustration · Light-speed signals · Waiting times and fees excluded
-        </span>
+        <span>Payment journey · 0{index + 1} / 04</span>
+        <span>Light-speed signals · Processing time and fees excluded</span>
       </div>
       <div className={s.map} aria-hidden>
         <svg viewBox="0 0 1000 130" preserveAspectRatio="none" fill="none">
@@ -96,9 +108,9 @@ export function Voyage() {
             key={step.label}
             type="button"
             aria-pressed={index === n}
-            onClick={() => setIndex(n)}
+            onClick={() => selectStage(n)}
           >
-            {step.label}
+            <span aria-hidden>0{n + 1}</span> {step.label}
           </button>
         ))}
       </div>
@@ -122,18 +134,33 @@ export function Voyage() {
           ))}
         </dl>
       </div>
-      <button
-        className={s.next}
-        type="button"
-        onClick={() => setIndex((index + 1) % phases.length)}
-      >
-        {phase.action}{" "}
-        {index < phases.length - 1 ? (
-          <ArrowRight size={17} />
-        ) : (
-          <RotateCcw size={15} />
+      <div className={s.controls}>
+        {index === 3 && (
+          <button
+            className={s.fork}
+            type="button"
+            aria-pressed={fork}
+            onClick={() => setFork((f) => !f)}
+          >
+            <GitFork aria-hidden size={17} />
+            {fork
+              ? "Show the original outcome"
+              : "What if the payment is reversed?"}
+          </button>
         )}
-      </button>
+        <button
+          className={s.next}
+          type="button"
+          onClick={() => selectStage((index + 1) % phases.length)}
+        >
+          {step.action}{" "}
+          {index < phases.length - 1 ? (
+            <ArrowRight size={17} />
+          ) : (
+            <RotateCcw size={15} />
+          )}
+        </button>
+      </div>
     </section>
   );
 }

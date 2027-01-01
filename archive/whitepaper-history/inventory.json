@@ -492,6 +492,54 @@
       "archive_path": "archive/whitepaper-history/2027-01-01-one-ledger/documents/rldcoin-whitepaper.pdf",
       "bytes": 109885,
       "sha256": "1fb1673199935bcb48b7314f64939c7bb205cf4efe1550b08f69cdf05869ef18"
+    },
+    {
+      "previous_public_path": "/diagrams/branch-selection.svg",
+      "archive_path": "archive/whitepaper-history/2027-01-01-bitcoin-comparison/diagrams/branch-selection.svg",
+      "bytes": 4813,
+      "sha256": "e3f954a0173d03b5f8049eb32f2acd5bf3c484cab1a657fbf4d0a95f81975770"
+    },
+    {
+      "previous_public_path": "/diagrams/slot-schedule.svg",
+      "archive_path": "archive/whitepaper-history/2027-01-01-bitcoin-comparison/diagrams/slot-schedule.svg",
+      "bytes": 4926,
+      "sha256": "8493d2fdb3d783ef1e4586d4dfe267b418552b01334d9379810df50fc2568025"
+    },
+    {
+      "previous_public_path": "/documents/rldcoin-implementation-status.md",
+      "archive_path": "archive/whitepaper-history/2027-01-01-bitcoin-comparison/documents/rldcoin-implementation-status.md",
+      "bytes": 16789,
+      "sha256": "dc3523b1f4556ae9bad0ee468bbcdf37aa6eafead1881d047020dde058437b6a"
+    },
+    {
+      "previous_public_path": "/documents/rldcoin-overview.md",
+      "archive_path": "archive/whitepaper-history/2027-01-01-bitcoin-comparison/documents/rldcoin-overview.md",
+      "bytes": 3117,
+      "sha256": "d8d0d8fd7768233f447abf439fffccd5957e9a29b4cd3f65b994f88ca1ad3064"
+    },
+    {
+      "previous_public_path": "/documents/rldcoin-overview.pdf",
+      "archive_path": "archive/whitepaper-history/2027-01-01-bitcoin-comparison/documents/rldcoin-overview.pdf",
+      "bytes": 33084,
+      "sha256": "203475adc7dca6ef59a2c2ae02e54a6ef36f9f3271dbf581c2c8b39f334e0f2e"
+    },
+    {
+      "previous_public_path": "/documents/rldcoin-whitepaper-release-open-pow.json",
+      "archive_path": "archive/whitepaper-history/2027-01-01-bitcoin-comparison/documents/rldcoin-whitepaper-release-open-pow.json",
+      "bytes": 3809,
+      "sha256": "06378556d5f3896453c62385fc1a0cf62a3c68e95136915a6356c1070790994b"
+    },
+    {
+      "previous_public_path": "/documents/rldcoin-whitepaper.md",
+      "archive_path": "archive/whitepaper-history/2027-01-01-bitcoin-comparison/documents/rldcoin-whitepaper.md",
+      "bytes": 33819,
+      "sha256": "147a9892e82534db4e2b3c72a2317814f39e1a191222006e5d645e68f894de80"
+    },
+    {
+      "previous_public_path": "/documents/rldcoin-whitepaper.pdf",
+      "archive_path": "archive/whitepaper-history/2027-01-01-bitcoin-comparison/documents/rldcoin-whitepaper.pdf",
+      "bytes": 113806,
+      "sha256": "0750cc0e4ce4bf33f573fdec543a563f114c004c97bb9e9112c7920e40ed4232"
     }
   ]
 }

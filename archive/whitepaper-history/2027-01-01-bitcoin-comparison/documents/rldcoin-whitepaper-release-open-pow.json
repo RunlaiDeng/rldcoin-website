@@ -1,0 +1,73 @@
+{
+  "format": "RLDCOIN-WHITEPAPER-RESEARCH-REVISION-RECORD",
+  "status": "RESEARCH_PUBLICATION",
+  "document_date": "2027-01-01",
+  "reviewed_date": "2026-12-30",
+  "publication_version_label": null,
+  "title": "Rldcoin: A Peer-to-Peer Currency for Interstellar Payments",
+  "author": "Runlai Deng",
+  "reader": "https://rldcoin.com/whitepaper",
+  "artifact_repository": "https://github.com/RunlaiDeng/rldcoin-website",
+  "protocol_repository": "https://github.com/RunlaiDeng/rldcoin",
+  "protocol_markdown_path": "spec/OPEN_POW.md",
+  "reviewed_commit": "53ff90af889679ea5487ca0a2b9e775bc4eff420",
+  "measured_commit": "53ff90af889679ea5487ca0a2b9e775bc4eff420",
+  "ci_run": "https://github.com/RunlaiDeng/rldcoin/actions/runs/52852920966",
+  "network_id": "85faf483a864762b553692f2d6ab8f08dcbddbb9eb6f23d882552945d0f3e0eb",
+  "canonical_markdown": {
+    "path": "public/documents/rldcoin-whitepaper.md",
+    "bytes": 33819,
+    "sha256": "147a9892e82534db4e2b3c72a2317814f39e1a191222006e5d645e68f894de80"
+  },
+  "pdf": {
+    "path": "public/documents/rldcoin-whitepaper.pdf",
+    "bytes": 113806,
+    "sha256": "0750cc0e4ce4bf33f573fdec543a563f114c004c97bb9e9112c7920e40ed4232",
+    "pages": 16
+  },
+  "figures": [
+    {
+      "path": "public/diagrams/slot-schedule.svg",
+      "bytes": 4926,
+      "sha256": "8493d2fdb3d783ef1e4586d4dfe267b418552b01334d9379810df50fc2568025"
+    },
+    {
+      "path": "public/diagrams/branch-selection.svg",
+      "bytes": 4813,
+      "sha256": "e3f954a0173d03b5f8049eb32f2acd5bf3c484cab1a657fbf4d0a95f81975770"
+    }
+  ],
+  "supporting_documents": [
+    {
+      "path": "public/documents/rldcoin-overview.md",
+      "bytes": 3117,
+      "sha256": "d8d0d8fd7768233f447abf439fffccd5957e9a29b4cd3f65b994f88ca1ad3064"
+    },
+    {
+      "path": "public/documents/rldcoin-overview.pdf",
+      "bytes": 33084,
+      "sha256": "203475adc7dca6ef59a2c2ae02e54a6ef36f9f3271dbf581c2c8b39f334e0f2e",
+      "pages": 1
+    },
+    {
+      "path": "public/documents/rldcoin-implementation-status.md",
+      "bytes": 16789,
+      "sha256": "dc3523b1f4556ae9bad0ee468bbcdf37aa6eafead1881d047020dde058437b6a"
+    }
+  ],
+  "predecessor": {
+    "receipt": "archive/whitepaper-history/2027-01-01-one-ledger/documents/rldcoin-whitepaper-release-open-pow.json",
+    "sha256": "04a0d87575fc541f4a3f921f24c70e429b605a2ef385b3dfb051b01cbf926105",
+    "canonical_markdown_sha256": "f3214a4eefc89e40922fde3912fc9d4e6429dd1401cae1eb902a4a80fc8f81bf",
+    "pdf_sha256": "1fb1673199935bcb48b7314f64939c7bb205cf4efe1550b08f69cdf05869ef18",
+    "protocol_markdown_path": "spec/OPEN_POW.md"
+  },
+  "scope": "A peer-to-peer currency for interstellar payments. One currency, one ledger. Rldcoin defines money. Human communications networks carry its messages. Section 12 compares Quantum Resistance, Ledger Survivability and Independent Verification with Bitcoin’s base layer. Radical Simplicity is a design principle. The paper describes eight design goals and five optional applications on one RLD network.",
+  "limitations": "The technical review of 30 December 2026 covers 53ff90af. Section 12 uses the later d89ac85e rehearsal. Signature sizes exclude transaction overhead. Repair of one damaged logical data page per protected stripe depends on intact framing, digest and parity. Offline replay cannot establish freshness or finality. Interstellar payments remain a long-term goal. Proof-of-work confirmations can reverse. Tests ran on individual hosts. No mainnet has launched. Test balances have no monetary value.",
+  "downloadable_client": {
+    "commit": "e9510af1ce155a34cb9f7ba550cf5bd3bd2a76f8",
+    "ci_run": "https://github.com/RunlaiDeng/rldcoin/actions/runs/52808498258",
+    "checksums": "/downloads/SHA256SUMS"
+  },
+  "comparison_revision": "d89ac85e4f2f84a06a97760f83254361ec83a701"
+}

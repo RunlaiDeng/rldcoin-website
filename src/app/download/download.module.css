@@ -1,29 +1,37 @@
 .packages {
-  margin-block: 1.75rem;
+  margin-block: 0 1.7rem;
 }
 .package {
   display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
+  gap: 1.1rem;
   align-items: center;
-  justify-content: space-between;
-  padding: 1.35rem 0 0.2rem;
+  padding: 1.4rem 0 0;
+}
+.packages > :first-child .package {
+  padding-top: 0.35rem;
+}
+.os {
+  color: var(--muted);
 }
 .package h3 {
-  margin-bottom: 0.2rem;
+  margin-bottom: 0.22rem;
 }
 .package span {
-  font-size: 0.88rem;
+  font-size: 0.9rem;
+  color: var(--muted);
 }
 .packages .package a {
+  margin-left: auto;
+  white-space: nowrap;
   display: inline-flex;
   gap: 0.7rem;
   align-items: center;
   padding: 0.7rem 1.25rem;
+  min-height: 44px;
   border-radius: 2rem;
   background: var(--gold);
   color: var(--bg);
-  font-size: 0.94rem;
+  font-size: 0.95rem;
   font-weight: 600;
   text-decoration: none;
 }
@@ -38,13 +46,42 @@
   height: 1px;
   overflow: hidden;
 }
-.packages details summary {
-  font: 400 0.93rem var(--body);
+.packages > div details summary {
+  width: fit-content;
   color: var(--muted);
+  min-height: 44px;
+  font: 500 0.9rem/1.3 var(--body);
+  padding: 0.6rem 0 0.85rem;
+  gap: 0.6rem;
+  margin-left: calc(1.1rem + 28px);
 }
-@media (max-width: 400px) {
+.packages > div summary:hover {
+  color: var(--gold);
+}
+.packages > div summary::after {
+  font-size: 1.05rem;
+}
+@media (max-width: 530px) {
+  .package {
+    gap: 0.5rem;
+  }
+  .os {
+    display: none;
+  }
+  .packages > div details summary {
+    margin-left: 0;
+  }
   .packages .package a {
     padding-inline: 0.9rem;
     gap: 0.4rem;
+  }
+}
+@media (max-width: 360px) {
+  .package span {
+    font-size: 0.8125rem;
+  }
+  .packages .package a {
+    font-size: 0.875rem;
+    padding-inline: 0.75rem;
   }
 }

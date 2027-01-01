@@ -99,12 +99,11 @@ test("Paper, overview and status agree with the reviewed revision and issuance b
   assert.ok(sources.verifier.endsWith("/src/branch.rs"));
 });
 
-test("the paper and supporting documents follow the four Bitcoin comparison topics", () => {
+test("the paper and supporting documents follow the three Bitcoin comparison topics", () => {
   const topics = [
-    "Quantum Resistance",
-    "Ledger Survivability",
-    "Independent Verification",
-    "Radical Simplicity",
+    "Built-in post-quantum signatures",
+    "Offline ledger repair",
+    "Block-by-block balance checks",
   ];
   for (const file of ["whitepaper", "overview", "implementation-status"]) {
     const source = readFileSync(`public/documents/rldcoin-${file}.md`, "utf8");
@@ -147,6 +146,15 @@ test("the publication matches its source, PDF, figures and related documents", (
   const receipt = JSON.parse(
     readFileSync("public" + WHITEPAPER_RELEASE, "utf8"),
   );
+  assert.equal(
+    receipt.reviewed_commit,
+    "69025260d2642c3a0b899b94735929631b00891d",
+  );
+  assert.equal(receipt.reviewed_date, "2027-01-01");
+  assert.equal(PROTOCOL_RUN_ID, "53134103468");
+  assert.equal(PAPER_CLIENT_REVISION, PROTOCOL_REVISION);
+  assert.equal(PAPER_RUN_ID, PROTOCOL_RUN_ID);
+  assert.equal(COMPARISON_REVISION, PROTOCOL_REVISION);
   assert.equal(receipt.reviewed_commit, PROTOCOL_REVISION);
   assert.equal(receipt.comparison_revision, COMPARISON_REVISION);
   assert.equal(receipt.publication_version_label, null);

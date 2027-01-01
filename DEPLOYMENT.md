@@ -64,6 +64,7 @@ revision publishing its evidence.
 Build the PDF with `scripts/build-whitepaper.py`. Pass `--source`, `--output`
 and `--skip-svg-export` to test a separate candidate without replacing public
 figures. The two current figures use the same drawings in the reader and PDF.
+Run `node scripts/paper-preview.mjs` with Poppler installed to render the first page for the online reader.
 Check text extraction, tables, links, geometry and rendered pages before release.
 Verify all references against the pinned protocol source and GitHub Actions
 run. The active protocol reference is `spec/OPEN_POW.md`. The website maintains

@@ -29,11 +29,13 @@ test("the visible build details come from one client release record", () => {
     release.run,
     CI_RESULTS.rustTests,
     CI_RESULTS.clientTests,
+    CI_RESULTS.monitorTests,
     ...downloads.map((d) => d.artifact),
   ])
     assert.ok(Number.isSafeInteger(n) && n > 0);
   assert.equal(CI_RESULTS.rustTests, release.rustTests);
   assert.equal(CI_RESULTS.clientTests, release.clientTests);
+  assert.equal(CI_RESULTS.monitorTests, release.monitorTests);
 });
 
 test("the three client ZIPs match the artifact digests for their own build", () => {

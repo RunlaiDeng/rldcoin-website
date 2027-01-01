@@ -3,11 +3,13 @@ import localFont from "next/font/local";
 import { ArrowUpRight } from "lucide-react";
 import {
   SITE,
+  FORUM,
   REPOSITORY,
   WEBSITE_REPOSITORY,
   HOME_TITLE,
   INTRO,
 } from "@/lib/site";
+import { Navigation } from "@/components/navigation";
 import "./globals.css";
 
 const display = localFont({
@@ -22,7 +24,7 @@ const body = localFont({
   weight: "100 1000",
   display: "swap",
 });
-export const viewport: Viewport = { themeColor: "#090a0c" };
+export const viewport: Viewport = { themeColor: "#08111d" };
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   title: "Rldcoin — " + HOME_TITLE,
@@ -72,7 +74,8 @@ const directory = [
   [
     "Participate",
     [
-      ["Forum", "/forum"],
+      ["Forum", FORUM],
+      ["Community & support", "/forum"],
       ["Run a node", "/developers"],
       ["Test client", "/download"],
       ["Protocol source", REPOSITORY],
@@ -94,23 +97,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <header className="mast">
           <div className="shell mastinner">
             <Wordmark />
-            <nav aria-label="Main navigation">
-              <a href="/#goals">
-                <span className="fullnav">Project </span>
-                <span className="goalnav">goals</span>
-              </a>
-              <a className="fullnav" href="/#bitcoin">
-                RLD vs. Bitcoin
-              </a>
-              <a className="fullnav" href="/#interstellar">
-                Future payments
-              </a>
-              <a href="/whitepaper">White paper</a>
-              <a href="/forum">Forum</a>
-            </nav>
-            <a className="gitlink" href={REPOSITORY}>
-              GitHub <ArrowUpRight size={16} />
-            </a>
+            <Navigation />
           </div>
         </header>
         <main id="main">{children}</main>
@@ -119,7 +106,13 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             <div className="directory">
               <div>
                 <Wordmark />
-                <p>{HOME_TITLE}.</p>
+                <p>
+                  One Humanity.
+                  <br />
+                  Many Worlds.
+                  <br />
+                  One Currency.
+                </p>
               </div>
               {directory.map(([name, links]) => (
                 <div key={name}>
@@ -134,7 +127,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               ))}
             </div>
             <div className="footline">
-              <span>© 2026 Rldcoin</span>
+              <span>© 2027 Rldcoin</span>
               <span>
                 Research only · No mainnet · Test RLD has no monetary value.
               </span>

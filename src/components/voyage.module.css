@@ -1,10 +1,10 @@
 .voyage {
-  border: 1px solid #373635;
+  border: 1px solid var(--line);
   margin-block: 56px 80px;
   padding: 28px clamp(22px, 4vw, 62px) 40px;
   background:
-    radial-gradient(ellipse at 87% 15%, #33251a80, transparent 33%),
-    radial-gradient(ellipse at 8% 20%, #1c2a3880, transparent 30%), #101114;
+    radial-gradient(ellipse at 87% 15%, #75432357, transparent 33%),
+    radial-gradient(ellipse at 8% 20%, #20487e88, transparent 30%), #0e1a2a;
   border-radius: 16px;
   overflow: hidden;
 }
@@ -84,7 +84,7 @@
 .map .signal {
   left: 50%;
   top: 19%;
-  background: #18181b;
+  background: #102237;
   display: grid;
   width: 48px;
   height: 48px;
@@ -124,27 +124,58 @@
 .steps {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  background: #08090c;
-  border-radius: 9px;
-  padding: 4px;
-  gap: 4px;
+  border-bottom: 1px solid #405169;
 }
 .steps button {
-  padding: 12px 8px;
-  font-weight: 550;
+  padding: 15px 4px;
+  color: #b5c3d9;
   background: none;
   border: 0;
-  color: #bdbec1;
-  font-size: 14px;
-  border-radius: 6px;
+  font-weight: 600;
+  border-bottom: 2px solid transparent;
+}
+.steps button span {
+  font: 12px var(--mono);
+  opacity: 0.8;
+  margin-right: 6px;
 }
 .steps button:hover {
+  background: #ffffff08;
   color: white;
-  background: #242426;
 }
 .steps button[aria-pressed="true"] {
-  background: #f0cc95;
-  color: #1a1510;
+  color: var(--gold);
+  border-color: var(--gold);
+  background: linear-gradient(0deg, #f7c4790c, transparent);
+}
+.controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px 32px;
+  margin-top: 22px;
+}
+.fork,
+.next {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  font-size: 15px;
+  padding: 9px 0;
+  border: 0;
+  border-bottom: 1px solid #ffce7866;
+  color: var(--gold);
+  background: none;
+  text-align: left;
+}
+.fork {
+  color: #c1dfff;
+  border-color: #c1dfff99;
+}
+.fork:hover,
+.next:hover {
+  color: white;
 }
 .snapshot {
   margin-top: 36px;
@@ -154,8 +185,8 @@
   align-items: start;
 }
 .snapshot p {
-  color: #b8b8bf;
-  font-size: 15px;
+  color: #b6c5d8;
+  font-size: 16px;
   line-height: 1.65;
   max-width: 58ch;
   margin-top: 12px;
@@ -174,7 +205,7 @@
 }
 .snapshot dt {
   font-size: 13px;
-  color: #b4b4be;
+  color: #bacbdf;
 }
 .snapshot dd {
   font: 500 clamp(17px, 1.75vw, 23px)/1.45 var(--display);
@@ -183,20 +214,6 @@
 .snapshot small {
   font: 12px var(--mono);
   color: var(--gold);
-}
-.next {
-  background: none;
-  color: var(--gold);
-  border: none;
-  border-bottom: 1px solid #f4c98d78;
-  font-size: 14px;
-  gap: 12px;
-  padding: 6px 0;
-  margin-top: 8px;
-  font-weight: 600;
-}
-.next:hover {
-  color: white;
 }
 @media (max-width: 760px) {
   .voyage {
@@ -209,8 +226,8 @@
     gap: 6px;
     font-size: 12px;
   }
-  .steps {
-    grid-template-columns: 1fr 1fr;
+  .steps button span {
+    display: none;
   }
   .steps button {
     font-size: 13px;
@@ -248,7 +265,7 @@
   .snapshot dd {
     font-size: clamp(16px, 4.5vw, 20px);
   }
-  .next {
-    margin-top: 20px;
+  .snapshot p {
+    font-size: 15px;
   }
 }

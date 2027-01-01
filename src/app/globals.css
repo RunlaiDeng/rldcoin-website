@@ -1,9 +1,9 @@
 :root {
-  --bg: #090a0c;
-  --ink: #f6f4ef;
-  --gold: #f4c98d;
-  --muted: #abaeb4;
-  --line: #303034;
+  --bg: #08111d;
+  --ink: #f5f7fa;
+  --gold: #ffce78;
+  --muted: #a3b1c4;
+  --line: #2c3948;
   --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   --serif: "Iowan Old Style", Georgia, "Times New Roman", serif;
   color-scheme: dark;
@@ -42,7 +42,7 @@ h2,
 h3,
 h4 {
   font-family: var(--display), Arial, sans-serif;
-  font-weight: 550;
+  font-weight: 600;
   line-height: 1.12;
   letter-spacing: -0.04em;
   text-wrap: balance;
@@ -112,188 +112,269 @@ input:focus-visible {
 .skip:focus {
   top: 15px;
 }
+/* Site navigation */
 .mast {
   position: relative;
-  z-index: 4;
-  background: #08090b;
-  border-bottom: 1px solid #ffffff18;
+  z-index: 10;
+  background: #060e18;
+  border-bottom: 1px solid #bedaff21;
 }
 body:has(.landing) .mast {
   position: absolute;
   inset: 0 0 auto;
-  background: linear-gradient(180deg, #0009, transparent);
-  border-color: transparent;
+  background: linear-gradient(#020811b0, transparent);
 }
-.mastinner {
+.mastinner,
+.mast nav,
+.primary-nav,
+.nav-tools,
+.mast nav a {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+}
+.mastinner {
   height: 80px;
-  gap: 2rem;
+  gap: clamp(28px, 6vw, 108px);
 }
 .wordmark {
   display: block;
-  width: 145px;
-  margin-left: -7px;
+  width: 142px;
   line-height: 0;
+  margin-left: -7px;
+  flex-shrink: 0;
 }
 .wordmark img {
-  filter: brightness(0) invert(1);
   width: 100%;
+  filter: brightness(0) invert(1);
 }
 .mast nav,
-.gitlink {
-  display: flex;
-  align-items: center;
-  font-size: 14px;
-  font-weight: 500;
-  letter-spacing: -0.012em;
-  white-space: nowrap;
+.primary-nav {
+  gap: clamp(16px, 2.1vw, 36px);
 }
 .mast nav {
-  gap: clamp(24px, 3vw, 52px);
+  flex: 1;
+  font-size: 14px;
+  color: #e3e8f1;
+  font-weight: 550;
 }
 .mast nav a {
-  padding: 12px 0;
+  white-space: nowrap;
+  min-height: 42px;
+  gap: 6px;
 }
-.mast nav a:hover,
+.nav-tools {
+  gap: 24px;
+  margin-left: auto;
+}
+.nav-tools .download-nav {
+  padding: 0 17px;
+  border: 1px solid #ffffff65;
+  border-radius: 40px;
+  gap: 10px;
+  color: white;
+  background: #09112340;
+}
+.mast nav a:is([aria-current], :hover),
 .basefoot a:hover {
   color: var(--gold);
 }
-.gitlink {
-  border: 1px solid #ffffff4f;
-  border-radius: 30px;
-  padding: 8px 17px;
-  gap: 12px;
-  background: #08090a4d;
-}
-.gitlink:hover {
+.nav-tools .download-nav:hover {
   background: var(--ink);
-  color: #090a0c;
+  color: var(--bg);
+}
+.mobile-nav {
+  display: none;
 }
 .basefoot {
+  color: #a6b5c8;
+  background: #060e18;
   border-top: 1px solid var(--line);
-  background: #08090a;
-  color: #b9b9b9;
 }
 .directory {
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr 1fr;
+  grid-template-columns: 1.55fr repeat(3, 1fr);
   gap: 40px;
-  padding-block: 74px;
+  padding: 68px 0;
 }
 .directory p {
-  font-size: 16px;
-  max-width: 225px;
-  margin-top: 18px;
-  text-wrap: balance;
+  font: 550 22px/1.33 var(--display);
+  letter-spacing: -0.04em;
+  margin-top: 23px;
+  color: #c2cddc;
 }
 .directory h2 {
-  font: 600 15px var(--body);
+  font: 600 16px var(--body);
   color: var(--ink);
   letter-spacing: 0;
-  margin: 12px 0 19px;
+  margin: 12px 0 16px;
 }
 .directory div:not(:first-child) a {
   font-size: 14px;
   display: block;
   width: fit-content;
-  padding: 4px 0;
+  padding: 5px 0;
 }
 .directory svg {
-  margin-left: 5px;
+  margin-left: 4px;
 }
 .footline {
   border-top: 1px solid var(--line);
-  padding-block: 24px 40px;
+  padding-block: 24px 34px;
   display: flex;
   gap: 12px 24px;
   flex-wrap: wrap;
-  color: #a6a6a6;
-  font-size: 12px;
+  font-size: 13px;
 }
 .footline span:nth-child(2) {
   margin-right: auto;
 }
-@media (max-width: 900px) {
+@media (max-width: 1100px) {
+  .mastinner {
+    gap: 30px;
+  }
+  .nav-tools {
+    gap: 16px;
+  }
+  .mast nav,
+  .primary-nav {
+    gap: 18px;
+  }
+  .wordmark {
+    width: 124px;
+  }
+}
+@media (max-width: 980px) {
+  .primary-nav,
+  .nav-tools > a:first-child {
+    display: none;
+  }
+  .mast nav {
+    justify-content: flex-end;
+  }
+  .nav-tools {
+    margin-left: 0;
+  }
+  .mobile-nav {
+    display: block;
+  }
+  .mobile-nav summary {
+    display: grid;
+    place-items: center;
+    list-style: none;
+    width: 40px;
+    height: 42px;
+    margin-right: -6px;
+  }
+  .mobile-nav summary::-webkit-details-marker {
+    display: none;
+  }
+  .mobile-nav:not([open]) svg + svg,
+  .mobile-nav[open] svg:first-child {
+    display: none;
+  }
+  .mobile-nav > div {
+    position: absolute;
+    right: 6%;
+    top: 100%;
+    padding: 12px 20px 18px;
+    background: #0c1828;
+    box-shadow: 0 20px 35px #010c1f55;
+    border: 1px solid var(--line);
+    width: min(88%, 340px);
+    max-height: 72dvh;
+    overflow: auto;
+    border-radius: 0 0 16px 16px;
+  }
+  .mobile-nav div a {
+    padding: 12px 0;
+    font-size: 16px;
+    justify-content: space-between;
+  }
+  .mobile-nav div a + a {
+    border-top: 1px solid var(--line);
+  }
   .directory {
     grid-template-columns: repeat(3, 1fr);
   }
   .directory > div:first-child {
     grid-column: 1/-1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
   }
-  .mastinner {
-    gap: 12px;
-  }
-  .mast nav {
-    gap: 18px;
-  }
-  .wordmark {
-    width: 126px;
-  }
-  .gitlink {
-    padding: 6px 11px;
-    gap: 5px;
+  .directory p {
+    margin: 0;
+    font-size: 16px;
   }
 }
 @media (max-width: 760px) {
-  .mast .gitlink,
-  .mast nav .fullnav {
-    display: none;
-  }
-  .mast nav a:first-child {
-    text-transform: capitalize;
-  }
-  .mastinner {
-    height: 68px;
-  }
-  .mast nav {
-    gap: clamp(12px, 4.5vw, 27px);
-    font-size: 14px;
-  }
   .shell {
     width: calc(100% - 40px);
   }
+  .mastinner {
+    gap: 12px;
+    height: 68px;
+  }
+  .mast nav {
+    gap: 14px;
+  }
+  .mobile-nav > div {
+    right: 20px;
+    width: min(calc(100% - 40px), 360px);
+  }
   .directory {
-    padding-block: 44px;
-    gap: 26px 14px;
+    gap: 26px 12px;
+    padding: 40px 0;
   }
   .directory div:not(:first-child) a {
     font-size: 13px;
   }
   .directory h2 {
-    font-size: 14px;
+    font-size: 15px;
+  }
+  .footline {
+    column-gap: 16px;
   }
   .footline span:nth-child(2) {
     order: 1;
     width: 100%;
   }
 }
-@media (max-width: 480px) {
+@media (max-width: 500px) {
   .mast .wordmark {
-    width: clamp(82px, 27vw, 116px);
-    margin-left: -5px;
+    width: clamp(102px, 29vw, 126px);
   }
-  .mast nav {
-    gap: clamp(11px, 3.7vw, 17px);
-    font-size: clamp(12px, 3.48vw, 14px);
-  }
-  .footline {
-    column-gap: 15px;
-  }
-}
-@media (max-width: 355px) {
-  .mastinner {
+  .nav-tools .download-nav {
+    padding: 0 11px;
+    min-height: 36px;
+    font-size: 13px;
     gap: 6px;
   }
-  .mast .wordmark {
-    width: 80px;
+  .directory {
+    grid-template-columns: 1fr 1fr;
+  }
+  .directory > div:nth-child(2) {
+    grid-row: span 2;
+  }
+}
+@media (max-width: 389px) {
+  .nav-tools .download-nav svg {
+    display: none;
   }
   .mast nav {
     gap: 10px;
   }
-  .directory {
-    grid-template-columns: 1fr 1fr;
+}
+@media (max-width: 345px) {
+  .nav-tools {
+    display: none;
+  }
+}
+@media print {
+  .mast,
+  .basefoot,
+  .skip {
+    display: none !important;
   }
 }
 @media (prefers-reduced-motion: reduce) {

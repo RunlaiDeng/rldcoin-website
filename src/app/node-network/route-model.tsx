@@ -15,7 +15,7 @@ export function BranchComparison() {
   const { height, level } = scenarios[choice];
   const work = height ? 32 * 4 + (height - 32) * level : 0;
   return (
-    <>
+    <div className={s.demo}>
       <Choices
         label="Incoming history"
         names={scenarios.map((row) => row.name)}
@@ -42,7 +42,7 @@ export function BranchComparison() {
               : "Keep the local branch. The last four incoming blocks add just two units each, leaving that branch four units behind."}
         </p>
       </div>
-    </>
+    </div>
   );
 }
 
@@ -78,7 +78,7 @@ export function RelayRoute() {
   const [stop, select] = useState(1);
   const [paused, setPaused] = useState(false);
   return (
-    <>
+    <div className={s.demo}>
       <svg
         viewBox="0 0 580 104"
         width="100%"
@@ -146,6 +146,6 @@ export function RelayRoute() {
           Reset view
         </button>
       </div>
-    </>
+    </div>
   );
 }

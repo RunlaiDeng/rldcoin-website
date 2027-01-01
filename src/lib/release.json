@@ -19,6 +19,7 @@
       "sha256": "fa721410b4a2d9660cccb91c8774238d703a8430a55783be08426939666de81c"
     }
   },
+  "monitorTests": 12,
   "run": 53134103468,
   "rustTests": 93,
   "version": "0.3.0"

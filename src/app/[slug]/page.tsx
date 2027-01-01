@@ -4,7 +4,7 @@ import {
   BUDGET,
   CLIENT_REVISION,
   CONTENT_REVIEW_DATE,
-  NETWORK_ID,
+  CLIENT_VERSION,
   OVERVIEW_PDF,
   CLIENT_DATE,
   REPOSITORY,
@@ -19,6 +19,7 @@ import {
 } from "@/lib/site";
 import { Facts, Guide, Links, Part } from "./reference";
 import { Command, Issuance, Payment, Reward } from "./experiments";
+import { Faq } from "./faq";
 import { OperatorGuide } from "./operator";
 
 const sections = {
@@ -60,15 +61,15 @@ function About() {
     <Guide
       category="About"
       title="What is Rldcoin?"
-      intro="One currency, one ledger. Rldcoin defines the rules for money. Human communications networks carry its messages."
+      intro="One currency, one ledger. Rldcoin is a research project exploring how people could verify payments even when messages take years to arrive."
       links={[
         ["The vision", "/#vision"],
         ["Rldcoin vs. Bitcoin", "/#bitcoin"],
-        ["Eight design goals", "/#goals"],
+        ["Design goals", "/#goals"],
         ["White paper", "/whitepaper"],
       ]}
     >
-      <Part title="What would people share across the stars?">
+      <Part title="A shared record across the stars">
         <p>
           Imagine a research team on Earth paying an observatory near Proxima
           Centauri. Both could use the same currency and check the same ledger.
@@ -119,7 +120,7 @@ function About() {
         </p>
         <p>
           <a href="/#voyage">Follow one payment and the reply</a> or explore{" "}
-          <a href="/#interstellar">five ideas for payment applications</a>.
+          <a href="/#interstellar">possible uses for RLD</a>.
         </p>
       </Part>
     </Guide>
@@ -130,6 +131,7 @@ function Currency() {
   return (
     <Guide
       category="Issuance"
+      image="jupiter"
       title="The supply of RLD"
       intro={
         <>
@@ -139,7 +141,7 @@ function Currency() {
         </>
       }
     >
-      <Part title="Two clocks" id="issuance">
+      <Part title="When do coins enter circulation?" id="issuance">
         <p>
           Move the timeline to compare available issuance with actual block
           rewards in a model with one block every ten seconds and 365 days per
@@ -189,7 +191,8 @@ function Transfer() {
   return (
     <Guide
       category="On-chain transfers"
-      title="A quarter of a coin"
+      image="clouds"
+      title="Follow a payment"
       intro="Alice mined 1 research RLD. She sends Bob 0.25 RLD and pays the miner 17 atoms. When can Bob spend the money?"
     >
       <Part id="payment-states" title="From signature to balance">
@@ -212,6 +215,24 @@ function Transfer() {
           balances add up to the amount issued.
         </p>
         <a href="/developers#payments">Repeat the transfer locally</a>
+        <details>
+          <summary>Which signatures can authorize spending?</summary>
+          <p>
+            The research network uses ML-DSA-65 from the first block. A separate
+            local rehearsal also accepts SLH-DSA-SHA2-192s from block three.
+            These are two ways to sign a payment. A transfer needs one
+            signature.
+          </p>
+          <p>
+            The choice depends on the wallet and network. To change the signing
+            method in the rehearsal, a user transfers funds to a new address on
+            that same network. See the{" "}
+            <a href={`${REPOSITORY}/blob/${CLIENT_REVISION}/spec/SPENDING.md`}>
+              spending rules
+            </a>
+            .
+          </p>
+        </details>
       </Part>
       <Part id="receiving-capacity" title="After a long silence">
         <p>
@@ -235,7 +256,8 @@ function Safety() {
   return (
     <Guide
       category="Safety"
-      title="Before you start"
+      image="aurora"
+      title="Before you run a node"
       intro="No mainnet has launched. Research balances have no monetary value or conversion rights. Never send real funds to a test address."
     >
       <Part title="Identify the network">
@@ -294,12 +316,14 @@ function Safety() {
 function Trials() {
   return (
     <Guide
-      category="Network status"
-      title="What the tests show"
+      category="Local trials"
+      image="mars"
+      title="Network test results"
       intro={
         <>
-          These local tests cover the research client built on {CLIENT_DATE}.
-          This page does not poll live nodes.
+          Rldcoin {CLIENT_VERSION} · {CLIENT_DATE}. These results come from
+          local tests of payments, disconnections and offline recovery. This
+          page does not poll live nodes.
         </>
       }
       links={[
@@ -310,7 +334,7 @@ function Trials() {
         ],
       ]}
     >
-      <Part title="Downloadable build" id="client-trials">
+      <Part title="Release checks" id="client-trials">
         <p>
           The <a href="/download">three ZIPs</a> come from{" "}
           <a href={`${REPOSITORY}/commit/${CLIENT_REVISION}`}>
@@ -329,6 +353,7 @@ function Trials() {
             ],
             ["Default Rust tests per platform", CI_RESULTS.rustTests],
             ["Client tests per platform", CI_RESULTS.clientTests],
+            ["Monitor tests per platform", CI_RESULTS.monitorTests],
           ]}
         />
         <p>
@@ -345,6 +370,7 @@ function Trials() {
           node already holds. Each node still verifies every reconstructed
           block.
         </p>
+        <h3>Offline recovery</h3>
         <p>
           In a separate recovery test, a single node and a portable backup each
           restored all 33 development blocks. In an eight-node trial, the
@@ -352,9 +378,27 @@ function Trials() {
           payment once.
         </p>
         <p>
-          The research network allows 32 transfers and 400 KiB per block. The
-          separate <code>--testnet</code> network allows 64 and 800 KiB. These
-          limits say nothing about sustained throughput.
+          A{" "}
+          <a
+            href={`${REPOSITORY}/blob/${CLIENT_REVISION}/tests/archive_storage.rs`}
+          >
+            storage test
+          </a>{" "}
+          damaged a block and a public key shared by two branches. The client
+          restored both branches and the original balances. Removing the entire
+          shared key table prevented recovery.
+        </p>
+        <h3>How much fits in one block?</h3>
+        <Facts
+          items={[
+            ["Open research", "32 transfers · 400 KiB"],
+            ["Testnet and local rehearsal", "64 transfers · 800 KiB"],
+          ]}
+        />
+        <p>
+          Each network enforces both limits. The byte limit applies to the
+          block’s compact JSON representation. It says little about the traffic
+          between peers or the number of transfers they can sustain per second.
         </p>
         <Links
           items={[
@@ -409,10 +453,7 @@ function Trials() {
           text="./rld status --peer 127.0.0.1:9736"
         />
       </Part>
-      <Part
-        title="What happens when an archive travels?"
-        id="network-isolation"
-      >
+      <Part title="Checking a transported archive" id="network-isolation">
         <p>
           In the four-node rehearsal, a node exported a branch and another
           imported it on the same network. Later, the read-only verifier
@@ -452,11 +493,12 @@ function Resources() {
   return (
     <Guide
       category="Reference"
-      title="Documents and source"
+      image="earth"
+      title="Research library"
       intro={
         <>
-          Read the research, run the client or check a claim against the source.
-          Client build dated {CLIENT_DATE}.
+          Read the white paper, try the software or inspect the source behind
+          Rldcoin {CLIENT_VERSION}, released {CLIENT_DATE}.
         </>
       }
     >
@@ -495,7 +537,7 @@ function Resources() {
             ["Transfer walkthrough", "/how-it-works"],
             ["Branch selection and relays", "/node-network"],
             ["A payment to Proxima Centauri", "/#voyage"],
-            ["Five proposed payment modes", "/#interstellar"],
+            ["Possible uses for RLD", "/#interstellar"],
             ["Consensus rules", sources.profile],
             ["Complete archive recovery", sources.archiveSpec],
             ["Independent applications", sources.applications],
@@ -515,6 +557,18 @@ function Resources() {
             ["Local storage", sources.recovery],
             ["Branch export", sources.archive],
             ["Read-only verification", sources.verifier],
+            [
+              "Relay measurements",
+              `${REPOSITORY}/blob/${CLIENT_REVISION}/docs/RELAY_BENCHMARK.md`,
+            ],
+            [
+              "Archive recovery tests",
+              `${REPOSITORY}/blob/${CLIENT_REVISION}/tests/archive_storage.rs`,
+            ],
+            [
+              "Protocol freeze check",
+              `${REPOSITORY}/blob/${CLIENT_REVISION}/tools/check_freeze.py`,
+            ],
             ["Desktop console", sources.desktop],
             ["Network trial", sources.trial],
             ["Website", WEBSITE_REPOSITORY],
@@ -526,40 +580,15 @@ function Resources() {
 }
 
 function Questions() {
-  const groups = [
-    ["Getting started", [1, 2, 3, 4, 10]],
-    ["Money and mining", [0, 5, 6, 7, 8, 9]],
-    ["Trust and recovery", [11, 12, 13, 14, 15]],
-    ["Future applications", [16, 17, 18]],
-  ] as const;
-  return (
-    <Guide
-      category="FAQ"
-      title="Questions and answers"
-      intro="A quick reference for miners, node operators and anyone interested in where RLD could go next."
-    >
-      {groups.map(([title, ids]) => (
-        <Part key={title} title={title}>
-          {ids.map((i) => {
-            const [question, answer] = faqs[i];
-            return (
-              <details key={question}>
-                <summary>{question}</summary>
-                <p>{answer}</p>
-              </details>
-            );
-          })}
-        </Part>
-      ))}
-    </Guide>
-  );
+  return <Faq entries={faqs} />;
 }
 
 function Privacy() {
   return (
     <Guide
       category="Privacy"
-      title="Your data"
+      image="clouds"
+      title="Privacy and data"
       intro={
         <>
           How this website handles visits, downloads and links. Reviewed{" "}
@@ -608,26 +637,33 @@ function Credits() {
   return (
     <Guide
       category="Credits"
+      image="jupiter"
       title="Media sources"
-      intro="The homepage features an AI-generated artist’s impression. It does not show an astronomical observation or a working payment route."
+      intro="The site combines illustrations of a possible future with photographs from missions to Earth orbit, Mars and Jupiter."
     >
+      <Part title="Spacecraft illustration">
+        <p>
+          The homepage and forum feature an AI-generated illustration of a
+          deep-space probe in Earth orbit. The ringed planet in the earlier
+          design was also AI-generated. The payment journey is hypothetical.
+        </p>
+      </Part>
       <Part title="Earth from orbit">
         <p>
-          The vision section, social preview and Earth marker in the voyage
-          illustration use a frame from{" "}
+          The daylight and cloud views in the guides are frames from{" "}
           <a href="https://commons.wikimedia.org/wiki/File:Earth_Views_from_the_International_Space_Station.webm">
             NASA’s Earth Views from the International Space Station
           </a>
           . The HDEV camera supplied the original footage.
         </p>
       </Part>
-      <Part title="Earlier site imagery">
+      <Part title="Mission photography">
         <p>
           <a href="https://science.nasa.gov/photojournal/jupiters-colorful-cloud-belts/">
             Jupiter’s Colorful Cloud Belts
           </a>{" "}
           uses JunoCam data from NASA/JPL-Caltech/SwRI/MSSS. Image processing by
-          Kevin M. Gill (
+          Kevin M. Gill. Cropped to a circle in the guides (
           <a href="https://creativecommons.org/licenses/by/">CC BY</a>).
         </p>
         <p>

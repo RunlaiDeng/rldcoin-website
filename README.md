@@ -105,29 +105,29 @@ the comparison and current client release record.
 
 ## Content maintenance
 
-The [reviewed source](https://github.com/RunlaiDeng/rldcoin/tree/53ff90af889679ea5487ca0a2b9e775bc4eff420)
-is pinned in [site.ts](src/lib/site.ts). The reviewed code and its
-[workflow](https://github.com/RunlaiDeng/rldcoin/actions/runs/52852920966)
-are independent of the downloadable ZIPs, which retain their own commit
-and build evidence. The [canonical Markdown](public/documents/rldcoin-whitepaper.md)
+The [reviewed source](https://github.com/RunlaiDeng/rldcoin/tree/69025260d2642c3a0b899b94735929631b00891d)
+is pinned in the publication record, read by [site.ts](src/lib/site.ts). The reviewed code and its
+[workflow](https://github.com/RunlaiDeng/rldcoin/actions/runs/53134103468)
+match the downloadable ZIPs at publication. The two records can evolve independently. The [canonical Markdown](public/documents/rldcoin-whitepaper.md)
 feeds the reader and the [full PDF](public/documents/rldcoin-whitepaper.pdf).
 The [technical overview](public/documents/rldcoin-overview.md) has a separate
 [one-page PDF](public/documents/rldcoin-overview.pdf). The [status record](public/documents/rldcoin-implementation-status.md)
 identifies the tested scope and the work still open.
 
 After installing the website dependencies, Python packages listed in the builders
-and DejaVu Sans for superscript digits, rebuild the current documents with
+Poppler (pdftoppm) and DejaVu Sans for superscript digits, rebuild the current documents with
 
 ```sh
 python3 scripts/build-whitepaper.py
 python3 scripts/build-overview.py
+node scripts/paper-preview.mjs
 npm test
 ```
 
 The [publication record](public/documents/rldcoin-whitepaper-release-open-pow.json)
 binds the paper, both figures and the accompanying documents to their hashes.
 The current paper lives in this repository. Check its claims against
-[the protocol rules](https://github.com/RunlaiDeng/rldcoin/blob/53ff90af889679ea5487ca0a2b9e775bc4eff420/spec/OPEN_POW.md)
+[the protocol rules](https://github.com/RunlaiDeng/rldcoin/blob/69025260d2642c3a0b899b94735929631b00891d/spec/OPEN_POW.md)
 and the corresponding client code.
 Earlier editions are preserved outside the public site in
 [the archive](archive/whitepaper-history/README.md) and Git.

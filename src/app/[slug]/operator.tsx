@@ -13,15 +13,12 @@ export function OperatorGuide() {
   return (
     <Guide
       category="Operator guide"
+      image="aurora"
       title="Run a research node"
       intro="Connect two local nodes, mine one research RLD and send part of it to a second wallet. You can stop after connecting the nodes if you only want to verify blocks."
       links={[
-        ["Build", "#install"],
-        ["Connect", "#run-a-node"],
-        ["Mine", "#mining"],
-        ["Transfer", "#payments"],
-        ["Recover", "#recovery"],
-        ["Tests", "#participate"],
+        ["Get the client", "/download"],
+        ["Local trials", "#participate"],
         [
           "中文手册",
           `${REPOSITORY}/blob/${CLIENT_REVISION}/docs/OPERATIONS.zh-CN.md`,
@@ -156,6 +153,21 @@ printf '%s\\n' "$ALICE" "$BOB" "$MINER"`}
           pending pool should be empty. Compare the{" "}
           <a href="/network#payments">trial balances</a>.
         </p>
+        <details>
+          <summary>Can I submit several payments at once?</summary>
+          <p>
+            A single connection can carry up to 64 signed payments on the same
+            network. Repeat <code>--input</code> once per file, ordering each
+            sender’s payments by increasing nonce. The client checks all files
+            before sending.
+          </p>
+          <p>
+            The peer processes payments in order and stops on a rejection.
+            Earlier acceptances still count. Check each ID, the current nonce
+            and the pending pool before retrying. A receipt alone cannot prove
+            inclusion in a block.
+          </p>
+        </details>
       </Part>
       <Part id="recovery" title="Replay one branch">
         <p>
@@ -205,9 +217,27 @@ printf '%s\\n' "$ALICE" "$BOB" "$MINER"`}
       </Part>
       <Part id="full-recovery" title="Recover every branch">
         <p>
-          The client can save all branches in an unpruned store. Choose a new
-          path that does not yet exist on a filesystem with hard links. Allow
-          space for another database and a backup.
+          Stop the source node and check that <code>pruned_through</code> is
+          zero. Choose one of the two sources below. The destination must be a
+          new directory under an existing parent on a filesystem that supports
+          hard links. Allow space for a second database.
+        </p>
+        <h3>From the surviving node</h3>
+        <Command
+          label="Terminal A"
+          text={`./rld recover --source "$LAB/b" --data "$LAB/from-node" --expected-tip "$TIP"
+./rld audit --data "$LAB/from-node" --address "$BOB"`}
+        />
+        <p>
+          If no independent record of the tip survives,{" "}
+          <code>--use-stored-tip</code> can replace{" "}
+          <code>--expected-tip "$TIP"</code>. The node replays its own records.
+          It cannot tell if a newer block existed elsewhere.
+        </p>
+        <h3>From a portable backup</h3>
+        <p>
+          Save a separate file with all branches and signatures. The file covers
+          only the history available at backup time.
         </p>
         <Command
           label="Terminal A"
@@ -216,9 +246,10 @@ printf '%s\\n' "$ALICE" "$BOB" "$MINER"`}
 ./rld audit --data "$LAB/restored" --address "$BOB"`}
         />
         <p>
-          Compare the state root and balances again. Store a separate copy on
-          another device. Wallet keys and pending transfers need their own
-          backups. See <a href={sources.archiveSpec}>recovery limits</a>.
+          In either case, compare the tip, state root, balances and branch count
+          with B. Keep a separate backup on another device. Wallet keys and
+          pending transfers need their own backups. See{" "}
+          <a href={sources.archiveSpec}>recovery limits</a>.
         </p>
       </Part>
       <Part id="participate" title="Reproduce the trials">
@@ -235,6 +266,20 @@ python3 -B -m unittest discover -s clients
 python3 -B tools/base_trial.py
 python3 -B tools/network_trial.py`}
         />
+        <details>
+          <summary>Check the protocol files and offline recovery</summary>
+          <p>
+            Verify the frozen source files and network test vectors. Then test
+            the recovery of a damaged archive and the observation tools. These
+            local checks provide no evidence of public uptime.
+          </p>
+          <Command
+            label="Bash · Source root"
+            text={`python3 -B tools/check_freeze.py
+cargo test --locked --release --test archive_storage
+python3 -B tools/soak_test.py`}
+          />
+        </details>
         <details>
           <summary>Test the proposed rules with four local nodes</summary>
           <p>

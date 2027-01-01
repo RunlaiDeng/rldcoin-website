@@ -14,52 +14,55 @@ const clientSource = `${REPOSITORY}/blob/${CLIENT_REVISION}`;
 
 export function Vision() {
   return (
-    <section
-      id="vision"
-      aria-labelledby="vision-title"
-      className={"shell " + m.vision}
-    >
-      <div>
-        <p className={s.caps}>01 &nbsp; / &nbsp; The vision</p>
+    <section id="vision" aria-labelledby="vision-title" className={m.vision}>
+      <figure className={m.earth}>
+        <img
+          src="/images/earth-iss-day.jpg"
+          width="1280"
+          height="720"
+          alt="Earth’s curved horizon seen from the International Space Station"
+          loading="lazy"
+        />
+        <figcaption>
+          Earth from the International Space Station · NASA
+        </figcaption>
+      </figure>
+      <div className={"shell " + m.words}>
+        <p className={s.caps}>The vision</p>
         <h2 id="vision-title">
           One currency, <em>one ledger.</em>
         </h2>
         <p>
-          Rldcoin defines the rules of money. Human communications networks
-          carry its messages. A payment can cross an ocean today without the
-          currency knowing which cable carried it. We want the same simplicity
-          when a signal crosses the space between stars.
+          When a payment crosses an ocean, the currency works the same way on
+          both shores. Human communications networks carry the message. Rldcoin
+          aims to keep that simplicity when the message crosses the space
+          between stars.
         </p>
         <p>
-          Imagine paying a repair shop near Proxima Centauri,{" "}
+          Proxima Centauri is{" "}
           <a href="https://science.nasa.gov/sun/facts/">
             4.24 light-years away
           </a>
-          . You could sign an ordinary RLD payment on Earth. Even at light
-          speed, the shop would wait over four years to see the transaction and
-          you would wait as long again for its reply.
+          . Even at light speed, a signed payment from Earth would take over
+          four years to arrive. A reply would take as long again.
         </p>
         <a href="#interstellar" className={s.inline}>
-          Explore five ways to pay <ArrowDown size={16} />
+          Follow the signal <ArrowDown size={16} />
         </a>
       </div>
-      <img
-        className={m.earth}
-        src="/images/earth-iss-day.jpg"
-        width="1280"
-        height="720"
-        alt="Earth’s horizon seen from the International Space Station"
-        loading="lazy"
-      />
     </section>
   );
 }
 
 export function Comparison() {
   return (
-    <section id="bitcoin" className={s.core} aria-labelledby="comparison-title">
-      <div className="shell">
-        <p className={s.caps}>02 &nbsp; / &nbsp; Payments in deep space</p>
+    <section
+      id="bitcoin"
+      className={m.light}
+      aria-labelledby="comparison-title"
+    >
+      <div className={"shell " + s.block}>
+        <p className={s.caps}>Three differences</p>
         <div className={s.split + " " + m.heading}>
           <h2 id="comparison-title">
             Rldcoin <em>vs. Bitcoin</em>
@@ -69,6 +72,11 @@ export function Comparison() {
           </p>
         </div>
         <div className={m.comparison}>
+          <div className={m.labels} aria-hidden>
+            <span>Feature</span>
+            <span>Rldcoin</span>
+            <span>Bitcoin</span>
+          </div>
           <article>
             <h3>
               <ShieldCheck aria-hidden /> Built-in <span>post-quantum</span>{" "}
@@ -139,7 +147,8 @@ export function Comparison() {
             </a>
             , we verified payments using both{" "}
             <a href={`${clientSource}/spec/SPENDING.md`}>signature types</a>.
-            The proposed rules allow lattice-based{" "}
+            The default research client uses ML-DSA-65 for spending. In the
+            isolated candidate network, the proposed rules allow lattice-based{" "}
             <a href="https://csrc.nist.gov/pubs/fips/204/final">ML-DSA-65</a>{" "}
             from block 1 and hash-based{" "}
             <a href="https://csrc.nist.gov/pubs/fips/205/final">

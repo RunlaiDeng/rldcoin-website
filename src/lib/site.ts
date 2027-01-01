@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import publication from "../../public/documents/rldcoin-whitepaper-release-open-pow.json";
 import release from "./release.json";
 import { SUPPLY_CAP } from "./issuance";
 
@@ -6,13 +7,15 @@ export const SITE = "https://rldcoin.com";
 export const REPOSITORY = "https://github.com/RunlaiDeng/rldcoin";
 export const WEBSITE_REPOSITORY =
   "https://github.com/RunlaiDeng/rldcoin-website";
-export const PROTOCOL_REVISION = "53ff90af889679ea5487ca0a2b9e775bc4eff420";
-export const PROTOCOL_RUN_ID = "52852920966";
-// The paper records the package available at the original technical review.
-export const PAPER_CLIENT_REVISION = "e9510af1ce155a34cb9f7ba550cf5bd3bd2a76f8";
-export const PAPER_RUN_ID = "52808498258";
-// Historical citation in the published paper. Live pages use CLIENT_REVISION.
-export const COMPARISON_REVISION = "d89ac85e4f2f84a06a97760f83254361ec83a701";
+// The paper cites its reviewed build even when newer client packages ship.
+export const PROTOCOL_REVISION = publication.reviewed_commit;
+export const PROTOCOL_RUN_ID = publication.ci_run.split("/").at(-1)!;
+export const PAPER_CLIENT_REVISION = publication.downloadable_client.commit;
+export const PAPER_RUN_ID = publication.downloadable_client.ci_run
+  .split("/")
+  .at(-1)!;
+export const COMPARISON_REVISION = publication.comparison_revision;
+export const FORUM = "https://forum.rldcoin.com/";
 export const CLIENT_REVISION = release.commit;
 export const CLIENT_VERSION = release.version;
 export const CLIENT_DATE = release.date;
@@ -47,7 +50,7 @@ export const WHITEPAPER_PDF = "/documents/rldcoin-whitepaper.pdf";
 export const OVERVIEW_PDF = "/documents/rldcoin-overview.pdf";
 export const WHITEPAPER_RELEASE =
   "/documents/rldcoin-whitepaper-release-open-pow.json";
-export const REVIEWED = "2026-12-30";
+export const REVIEWED = publication.reviewed_date;
 export const CONTENT_REVIEW_DATE = new Date(REVIEWED).toLocaleDateString(
   "en-GB",
   {
@@ -210,6 +213,6 @@ export const faqs = [
   ],
   [
     "What has been tested?",
-    "In a local trial, three nodes agreed on a signed payment, the miner’s fee and the resulting balances after a restart. A fourth node introduced a competing branch in a separate low-cost test. A recovery test rebuilt a ledger with competing branches from one unpruned copy. Nodes also exchanged a branch file on the same network. The verifier rejected it under a different network ID. Long-term public operation and independent review remain open.",
+    "In an isolated four-node trial, nodes checked four payments with two signature types. A second implementation checked the balance summaries for all nine blocks. We rebuilt the ledger offline from one complete archive and again from an independent backup. Nodes also exchanged a branch file on the same network. The verifier rejected it under a different network ID. Long-term public operation and independent review remain open.",
   ],
 ] as const;

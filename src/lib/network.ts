@@ -16,6 +16,7 @@ export const CI_RESULTS = {
   platforms: ["Ubuntu 24.04", "Windows Server 2022", "macOS 26 Intel"],
   rustTests: release.rustTests,
   clientTests: release.clientTests,
+  monitorTests: release.monitorTests,
 } as const;
 
 export function formatRld(atoms: string | bigint): string {

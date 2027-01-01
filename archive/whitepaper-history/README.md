@@ -22,7 +22,7 @@ monetary genesis, evidence qualification or network operation.
 
 The 30 December 2026 committee paper, overview, implementation notes, two
 figures and original publication record describe the previous network. Its
-source code remains in the protocol repository under `legacy/committee/`.
+source code remains in the protocol repository’s Git history.
 The succeeding paper covers the open proof-of-work implementation. The two
 networks have separate genesis rules, account histories and wallet formats.
 
@@ -62,3 +62,11 @@ dates the editorial revision to 1 January 2027 and the technical review to
 [website commit dff79465](https://github.com/RunlaiDeng/rldcoin-website/tree/dff794658e2e4075d09280a16b1ef1efde8b93fc/public).
 For verification, replace the `public/` prefix in the record paths with
 `2027-01-01-one-ledger/` and compare the lengths and SHA-256 digests.
+
+The [Bitcoin comparison edition](2027-01-01-bitcoin-comparison/documents/rldcoin-whitepaper.md)
+and its [publication record](2027-01-01-bitcoin-comparison/documents/rldcoin-whitepaper-release-open-pow.json)
+identify separate revisions for the implementation review, comparison and client.
+All six documents and both figures match
+[website commit ec794fab](https://github.com/RunlaiDeng/rldcoin-website/tree/ec794fab9fb5444da956640068dc8252d5e496d7/public).
+For verification, replace the `public/` prefix in each record path with
+`2027-01-01-bitcoin-comparison/` and compare the lengths and SHA-256 digests.

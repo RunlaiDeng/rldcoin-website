@@ -1,11 +1,17 @@
 import {
   ArrowDown,
-  ArrowDownRight,
+  ArrowRight,
   ArrowUpRight,
-  FileText,
-  MessagesSquare,
-  Orbit,
-  Radio,
+  BookOpen,
+  ChevronDown,
+  GitCommitHorizontal,
+  FileDown,
+  CircleCheck,
+  ShieldCheck,
+  DatabaseBackup,
+  Coins,
+  Timer,
+  ScanLine,
 } from "lucide-react";
 import {
   HOME_TITLE,
@@ -13,7 +19,11 @@ import {
   SITE,
   WHITEPAPER_PDF,
   BUDGET,
+  CLIENT_REVISION,
+  CLIENT_VERSION,
+  FORUM,
   REPOSITORY,
+  sources,
   pageMetadata,
 } from "@/lib/site";
 import { Voyage } from "@/components/voyage";
@@ -107,176 +117,173 @@ export default function Home() {
       />
       <section className={s.hero} aria-labelledby="mission">
         <img
-          src="/images/rings.webp"
+          src="/images/probe.webp"
           className={s.sky}
-          width={1672}
-          height={941}
+          width="1921"
+          height="819"
           fetchPriority="high"
-          alt=""
+          alt="Illustration of a communications spacecraft over the sunlit edge of Earth"
         />
         <div className={"shell " + s.heroInner}>
           <div className={s.pitch}>
-            <p className={s.caps}>
-              <span className={s.beacon} /> RLD &nbsp; / &nbsp; Open research
-            </p>
+            <a href="/network" className={s.caps}>
+              <span className={s.beacon} /> Research network{" "}
+              <span className={s.version}>rld {CLIENT_VERSION}</span>
+              <ArrowUpRight size={14} />
+            </a>
             <h1 id="mission">
               A peer-to-peer <br />
               currency for <br />
               <em>interstellar payments.</em>
             </h1>
-            <p className={s.lead}>
-              Rldcoin aims to help human civilization expand beyond Earth. Our
-              goal is to use the same currency and the same payment rules as
-              human communication reaches other worlds.
+            <p>
+              Rldcoin aims to help human civilization expand beyond Earth.
+              Wherever we travel, we should be able to pay each other using the
+              same currency.
             </p>
             <div className={s.actions}>
-              <a href="#vision" className={s.primary}>
-                Explore the vision <ArrowDown size={17} />
+              <a href="/whitepaper" className={s.primary}>
+                <BookOpen size={18} />
+                Read the white paper
               </a>
-              <a href="#bitcoin" className={s.secondary}>
-                Compare with Bitcoin
+              <a href="#voyage" className={s.secondary}>
+                Follow a payment <ArrowRight size={17} />
               </a>
             </div>
           </div>
           <div className={s.horizon}>
-            <p>
-              Research network only. No mainnet. Test RLD has no monetary value.
-            </p>
-            <a href="#voyage">
-              <Orbit size={17} strokeWidth={1.5} /> Follow a payment{" "}
-              <ArrowDownRight size={16} />
+            <a href="#vision">
+              <ArrowDown size={17} /> Explore the vision
             </a>
+            <span>
+              Research only. No mainnet. Test RLD has no monetary value.
+            </span>
           </div>
         </div>
       </section>
-
-      <Vision />
-      <Comparison />
 
       <section
-        id="goals"
-        aria-labelledby="goal-title"
-        className={"shell " + s.goals}
+        id="protocol"
+        className={"shell " + s.block}
+        aria-labelledby="core-title"
       >
-        <div className={s.intro}>
-          <p className={s.caps}>03 &nbsp; / &nbsp; Project goals</p>
-          <h2 id="goal-title">Eight design goals</h2>
+        <div id="what-is-rldcoin" className={s.split}>
+          <div>
+            <p className={s.caps}>The node today</p>
+            <h2 id="core-title">
+              What can you <em>verify?</em>
+            </h2>
+          </div>
           <p>
-            Generations after the first ship lands, people born on another world
-            should be able to verify the money they inherit, run their own nodes
-            and build payment systems without depending on the founders.
+            The core protocol is frozen. You can mine, send and verify test RLD
+            within a single research network. Every full node checks the same
+            rules, from the first reward to the latest payment.
           </p>
-          <a className={s.inline} href="/whitepaper#eight-design-goals">
-            Read the design goals <ArrowUpRight size={16} />
+        </div>
+        <div className={s.facts}>
+          {(
+            [
+              [
+                Coins,
+                "Lifetime issuance limit",
+                BUDGET,
+                "The ledger starts empty. Miners can earn up to 1 RLD per accepted block.",
+                "/rld",
+              ],
+              [
+                ShieldCheck,
+                "Payment signatures",
+                "ML-DSA-65",
+                "The default client uses a post-quantum signature to authorize each payment.",
+                "/how-it-works",
+              ],
+              [
+                Timer,
+                "Target block interval",
+                "10 seconds",
+                "Mining time varies. A payment can still be reversed if a stronger branch replaces it.",
+                "/node-network",
+              ],
+            ] as const
+          ).map(([Icon, label, value, detail, url]) => (
+            <a key={url} href={url}>
+              <div>
+                <Icon size={23} strokeWidth={1.6} />
+                <ArrowUpRight size={18} />
+              </div>
+              <span>{label}</span>
+              <strong>{value}</strong>
+              <p>{detail}</p>
+            </a>
+          ))}
+        </div>
+        <div className={s.build}>
+          <a href={sources.revision}>
+            <GitCommitHorizontal size={20} />
+            {CLIENT_REVISION.slice(0, 8)}
+          </a>
+          <a href={sources.evidence}>
+            <CircleCheck size={17} />
+            Tests on Linux, macOS and Windows
+          </a>
+          <a href="/network#client-trials" className={s.inline}>
+            View test results <ArrowRight size={17} />
           </a>
         </div>
-        <ol className={s.goalList}>
-          {principles.map(([title, body], index) => (
-            <li key={title}>
-              <span aria-hidden="true">0{index + 1}</span>
-              <div>
-                <h3>{title}</h3>
-                <p>{body}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
       </section>
-
-      <section id="protocol" className={s.core} aria-labelledby="core-title">
-        <div className="shell" id="what-is-rldcoin">
-          <p className={s.caps}>04 &nbsp; / &nbsp; The protocol today</p>
-          <div className={s.split}>
-            <h2 id="core-title">
-              Why keep the <em>core small?</em>
-            </h2>
-            <p>
-              The core protocol is frozen. Every full node checks the same rules
-              for mining, issuance and signed transfers. Today, payments work
-              within a single research network. Future communication links can
-              carry those messages without changing how a node verifies money.
-            </p>
-          </div>
-          <div className={s.facts}>
-            <a href="/rld">
-              <span>
-                Lifetime issuance limit <ArrowUpRight size={18} />
-              </span>
-              <strong>{BUDGET}</strong>
-              <p>
-                The ledger starts empty. Anyone can mine, and every full node
-                checks how much each block may issue.
-              </p>
-            </a>
-            <a href="/how-it-works">
-              <span>
-                Payment signatures <ArrowUpRight size={18} />
-              </span>
-              <strong>ML-DSA-65</strong>
-              <p>
-                Owners authorize transfers with post-quantum signatures. Nodes
-                verify the amount, spending sequence and balance.
-              </p>
-            </a>
-            <a href="/node-network#full-archive">
-              <span>
-                Offline recovery <ArrowUpRight size={18} />
-              </span>
-              <strong>One archive</strong>
-              <p>
-                A complete, readable archive can rebuild the history it holds.
-                It cannot recover lost spending keys or unseen blocks.
-              </p>
-            </a>
-          </div>
-          <div className={s.row}>
-            <a className={s.inline} href="/developers">
-              Run a node <ArrowUpRight size={16} />
-            </a>
-            <a className={s.inline} href="/network">
-              Review the tests <ArrowUpRight size={16} />
-            </a>
-          </div>
-        </div>
-      </section>
-
+      <Comparison />
+      <Vision />
       <section
         className={"shell " + s.future}
         id="interstellar"
         aria-labelledby="future-title"
       >
-        <p className={s.caps}>05 &nbsp; / &nbsp; Future applications</p>
         <div className={s.split}>
-          <h2 id="future-title">
-            Five ways to use <em>one ledger.</em>
-          </h2>
+          <div>
+            <p className={s.caps}>A thought experiment</p>
+            <h2 id="future-title">
+              A payment to <em>Proxima Centauri.</em>
+            </h2>
+          </div>
           <p>
-            These five proposed payment modes use ordinary RLD transfers.
-            Wallets can help people decide when to sign. Communication networks
-            can carry what they sign. Only a valid transaction in the selected
-            history moves funds. No interstellar payment route is live today.
+            Imagine ordering a replacement part from a shop near another star.
+            What would the shop see, and when would you hear back? No
+            interstellar payment route is live today.
           </p>
         </div>
         <Voyage />
-        <div className={s.modeList}>
-          {modes.map(([title, feature, tech, description], index) => (
-            <article key={title}>
-              <div>
-                <span className={s.serial}>0{index + 1}</span>
-                <h3>{title}</h3>
-              </div>
-              <p>{feature}</p>
-              <p>
-                <strong>{tech}</strong>
-                {description}
-              </p>
-            </article>
-          ))}
+        <div className={s.modes}>
+          <div>
+            <p className={s.caps}>Future applications</p>
+            <h2>
+              Five ways to use <em>one ledger.</em>
+            </h2>
+            <p>
+              These five proposed payment modes all use ordinary RLD transfers.
+              The wallet helps decide when to sign. The network carries the
+              message.
+            </p>
+            <a className={s.inline} href="/whitepaper#13-five-payment-modes">
+              Read the proposal <ArrowUpRight size={17} />
+            </a>
+          </div>
+          <div className={s.modeList}>
+            {modes.map(([title, feature, tech, description], index) => (
+              <details key={title} open={index === 0} name="use-cases">
+                <summary>
+                  <span>0{index + 1}</span>
+                  <h3>{title}</h3>
+                  <ChevronDown size={21} />
+                </summary>
+                <p>{feature}</p>
+                <p>
+                  <strong>{tech}.</strong> {description}
+                </p>
+              </details>
+            ))}
+          </div>
         </div>
         <div className={s.row}>
-          <a className={s.inline} href="/whitepaper#13-five-payment-modes">
-            Five payment modes <ArrowUpRight size={16} />
-          </a>
           <a
             className={s.inline}
             href="/whitepaper#14-interstellar-payment-technology"
@@ -288,60 +295,71 @@ export default function Home() {
           </a>
         </div>
       </section>
-
+      <section id="goals" aria-labelledby="goal-title" className={s.goals}>
+        <div className={"shell " + s.block}>
+          <div className={s.split}>
+            <div>
+              <p className={s.caps}>Design principles</p>
+              <h2 id="goal-title">Eight goals for Rldcoin.</h2>
+            </div>
+            <p>
+              Generations after the first ship lands, people born on another
+              world should be able to verify the money they inherit without
+              depending on the founders.
+            </p>
+          </div>
+          <ol className={s.goalList}>
+            {principles.map(([title, body], index) => (
+              <li key={title}>
+                <span aria-hidden>0{index + 1}</span>
+                <h3>{title}</h3>
+                <p>{body}</p>
+              </li>
+            ))}
+          </ol>
+          <a className={s.inline} href="/whitepaper#eight-design-goals">
+            Read all eight design goals <ArrowRight size={16} />
+          </a>
+        </div>
+      </section>
       <section
         id="community"
         className={s.community}
         aria-labelledby="community-title"
       >
-        <div className="shell">
-          <p className={s.caps}>06 &nbsp; / &nbsp; Participate</p>
+        <div className={"shell " + s.block}>
+          <p className={s.caps}>Community</p>
           <h2 id="community-title">
-            Read, test, <em>discuss.</em>
+            Join the <em>conversation.</em>
           </h2>
-          <div className={s.shelf}>
-            <div>
-              <FileText />
-              <h3>White paper</h3>
-              <p>
-                Follow one RLD from issuance to payment. See what a distant
-                recipient can verify when a signal arrives.
-              </p>
-              <a href="/whitepaper">
-                Read online <ArrowUpRight size={17} />
-              </a>
-              <a href={WHITEPAPER_PDF}>
-                PDF · 16 pages <ArrowDown size={17} />
-              </a>
-            </div>
-            <div>
-              <Radio />
-              <h3>Research client</h3>
-              <p>
-                Run a node on your computer, verify balances and rehearse a
-                transfer with test RLD.
-              </p>
-              <a href="/download">
-                Get the client <ArrowUpRight size={17} />
-              </a>
-              <a href={REPOSITORY}>
-                GitHub <ArrowUpRight size={17} />
-              </a>
-            </div>
-            <div>
-              <MessagesSquare />
-              <h3>Forum</h3>
-              <p>
-                Discuss the protocol, ask about running a node or propose a new
-                use for RLD. GitHub is available if the forum is offline.
-              </p>
-              <a href="https://forum.rldcoin.com/">
-                Open forum <ArrowUpRight size={17} />
-              </a>
-              <a href={REPOSITORY + "/issues"}>
-                GitHub Issues <ArrowUpRight size={17} />
-              </a>
-            </div>
+          <p>
+            Bring a question, share your node results or propose a change. If
+            the forum is offline, use GitHub Issues.
+          </p>
+          <div className={s.actions}>
+            <a href={FORUM} className={s.primary}>
+              Open forum <ArrowUpRight size={18} />
+            </a>
+            <a href={REPOSITORY + "/issues"} className={s.secondary}>
+              GitHub Issues <ArrowUpRight size={17} />
+            </a>
+          </div>
+          <div className={s.resources}>
+            <a href={WHITEPAPER_PDF}>
+              <FileDown />
+              White paper PDF
+              <ArrowUpRight size={17} />
+            </a>
+            <a href="/developers">
+              <ScanLine />
+              Run a node
+              <ArrowUpRight size={17} />
+            </a>
+            <a href="/node-network#full-archive">
+              <DatabaseBackup />
+              Recover a ledger
+              <ArrowUpRight size={17} />
+            </a>
           </div>
         </div>
       </section>

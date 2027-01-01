@@ -1,9 +1,9 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { ArrowUp, Braces, Download, FileText } from "lucide-react";
+import { ArrowDown, ArrowUp, Braces, Download, FileText } from "lucide-react";
 import { TechnicalFigure } from "@/components/technical-figure";
 import {
-  CLIENT_REVISION,
+  REPOSITORY,
   PAPER_CLIENT_REVISION,
   pageMetadata,
   WHITEPAPER_PDF,
@@ -130,23 +130,6 @@ function Passage({ value, first }: { value: string; first: boolean }) {
     if (!diagram) throw new Error("Expected a local white paper diagram");
     return <TechnicalFigure url={diagram[2]} caption={diagram[1]} />;
   }
-  // Keep the publication snapshot available next to the current download.
-  if (value.includes(PAPER_CLIENT_REVISION)) {
-    return (
-      <>
-        <p>
-          The{" "}
-          <a href="/download">current ZIPs ({CLIENT_REVISION.slice(0, 8)})</a>{" "}
-          include compact storage, all-branch recovery and the separate testnet
-          profile.
-        </p>
-        <details>
-          <summary>Package reviewed on 30 December 2026</summary>
-          <p>{richText(value)}</p>
-        </details>
-      </>
-    );
-  }
   return <p id={first ? "abstract" : undefined}>{richText(value)}</p>;
 }
 
@@ -154,46 +137,70 @@ export default function Paper() {
   return (
     <div className={css.paper}>
       <section id="paper-cover" className={css.cover}>
-        <div className="shell">
-          <p className={css.imprint}>
-            White paper <span /> {date}
-          </p>
-          <h1>
-            {title
-              .split(/(Peer-to-Peer|Interstellar Payments)/g)
-              .map((part) =>
-                part === "Interstellar Payments" ? (
-                  <em key={part}>{part}</em>
-                ) : part === "Peer-to-Peer" ? (
-                  <span key={part}>{part}</span>
-                ) : (
-                  part
-                ),
-              )}
-          </h1>
-          <p className={css.author}>
-            <span>{author}</span>
-            <a href={"mailto:" + email}>{email}</a>
-            <a href={"https://" + site}>{site}</a>
-          </p>
-          <div
-            className={css.actions}
-            role="group"
-            aria-label="White paper files"
-          >
-            <a download href={WHITEPAPER_PDF}>
-              <Download aria-hidden size={17} />
-              Download PDF
-            </a>
-            <a download href={source}>
-              <FileText aria-hidden size={17} />
-              Markdown
-            </a>
-            <a download href={WHITEPAPER_RELEASE}>
-              <Braces aria-hidden size={17} />
-              Publication record<span>JSON</span>
-            </a>
+        <div className={"shell " + css.spread}>
+          <div>
+            <p className={css.imprint}>
+              White paper <span /> {date}
+            </p>
+            <h1>
+              {title
+                .split(/(Peer-to-Peer|Interstellar Payments)/g)
+                .map((part) =>
+                  part === "Interstellar Payments" ? (
+                    <em key={part}>{part}</em>
+                  ) : part === "Peer-to-Peer" ? (
+                    <span key={part}>{part}</span>
+                  ) : (
+                    part
+                  ),
+                )}
+            </h1>
+            <p className={css.author}>
+              <span>{author}</span>
+              <a href={"mailto:" + email}>{email}</a>
+              <a href={"https://" + site}>{site}</a>
+            </p>
+            <div
+              className={css.actions}
+              role="group"
+              aria-label="White paper files"
+            >
+              <a href="#abstract">
+                <ArrowDown aria-hidden size={17} />
+                Read online
+              </a>
+              <a download href={WHITEPAPER_PDF}>
+                <Download aria-hidden size={17} />
+                Download PDF
+              </a>
+              <a download href={source}>
+                <FileText aria-hidden size={17} />
+                Markdown
+              </a>
+              <a download href={WHITEPAPER_RELEASE}>
+                <Braces aria-hidden size={17} />
+                Publication record
+              </a>
+            </div>
+            <div className={css.edition}>
+              14 chapters · 16 pages
+              <a href={REPOSITORY + "/commit/" + PAPER_CLIENT_REVISION}>
+                Reviewed node {PAPER_CLIENT_REVISION.slice(0, 8)}
+              </a>
+            </div>
           </div>
+          <a
+            className={css.preview}
+            href={WHITEPAPER_PDF}
+            aria-label="Open the white paper PDF"
+          >
+            <img
+              src="/images/whitepaper-cover.webp"
+              width="707"
+              height="1000"
+              alt="First page of the white paper"
+            />
+          </a>
         </div>
       </section>
       <div className={"shell " + css.layout}>
