@@ -71,54 +71,53 @@ export function Comparison() {
         <div className={m.comparison}>
           <article>
             <h3>
-              <ShieldCheck aria-hidden /> Post-quantum keys
+              <ShieldCheck aria-hidden /> Built-in <span>post-quantum</span>{" "}
+              signatures
             </h3>
             <dl>
               <dt>Rldcoin</dt>
               <dd>
-                <strong>2 options</strong> Both signature types are designed to
-                resist quantum attacks. One works from the first block.
+                From the first block, you can sign payments with a key designed
+                to resist attacks by quantum computers.
               </dd>
               <dt>Bitcoin</dt>
               <dd>
-                Uses traditional signatures. A move to post-quantum keys is
+                Bitcoin uses traditional signatures. A post-quantum upgrade is
                 still a proposal.
               </dd>
             </dl>
           </article>
           <article>
             <h3>
-              <DatabaseBackup aria-hidden /> Offline repair
+              <DatabaseBackup aria-hidden /> Offline ledger repair
             </h3>
             <dl>
               <dt>Rldcoin</dt>
               <dd>
-                <strong>1 archive</strong> Built-in error correction lets a crew
-                repair limited damage without waiting years for a new copy from
-                Earth.
+                A crew can repair limited damage to its only complete copy of
+                the ledger without waiting for help from Earth.
               </dd>
               <dt>Bitcoin</dt>
               <dd>
-                Bitcoin Core can rebuild from intact block files. Damaged blocks
-                may need another copy.
+                Bitcoin Core can rebuild the ledger from intact block files. A
+                damaged block may require another copy.
               </dd>
             </dl>
           </article>
           <article>
             <h3>
-              <ListChecks aria-hidden /> Balance checks
+              <ListChecks aria-hidden /> Block-by-block balance checks
             </h3>
             <dl>
               <dt>Rldcoin</dt>
               <dd>
-                <strong>Every block</strong> A fingerprint of all balances helps
-                you find the first mismatch when you replay the ledger years
-                later.
+                Each block records a summary of all balances, so you can find
+                the first mismatch when rebuilding the ledger.
               </dd>
               <dt>Bitcoin</dt>
               <dd>
-                The block header summarizes transactions. Each node checks
-                spending and tracks unspent funds locally.
+                Each block summarizes transactions. Nodes check each payment and
+                track unspent funds locally.
               </dd>
             </dl>
           </article>

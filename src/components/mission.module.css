@@ -74,18 +74,20 @@ div.heading {
   background: #fffefa;
 }
 .comparison h3 {
-  display: flex;
-  gap: clamp(8px, 0.8vw, 12px);
-  align-items: center;
-  font-size: clamp(17px, 1.55vw, 24px);
-  font-weight: 620;
-  letter-spacing: -0.035em;
+  color: var(--gold);
+  font-size: clamp(22px, 2.25vw, 34px);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+.comparison h3 span {
+  white-space: nowrap;
 }
 .comparison h3 svg {
-  color: var(--gold);
-  flex-shrink: 0;
-  width: 1.25em;
-  height: 1.25em;
+  display: block;
+  width: clamp(26px, 2.2vw, 34px);
+  height: auto;
+  margin-bottom: 16px;
   stroke-width: 1.7;
 }
 .comparison dl {
@@ -112,16 +114,6 @@ div.heading {
   font-weight: 500;
   line-height: 1.4;
   letter-spacing: -0.02em;
-}
-.comparison dd strong {
-  display: block;
-  margin: 0 0 14px -0.045em;
-  color: var(--gold);
-  font:
-    600 clamp(30px, 3.95vw, 58px)/1.05 var(--display),
-    sans-serif;
-  letter-spacing: -0.055em;
-  word-spacing: 0.055em;
 }
 .comparison dt:last-of-type {
   padding-top: 22px;
@@ -203,11 +195,10 @@ div.heading {
     border-radius: 20px;
   }
   .comparison h3 {
-    font-size: 20px;
+    font-size: clamp(25px, 7vw, 32px);
   }
-  .comparison dd strong {
-    font-size: clamp(38px, 12vw, 54px);
-    margin-bottom: 10px;
+  .comparison h3 svg {
+    margin-bottom: 12px;
   }
   .comparison dd:last-child {
     font-size: 15px;

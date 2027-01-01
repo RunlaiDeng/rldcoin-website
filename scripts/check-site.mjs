@@ -28,30 +28,33 @@ const paperTopics = [
   "Radical Simplicity",
 ];
 const comparisons = [
-  [
-    "Post-quantum keys",
-    "2 options",
-    "resist quantum attacks",
-    "first block",
-    "traditional signatures",
-    "proposal",
-  ],
-  [
-    "Offline repair",
-    "1 archive",
-    "limited damage",
-    "error correction",
-    "intact block files",
-    "another copy",
-  ],
-  [
-    "Balance checks",
-    "Every block",
-    "fingerprint of all balances",
-    "first mismatch",
-    "transactions",
-    "unspent funds",
-  ],
+  {
+    heading: "Built-in post-quantum signatures",
+    terms: [
+      "first block",
+      "quantum computers",
+      "traditional signatures",
+      "proposal",
+    ],
+  },
+  {
+    heading: "Offline ledger repair",
+    terms: [
+      "limited damage",
+      "complete copy",
+      "intact block files",
+      "another copy",
+    ],
+  },
+  {
+    heading: "Block-by-block balance checks",
+    terms: [
+      "summary of all balances",
+      "first mismatch",
+      "transactions",
+      "unspent funds",
+    ],
+  },
 ];
 async function read(path) {
   if (!documents.has(path)) {
@@ -243,22 +246,28 @@ for (const url of urls) {
     if (
       cards.length !== comparisons.length ||
       cards.some((card, i) => {
+        const heading = card
+          .match(/<h3>([\s\S]*?)<\/h3>/)?.[1]
+          .replace(/<[^>]+>/g, "")
+          .trim();
         const words = card
           .replace(/<[^>]*>/g, " ")
           .replace(/\s+/g, " ")
           .trim()
           .toLowerCase();
         return (
+          heading !== comparisons[i].heading ||
+          card.includes("<strong>") ||
           !card.includes("<dt>Rldcoin</dt>") ||
           !card.includes("<dt>Bitcoin</dt>") ||
-          comparisons[i].some((term) => !words.includes(term.toLowerCase())) ||
+          comparisons[i].terms.some((term) => !words.includes(term)) ||
           words.split(" ").length > 50
         );
       }) ||
       /<table|<aside|[0-9]%|ML-DSA|SLH-DSA|6[ -]bytes?/.test(highlights)
     )
       failures.push(
-        "Homepage: keep the three comparisons short, with the technical detail in the disclosure",
+        "Homepage: name each benefit in its heading and keep the comparisons brief",
       );
     if (
       !visible.includes('href="#bitcoin"') ||
